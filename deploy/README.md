@@ -524,6 +524,8 @@ docker compose -f deploy/docker-compose.dev.yml up -d
 
 Open `http://localhost:3000` once all services are healthy.
 
+For corporate Active Directory testing, set `PROFILE=local` and the directory connection settings in `deploy/.env.dev`. The existing sign-in page at `http://localhost:3000/` then accepts your AD credentials. See [Local Active Directory sign-in](../docs/guides/portal-login.md#local-active-directory-sign-in) for the configuration and certificate setup.
+
 Start only shared dependencies:
 
 ```bash

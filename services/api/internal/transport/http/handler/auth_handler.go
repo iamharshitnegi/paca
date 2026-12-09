@@ -69,6 +69,7 @@ type AuthHandler struct {
 	svc      domainauth.Service
 	passkeys PasskeyLoginService
 	cookie   CookieConfig
+	adLogin  func(context.Context, domainauth.LoginInput) (*domainauth.TokenPair, error)
 }
 
 // PasskeyLoginService is the passkey half of the second login step. It is

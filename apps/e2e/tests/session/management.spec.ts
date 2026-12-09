@@ -32,7 +32,7 @@ test.describe("Session Management — authenticated", () => {
 	 */
 
 	test.beforeEach(async ({ page }) => {
-		await page.goto("/home");
+		await page.goto("/?admin=1");
 		// The SPA performs an async auth check after the initial load, so the URL may
 		// still show /home even though the app will redirect to login once the check
 		// resolves (observed in Firefox when the storageState was produced by Chromium).
@@ -73,9 +73,7 @@ test.describe("Session Management — authenticated", () => {
 		await profileMenuButton(page).click();
 		await page.getByRole("menuitem", { name: "Log out" }).click();
 
-		await expect(page.getByRole("textbox", { name: "Username" })).toBeVisible();
-		await expect(page.getByRole("textbox", { name: "Password" })).toBeVisible();
-		await expect(page.getByRole("button", { name: /sign in/i })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Continue with Sahayak" })).toBeVisible();
 	});
 
 	test("back button after logout shows login, not home page", async ({
@@ -99,7 +97,7 @@ test.describe("Session Management — authenticated", () => {
 		await page.getByRole("menuitem", { name: "Log out" }).click();
 		
 		// Wait for logout to fully complete before going back.
-		await expect(page.getByRole("button", { name: /sign in/i })).toBeVisible();
+		await expect(page.getByRole("link", { name: "Continue with Sahayak" })).toBeVisible();
 
 		await page.goBack();
 		
@@ -108,8 +106,7 @@ test.describe("Session Management — authenticated", () => {
 			await page.goto("/");
 		}
 
-		await expect(page.getByRole("textbox", { name: "Username" })).toBeVisible();
-		await expect(page.getByRole("button", { name: /sign in/i })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
 	});
 
 	test("session persists across page reload", async ({ page }) => {
@@ -149,7 +146,7 @@ test.describe("Session Management — fresh context", () => {
 		// Create a context, log in, close it.
 		const ctx1 = await browser.newContext();
 		const page1 = await ctx1.newPage();
-		await page1.goto("/");
+		await page1.goto("/?admin=1");
 		await page1.getByRole("textbox", { name: "Username" }).fill(USERNAME);
 		await page1.getByRole("textbox", { name: "Password" }).fill(PASSWORD);
 		await page1.getByRole("button", { name: /sign in/i }).click();

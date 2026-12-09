@@ -19,6 +19,7 @@ const SSO_ERROR_CODES = [
 	"account_exists",
 	"ip_not_allowed",
 	"rate_limited",
+	"portal_login_failed",
 ] as const;
 
 type SsoErrorKey = (typeof SSO_ERROR_CODES)[number] | "generic";

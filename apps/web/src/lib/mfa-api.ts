@@ -47,6 +47,8 @@ export interface LoginOptions {
 	/** Only SSO sign-in is offered; the password form is kept for the
 	 * default super admin behind a separate entry. */
 	sso_only: boolean;
+	local_ad?: boolean;
+	portal_url?: string;
 }
 
 export const loginOptionsQueryOptions = queryOptions({

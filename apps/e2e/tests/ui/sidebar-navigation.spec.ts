@@ -353,7 +353,7 @@ test.describe("Sidebar Navigation - Mobile Behavior", () => {
 			await page.setViewportSize(viewport);
 			// Wait for layout to stabilize after viewport change
 			await page.waitForTimeout(100);
-			await page.goto("/");
+			await page.goto("/?admin=1");
 
 			// Check if we need to sign in or if we're already authenticated
 			const usernameField = page.getByRole("textbox", { name: "Username" });

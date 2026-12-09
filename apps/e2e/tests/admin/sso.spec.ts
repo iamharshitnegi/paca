@@ -15,7 +15,6 @@ import {
 	cleanupGlobalRolesByPrefix,
 	cleanupUsersByPrefix,
 	createUserWithGlobalPermissions,
-	ensureLoginForm,
 	newRunId,
 	RESTRICTED_PASSWORD,
 	signIn,
@@ -139,7 +138,6 @@ async function continueWithSso(
 	claims: Record<string, unknown>,
 ): Promise<void> {
 	await page.goto(`${BASE_URL}/`);
-	await ensureLoginForm(page);
 	await page
 		.getByRole("link", { name: `Continue with ${PROVIDER_NAME}` })
 		.click();
@@ -265,7 +263,6 @@ test.describe("Single sign-on (SSO)", () => {
 		test("The sign-in page offers enabled providers", async ({ browser }) => {
 			const page = await signedOutPage(browser);
 			await page.goto(`${BASE_URL}/`);
-			await ensureLoginForm(page);
 			await expect(
 				page.getByRole("link", { name: `Continue with ${PROVIDER_NAME}` }),
 			).toBeVisible();
@@ -340,7 +337,7 @@ test.describe("Single sign-on (SSO)", () => {
 
 			const visitor = await signedOutPage(browser);
 			await visitor.goto(`${BASE_URL}/`);
-			await ensureLoginForm(visitor);
+			await expect(visitor.getByRole("link", { name: "Continue with Sahayak" })).toBeVisible();
 			await expect(
 				visitor.getByRole("link", { name: `Continue with ${PROVIDER_NAME}` }),
 			).toHaveCount(0);

@@ -18,6 +18,7 @@ import (
 	"github.com/Paca-AI/api/internal/platform/authz/iam"
 	"github.com/Paca-AI/api/internal/platform/cache"
 	"github.com/Paca-AI/api/internal/platform/database"
+	"github.com/Paca-AI/api/internal/platform/directory"
 	"github.com/Paca-AI/api/internal/platform/logger"
 	"github.com/Paca-AI/api/internal/platform/messaging"
 	"github.com/Paca-AI/api/internal/platform/netguard"
@@ -94,6 +95,17 @@ type App struct {
 // New builds all dependencies and returns a ready-to-run App.
 func New(cfg *config.Config) (*App, error) {
 	log := logger.New(cfg.Env)
+	var ad *directory.LDAP
+	if cfg.LocalAD != nil {
+		ldapClient, err := directory.NewLDAP(*cfg.LocalAD)
+		if err != nil {
+			return nil, fmt.Errorf("bootstrap local AD login: %w", err)
+		}
+		if cfg.LocalAD.SkipTLSVerify {
+			log.Warn("LDAPS certificate verification is disabled for the local development profile")
+		}
+		ad = ldapClient
+	}
 
 	// --- Platform -----------------------------------------------------------
 	db, err := database.Open(database.Config{
@@ -615,6 +627,17 @@ func New(cfg *config.Config) (*App, error) {
 	}
 
 	authHandler := handler.NewAuthHandler(authService, cookieCfg).WithPasskeyLogin(authService)
+	if ad != nil {
+		authHandler.WithADLogin(ssoService.ADLogin(userRepo, ad))
+	}
+	ssoHandler := handler.NewSSOHandler(ssoService, authHandler, cfg.Server.PublicURL)
+	var portalURL string
+	if cfg.PortalLogin.Secret != "" {
+		portalURL = cfg.PortalLogin.Origin
+		ssoHandler.WithPortalLogin(cfg.PortalLogin.Origin, ssoService.PortalLogin(cfg.PortalLogin, userRepo, refreshStore))
+	}
+	mfaHandler := handler.NewMFAHandler(mfaService, userRepo).WithLoginThrottle(loginThrottle).
+		WithSignInOptions(ad != nil, portalURL)
 	deps := router.Deps{
 		TokenManager:        tokenManager,
 		APIKeyAuth:          apiKeyService,
@@ -629,8 +652,8 @@ func New(cfg *config.Config) (*App, error) {
 		Version:             handler.NewVersionHandler(cfg.Release, cacheStore, log),
 		Auth:                authHandler,
 		Session:             handler.NewSessionHandler(authService),
-		SSO:                 handler.NewSSOHandler(ssoService, authHandler, cfg.Server.PublicURL),
-		MFA:                 handler.NewMFAHandler(mfaService, userRepo).WithLoginThrottle(loginThrottle),
+		SSO:                 ssoHandler,
+		MFA:                 mfaHandler,
 		User:                handler.NewUserHandler(userService, authService).WithAvatarService(attachmentService),
 		Role:                handler.NewRoleHandler(roleService),
 		RoleAttachments:     httpmw.NewRoleServiceAttachments(roleService),

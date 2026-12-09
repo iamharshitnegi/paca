@@ -155,6 +155,7 @@ func New(deps Deps) http.Handler {
 			}
 			r.Route("/auth", func(r chi.Router) {
 				r.With(authLimit(deps.AuthRateLimit)).Post("/login", deps.Auth.Login)
+				r.With(authLimit(deps.AuthRateLimit)).Post("/login/ad", deps.Auth.ADLogin)
 				r.With(authLimit(deps.AuthRateLimit)).Post("/mfa/verify", deps.Auth.VerifyMFA)
 				r.With(authLimit(3*deps.AuthRateLimit)).Post("/refresh", deps.Auth.Refresh)
 				r.With(authLimit(3*deps.AuthRateLimit)).Post("/annotation-refresh", deps.Auth.AnnotationRefresh)
@@ -182,6 +183,7 @@ func New(deps Deps) http.Handler {
 				// browser navigations to and back from the provider.
 				if deps.SSO != nil {
 					r.Get("/sso/providers", deps.SSO.ListPublicProviders)
+					r.With(authLimit(deps.AuthRateLimit)).Post("/portal/login", deps.SSO.PortalLogin)
 					// Browser navigations: over the limit, back to the login
 					// page with an error rather than a bare JSON 429.
 					ssoLimited := http.HandlerFunc(deps.SSO.RateLimited)

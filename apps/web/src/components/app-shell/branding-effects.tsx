@@ -3,7 +3,7 @@ import { useBranding } from "@/hooks/use-branding";
 import { useThemeMode } from "@/hooks/use-theme-mode";
 
 const FAVICON_LINK_ID = "app-favicon";
-const DEFAULT_FAVICON_HREF = "/favicon.ico";
+const DEFAULT_FAVICON_HREF = "/torus-logo.webp";
 // Exported so useDocumentTitle (see hooks/use-document-title.ts) can prefix
 // the same base title with an unread count/project name without hardcoding
 // it a second time.
@@ -111,7 +111,7 @@ export function BrandingEffects() {
 			link.type = "image/png";
 		} else {
 			link.href = DEFAULT_FAVICON_HREF;
-			link.type = "image/x-icon";
+			link.type = "image/webp";
 		}
 	}, [faviconUrl]);
 

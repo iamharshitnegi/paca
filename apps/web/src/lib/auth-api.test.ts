@@ -39,6 +39,16 @@ describe("auth-api", () => {
 		});
 	});
 
+	it("uses the directory endpoint for the local profile", async () => {
+		mockPost.mockResolvedValue({});
+		await login("alice@example.com", "ad-password", false, true);
+		expect(mockPost).toHaveBeenCalledWith("/auth/login/ad", {
+			username: "alice@example.com",
+			password: "ad-password",
+			remember_me: false,
+		});
+	});
+
 	it("returns the challenge and its methods when a second factor is owed", async () => {
 		mockPost.mockResolvedValue({
 			data: {

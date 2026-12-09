@@ -484,19 +484,23 @@ func (s *Service) CompleteLogin(ctx context.Context, slug, baseURL, code, state,
 	if err != nil {
 		return nil, "", err
 	}
-	if s.ipCheck != nil {
-		if err := s.ipCheck.CheckIP(ctx, u, clientIP); err != nil {
-			return nil, "", err
-		}
-	}
-	if err := s.dropUnmeetablePasswordChange(ctx, u); err != nil {
-		return nil, "", err
-	}
-	pair, err := s.sessions.IssueSession(ctx, u, attempt.RememberMe)
+	pair, err := s.issueSession(ctx, u, clientIP, attempt.RememberMe)
 	if err != nil {
 		return nil, "", err
 	}
 	return pair, SafeRedirect(attempt.Redirect), nil
+}
+
+func (s *Service) issueSession(ctx context.Context, u *userdom.User, clientIP string, rememberMe bool) (*domainauth.TokenPair, error) {
+	if s.ipCheck != nil {
+		if err := s.ipCheck.CheckIP(ctx, u, clientIP); err != nil {
+			return nil, err
+		}
+	}
+	if err := s.dropUnmeetablePasswordChange(ctx, u); err != nil {
+		return nil, err
+	}
+	return s.sessions.IssueSession(ctx, u, rememberMe)
 }
 
 // dropUnmeetablePasswordChange clears u's must-change-password flag when

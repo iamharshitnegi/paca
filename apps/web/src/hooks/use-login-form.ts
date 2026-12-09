@@ -40,7 +40,7 @@ function loginErrorMessage(
  * `redirectTo` is a same-origin path (already sanitized by the route) to open
  * after signing in instead of the home page.
  */
-export function useLoginForm(redirectTo?: string) {
+export function useLoginForm(redirectTo?: string, localAD = false) {
 	const { t, i18n } = useTranslation("auth");
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
@@ -60,7 +60,7 @@ export function useLoginForm(redirectTo?: string) {
 		password: string,
 		rememberMe: boolean,
 	): Promise<void> {
-		const mfa = await login(username, password, rememberMe);
+		const mfa = await login(username, password, rememberMe, localAD);
 		if (mfa) {
 			savePendingMfa({
 				challenge: mfa.challenge,

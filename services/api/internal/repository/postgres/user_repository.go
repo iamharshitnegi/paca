@@ -239,6 +239,28 @@ func (r *UserRepository) FindByEmail(ctx context.Context, email string) (*userdo
 	return r.entityWithRoles(ctx, &row)
 }
 
+// FindExternalUserByEmail surfaces soft-deleted users so external sign-in cannot
+// recreate them. An explicitly created active account takes precedence.
+func (r *UserRepository) FindExternalUserByEmail(ctx context.Context, email string) (*userdom.User, error) {
+	var rows []userReadRow
+	err := r.db.SelectContext(ctx, &rows, `
+		SELECT `+userReadCols+`
+		FROM `+userFrom+`
+		WHERE lower(users.email) = lower($1)
+		ORDER BY a.deleted_at IS NULL DESC, a.created_at
+		LIMIT 2`, email)
+	if err != nil {
+		return nil, fmt.Errorf("user repo: find portal user by email: %w", err)
+	}
+	if len(rows) == 0 {
+		return nil, userdom.ErrNotFound
+	}
+	if len(rows) == 2 && rows[0].DeletedAt == nil && rows[1].DeletedAt == nil {
+		return nil, userdom.ErrEmailTaken
+	}
+	return r.entityWithRoles(ctx, &rows[0])
+}
+
 // FindByUsernameIncludingDeleted returns the user with the given username,
 // including rows that were soft-deleted.
 func (r *UserRepository) FindByUsernameIncludingDeleted(ctx context.Context, username string) (*userdom.User, error) {

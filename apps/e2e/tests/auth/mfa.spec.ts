@@ -576,7 +576,7 @@ test.describe("In the browser", () => {
 
 		// Sign out, then back in: password, then the code page.
 		await page.context().clearCookies();
-		await page.goto(`${BASE_URL}/`);
+		await page.goto(`${BASE_URL}/?admin=1`);
 		await page.getByRole("textbox", { name: "Username" }).fill(username);
 		await page
 			.getByRole("textbox", { name: "Password" })
@@ -624,7 +624,7 @@ test.describe("In the browser", () => {
 		const mfa = await enrollMfa(setup.ctx);
 		await setup.ctx.dispose();
 
-		await page.goto(`${BASE_URL}/`);
+		await page.goto(`${BASE_URL}/?admin=1`);
 		await page.getByRole("textbox", { name: "Username" }).fill(username);
 		await page
 			.getByRole("textbox", { name: "Password" })
@@ -656,7 +656,7 @@ test.describe("In the browser", () => {
 		});
 		expect(saved.ok()).toBeTruthy();
 
-		await page.goto(`${BASE_URL}/`);
+		await page.goto(`${BASE_URL}/?admin=1`);
 		await page.getByRole("textbox", { name: "Username" }).fill(username);
 		await page
 			.getByRole("textbox", { name: "Password" })

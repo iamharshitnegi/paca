@@ -1,6 +1,10 @@
 :3000 {
 	root * /srv
 	header -Server
+	header /login {
+		Referrer-Policy "no-referrer"
+		Cache-Control "no-store"
+	}
 
 	# Vite emits hashed filenames under /assets — cache aggressively
 	@assets path /assets/*

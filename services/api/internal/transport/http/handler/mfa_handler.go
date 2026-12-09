@@ -47,9 +47,18 @@ type MFAService interface {
 // accounts that policy forces onto MFA, and the admin login-security
 // endpoints. Route gates (not this handler) decide who may call what.
 type MFAHandler struct {
-	svc      MFAService
-	users    userdom.Repository
-	throttle domainauth.LoginThrottle
+	svc       MFAService
+	users     userdom.Repository
+	throttle  domainauth.LoginThrottle
+	localAD   bool
+	portalURL string
+}
+
+// WithSignInOptions reports the configured directory profile and portal destination.
+func (h *MFAHandler) WithSignInOptions(localAD bool, portalURL string) *MFAHandler {
+	h.localAD = localAD
+	h.portalURL = portalURL
+	return h
 }
 
 // WithLoginThrottle shares the sign-in wrong-password limiter with the
@@ -334,7 +343,7 @@ func (h *MFAHandler) LoginOptions(w http.ResponseWriter, r *http.Request) {
 		presenter.Error(w, r, err)
 		return
 	}
-	presenter.OK(w, r, dto.LoginOptionsResponse{SSOOnly: p.SSOOnly})
+	presenter.OK(w, r, dto.LoginOptionsResponse{SSOOnly: p.SSOOnly, LocalAD: h.localAD, PortalURL: h.portalURL})
 }
 
 // PutPolicy handles PUT /admin/auth-security.

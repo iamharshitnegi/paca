@@ -77,7 +77,7 @@ async function addPasskey(page: Page, name: string) {
 /** Drops the session and enters the password on the sign-in page. */
 async function passwordStep(page: Page, username: string) {
 	await page.context().clearCookies();
-	await page.goto(`${BASE_URL}/`);
+	await page.goto(`${BASE_URL}/?admin=1`);
 	await page.getByRole("textbox", { name: "Username" }).fill(username);
 	await page
 		.getByRole("textbox", { name: "Password" })
@@ -235,7 +235,7 @@ test.describe("When policy requires two-step verification", () => {
 		await addVirtualAuthenticator(page);
 
 		try {
-			await page.goto(`${BASE_URL}/`);
+			await page.goto(`${BASE_URL}/?admin=1`);
 			await page.getByRole("textbox", { name: "Username" }).fill(username);
 			await page
 				.getByRole("textbox", { name: "Password" })

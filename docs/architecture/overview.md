@@ -2,6 +2,56 @@
 
 Paca is a single open-source monorepo with a small set of clearly separated runtime surfaces.
 
+## System architecture
+
+```mermaid
+flowchart TB
+    Employee[Employee browser] -->|Signs in and opens Paca| Portal[Company portal]
+    Portal -->|Browser redirect with signed handoff| Employee
+    Employee -->|HTTPS and WebSocket| Gateway[Caddy gateway / Kubernetes ingress]
+    Bridge[Developer ACP bridge] -->|Outbound WebSocket| Gateway
+    MCP[External MCP clients and Paca MCP server] -->|REST with API key| Gateway
+
+    subgraph Paca[Self-hosted Paca runtime]
+        Web[React web application]
+        API[Go API / auth, IAM, product workflows and workers]
+        Realtime[Node.js realtime / Socket.IO and Yjs relay]
+        Runner[Go agent runner]
+        Plugins[WASM backend and frontend plugin bundles]
+        Sandbox[Goose / ACP agents and development environments]
+        Postgres[(PostgreSQL / durable product data)]
+        Valkey[(Valkey / sessions, cache and event streams)]
+        Objects[(RustFS or S3 / files and attachments)]
+    end
+
+    Gateway -->|Web app and portal landing page| Web
+    Gateway -->|REST API and portal token exchange| API
+    Gateway -->|Socket.IO| Realtime
+    Gateway -->|Bridge and environment WebSockets| Runner
+    Gateway -->|Storage proxy| Objects
+    API -->|Account, project and task data| Postgres
+    API -->|Sessions, change log and trigger events| Valkey
+    API -->|Files and attachment metadata workflow| Objects
+    API -->|Load and invoke backend modules| Plugins
+    Web -->|Load frontend extensions through gateway| Plugins
+    Valkey -->|Authorized event feed input| Realtime
+    Realtime -->|Access checks and collaboration persistence| API
+    Valkey -->|Agent trigger stream| Runner
+    Runner -->|Conversation status and events| Postgres
+    Runner -->|Live agent events| Valkey
+    Runner -->|Docker or Kubernetes lifecycle and ACP| Sandbox
+    Sandbox -->|Scoped Paca MCP tools| API
+    Sandbox -->|Agent inference and repository integrations| External[Model providers and Git hosts]
+```
+
+**Browser and gateway.** Employees work with projects, boards, backlogs, sprints, tasks, comments and documents in the React app. Caddy serves the app and routes requests to the API, realtime service, storage or agent runner. The portal link is an optional entry point. See [Company portal sign-in](../guides/portal-login.md) for the handoff sequence.
+
+**Application and data.** The Go API handles authentication, IAM authorization, workflow rules and most database writes. PostgreSQL stores accounts, projects, tasks, documents and agent history. S3-compatible object storage holds file content. Valkey handles sessions, coordination, caching and event delivery. See [Database schema](database-schema.md) and [Authorization](authorization.md).
+
+**Live updates.** The API writes domain events to Valkey. The realtime service checks access through the API, then sends the permitted changes to browser clients. A browser can also resume a project's change feed from its last cursor. See [Realtime service](../../services/realtime/README.md).
+
+**Agents and extensions.** The agent runner consumes job events, manages sandboxes and talks to agents over ACP. It writes its own conversation state to PostgreSQL and publishes live events to Valkey. MCP tools use the API's permissions. Frontend extensions add UI, and backend plugins run in a WASM sandbox behind the API's host interface. See [Agent runner](../ai-agent/agent-runner-service.md) and [Plugin architecture](../plugins/overview.md).
+
 ## Runtime Areas
 
 - `apps/web` — the user-facing application built with React, TanStack Start, and shadcn/ui.

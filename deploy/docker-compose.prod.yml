@@ -260,6 +260,10 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgres://${POSTGRES_USER:-paca}:${POSTGRES_PASSWORD:-changeme}@postgres:5432/${POSTGRES_DB:-paca}?sslmode=disable}
       REDIS_URL: ${REDIS_URL:-redis://:${VALKEY_PASSWORD:?VALKEY_PASSWORD is required — set it in your .env file (openssl rand -hex 32)}@valkey:6379/0}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required — set it in your .env file}
+      PORTAL_JWT_SECRET: ${PORTAL_JWT_SECRET:-}
+      PORTAL_JWT_ISSUER: ${PORTAL_JWT_ISSUER:-torus-company-portal}
+      PORTAL_JWT_AUDIENCE: ${PORTAL_JWT_AUDIENCE:-torus-paca}
+      PORTAL_LOGIN_ORIGIN: ${PORTAL_LOGIN_ORIGIN:-}
       JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-15m}
       JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-168h}
       JWT_REFRESH_SESSION_TTL: ${JWT_REFRESH_SESSION_TTL:-24h}

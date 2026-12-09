@@ -33,7 +33,7 @@ export class LoginPage {
 	}
 
 	async goto() {
-		await this.page.goto("/");
+		await this.page.goto("/?admin=1");
 	}
 
 	async fill(username: string, password: string) {

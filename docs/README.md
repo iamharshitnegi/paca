@@ -18,6 +18,7 @@ This directory is the main documentation home for Paca.
 - [guides/iam-authorization.md](guides/iam-authorization.md): start here for authorization: principals, roles, attachments, how a request is decided, the full actions/resources/conditions reference, built-in roles, guard rails, the web UI and troubleshooting.
 - [guides/roles-and-policies.md](guides/roles-and-policies.md): writing roles and policies, the Simple and Advanced editors, and worked examples (read-only, per-project developer, restricting an agent, sprint-limited access).
 - [guides/sso-oidc.md](guides/sso-oidc.md): letting users sign in with an OpenID Connect identity provider (Google, Entra ID, Okta, Keycloak, …).
+- [guides/portal-login.md](guides/portal-login.md): configuring signed token handoffs from the company portal.
 - [api/README.md](api/README.md): API and event contract documentation index.
 - [api/http-design.md](api/http-design.md): HTTP API paths, endpoint responsibilities, and future resource design.
 - [api/roles-and-policies.md](api/roles-and-policies.md): roles, role assignment, validate/simulate and "my permissions" endpoints.

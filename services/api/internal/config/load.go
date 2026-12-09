@@ -5,6 +5,7 @@ package config
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -26,6 +27,22 @@ const (
 func Load() (*Config, error) {
 	// .env is optional; ignore "file not found" error.
 	_ = godotenv.Load()
+	runtimeEnv := env("ENV", "development")
+	var localAD *LDAPConfig
+	if runtimeEnv == "development" && env("PROFILE", "") == "local" {
+		skipTLSVerify, err := strconv.ParseBool(env("LDAP_SKIP_TLS_VERIFY", "false"))
+		if err != nil {
+			return nil, fmt.Errorf("config: LDAP_SKIP_TLS_VERIFY: %w", err)
+		}
+		localAD = &LDAPConfig{
+			URL:           env("LDAP_URL", ""),
+			BindDN:        env("LDAP_BIND_DN", ""),
+			BindPassword:  env("LDAP_BIND_PASSWORD", ""),
+			BaseDN:        env("LDAP_BASE_DN", ""),
+			CAFile:        env("LDAP_CA_FILE", ""),
+			SkipTLSVerify: skipTLSVerify,
+		}
+	}
 
 	// An unparseable value keeps the permissive default rather than silently
 	// disabling a feature an operator still expects — agent-runner applies the
@@ -72,6 +89,22 @@ func Load() (*Config, error) {
 	secret, err := requireEnv("JWT_SECRET")
 	if err != nil {
 		errs = append(errs, err)
+	}
+	portal := PortalLoginConfig{
+		Secret:   env("PORTAL_JWT_SECRET", ""),
+		Issuer:   env("PORTAL_JWT_ISSUER", "torus-company-portal"),
+		Audience: env("PORTAL_JWT_AUDIENCE", "torus-paca"),
+		Origin:   strings.TrimRight(env("PORTAL_LOGIN_ORIGIN", ""), "/"),
+	}
+	if portal.Secret != "" {
+		if len(portal.Secret) < 32 || portal.Secret == secret {
+			errs = append(errs, errors.New("config: PORTAL_JWT_SECRET must be at least 32 bytes and differ from JWT_SECRET"))
+		}
+		origin, err := url.Parse(portal.Origin)
+		if err != nil || origin.Hostname() == "" || origin.User != nil ||
+			origin.Scheme != "https" || portal.Origin != origin.Scheme+"://"+origin.Host {
+			errs = append(errs, errors.New("config: PORTAL_LOGIN_ORIGIN must be an HTTPS origin when portal login is enabled"))
+		}
 	}
 
 	dsn, err := requireEnv("DATABASE_URL")
@@ -172,7 +205,7 @@ func Load() (*Config, error) {
 	}
 
 	return &Config{
-		Env: env("ENV", "development"),
+		Env: runtimeEnv,
 		// Defaults to true: an existing deployment that never set this keeps
 		// offering docker toggles exactly as before.
 		DockerInSandbox: dockerInSandbox,
@@ -203,6 +236,8 @@ func Load() (*Config, error) {
 			RefreshTTL:        refreshTTL,
 			RefreshSessionTTL: refreshSessionTTL,
 		},
+		PortalLogin: portal,
+		LocalAD:     localAD,
 		Admin: AdminConfig{
 			Username: adminUser,
 			Password: adminPass,

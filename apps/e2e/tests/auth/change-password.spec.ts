@@ -67,14 +67,11 @@ async function cleanupPasswordChangeUsers(request: APIRequestContext) {
 }
 
 async function expectLoginPage(page: Page) {
-	await expect(page.getByRole("textbox", { name: "Username" })).toBeVisible();
-	await expect(page.getByRole("textbox", { name: "Password" })).toBeVisible();
-	await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
+	await expect(page.getByRole("link", { name: "Continue with Sahayak" })).toBeVisible();
 }
 
 async function login(page: Page, username: string, password: string) {
 	await page.goto("/");
-	await expectLoginPage(page);
 	await ensureLoginForm(page);
 	await page.getByRole("textbox", { name: "Username" }).fill(username);
 	await page.getByRole("textbox", { name: "Password" }).fill(password);
@@ -479,7 +476,7 @@ test.describe("Forced password change", () => {
 		// 4. Verify the temporary password no longer grants access.
 		await login(page, username, temporaryPassword);
 		await expect(page.getByText("Invalid username or password.")).toBeVisible();
-		await expect(page).toHaveURL(/\/$/);
+		await expect(page).toHaveURL(/\/\?admin=1$/);
 	});
 
 	test("The new password grants access to the workspace", async ({

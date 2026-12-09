@@ -16,6 +16,45 @@ func TestEnv(t *testing.T) {
 	}
 }
 
+func TestLoad_LocalADProfile(t *testing.T) {
+	t.Setenv("JWT_SECRET", "test-jwt-secret")
+	t.Setenv("DATABASE_URL", "postgres://test")
+	t.Setenv("REDIS_URL", "redis://localhost:6379/0")
+	t.Setenv("ADMIN_USERNAME", "test-admin")
+	t.Setenv("ADMIN_PASSWORD", "test-password")
+	t.Setenv("STORAGE_ACCESS_KEY_ID", "test-storage-id")
+	t.Setenv("STORAGE_SECRET_ACCESS_KEY", "test-storage-secret")
+	t.Setenv("AI_AGENT_INTERNAL_KEY", "test-agent-key")
+	t.Setenv("LDAP_URL", "ldaps://ad.example.com:636")
+	for _, tc := range []struct {
+		name, env, profile string
+		skipTLSVerify      string
+		enabled            bool
+		wantSkipTLSVerify  bool
+	}{
+		{"local development", "development", "local", "", true, false},
+		{"local development opt-in", "development", "local", "true", true, true},
+		{"normal development", "development", "", "true", false, false},
+		{"deployed local flag", "production", "local", "true", false, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv("ENV", tc.env)
+			t.Setenv("PROFILE", tc.profile)
+			t.Setenv("LDAP_SKIP_TLS_VERIFY", tc.skipTLSVerify)
+			cfg, err := Load()
+			if err != nil {
+				t.Fatal(err)
+			}
+			if (cfg.LocalAD != nil) != tc.enabled {
+				t.Fatalf("AD profile enabled = %t, want %t", cfg.LocalAD != nil, tc.enabled)
+			}
+			if cfg.LocalAD != nil && cfg.LocalAD.SkipTLSVerify != tc.wantSkipTLSVerify {
+				t.Fatalf("skip LDAPS verification = %t, want %t", cfg.LocalAD.SkipTLSVerify, tc.wantSkipTLSVerify)
+			}
+		})
+	}
+}
+
 func TestRequireEnv(t *testing.T) {
 	t.Setenv("REQ_KEY", "ok")
 	v, err := requireEnv("REQ_KEY")

@@ -43,6 +43,27 @@ type Config struct {
 	// submitting it.
 	DockerInSandbox bool
 	Env             string // development | production
+
+	PortalLogin PortalLoginConfig
+	LocalAD     *LDAPConfig
+}
+
+// PortalLoginConfig identifies the company portal and its separate signing key.
+type PortalLoginConfig struct {
+	Secret   string
+	Issuer   string
+	Audience string
+	Origin   string
+}
+
+// LDAPConfig holds the directory connection settings for the local profile.
+type LDAPConfig struct {
+	URL           string
+	BindDN        string
+	BindPassword  string
+	BaseDN        string
+	CAFile        string
+	SkipTLSVerify bool
 }
 
 // ReleaseConfig holds settings for the "new version available" check that the

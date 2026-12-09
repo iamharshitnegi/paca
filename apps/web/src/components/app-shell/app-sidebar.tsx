@@ -59,6 +59,7 @@ import {
 	useState,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { WorkspaceLogo } from "@/components/app-shell/workspace-logo";
 import { FilesSidebarSection } from "@/components/files/files-sidebar-section";
 import {
 	DocFolderFileRows,
@@ -1243,7 +1244,6 @@ function ProjectSwitcher({
 		isLoadingMore: isFetchingNextPage,
 		onLoadMore: () => void fetchNextPage(),
 	});
-	const { resolvedMode } = useThemeMode();
 	const branding = useBranding();
 	// Outside a project the switcher stands for the workspace, under its brand.
 	const label = currentProjectId
@@ -1262,15 +1262,7 @@ function ProjectSwitcher({
 					className="shrink-0"
 				/>
 			) : (
-				<img
-					src={
-						branding?.logo_thumb_url ??
-						branding?.logo_url ??
-						(resolvedMode === "dark" ? "/paca-logo-dark.svg" : "/paca-logo.svg")
-					}
-					alt={t("brand.logoAlt")}
-					className="size-8 shrink-0"
-				/>
+				<WorkspaceLogo />
 			)}
 			<span
 				className={cn(

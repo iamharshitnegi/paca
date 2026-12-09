@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
 		const user = await queryClient
 			.fetchQuery(currentUserQueryOptions)
 			.catch(() => null);
-		if (user) {
+		if (user && search.sso_error !== "portal_login_failed") {
 			// Already signed in (e.g. the session was refreshed meanwhile).
 			if (search.redirect) throw redirect({ href: search.redirect });
 			throw redirect({ to: "/home" });

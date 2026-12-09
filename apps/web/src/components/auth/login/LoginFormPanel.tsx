@@ -3,6 +3,7 @@ import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { WorkspaceLogo } from "@/components/app-shell/workspace-logo";
 import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +19,8 @@ import { FieldError } from "./FieldError";
 import { MfaLoginSetup } from "./MfaLoginSetup";
 import { SsoErrorNotice, SsoSignInButtons } from "./SsoSignIn";
 
+const SAHAYAK_URL = "https://sahayak.torusfinancialmarkets.com/";
+
 /** The login page's own URL, keeping where to go after signing in. */
 function loginHref(redirectTo: string | undefined, admin: boolean): string {
 	const params = new URLSearchParams();
@@ -28,9 +31,8 @@ function loginHref(redirectTo: string | undefined, admin: boolean): string {
 }
 
 /**
- * The sign-in form. When the instance is SSO-only, only the SSO providers are
- * offered; the password form stays reachable for the default super admin
- * through a "Sign in as administrator" link (`adminSignIn`, i.e. `/?admin=1`).
+ * Local development shows AD credentials. The normal entry point starts at
+ * Sahayak, with Paca password sign-in available via the administrator link.
  */
 export function LoginFormPanel({
 	ssoError,
@@ -43,20 +45,27 @@ export function LoginFormPanel({
 } = {}) {
 	const { t } = useTranslation("auth");
 	const { t: tCommon } = useTranslation("common");
-	const { form, serverError, mfaSetup, finishMfaSetup } =
-		useLoginForm(redirectTo);
 	const [showPassword, setShowPassword] = useState(false);
 	const { data: loginOptions } = useQuery(loginOptionsQueryOptions);
 	const ssoOnly = loginOptions?.sso_only === true;
-	const showPasswordForm = !ssoOnly || adminSignIn;
+	const localProfile = loginOptions?.local_ad === true;
+	const localAD = localProfile && !adminSignIn;
+	const showPasswordForm = localAD || adminSignIn;
+	const { form, serverError, mfaSetup, finishMfaSetup } = useLoginForm(
+		redirectTo,
+		localAD,
+	);
 	const { data: ssoProviders, isError: ssoProvidersFailed } = useQuery({
 		...publicSsoProvidersQueryOptions,
-		enabled: ssoOnly,
+		enabled: !localProfile,
 	});
+	const showOIDC = !localProfile && (ssoProviders?.length ?? 0) > 0;
 	const branding = useBranding();
-	const logoUrl = branding?.logo_thumb_url ?? branding?.logo_url;
-	const logoSrc = logoUrl ?? "/paca-logo.svg";
 	const brandName = branding?.brand_name;
+	const validateLoginUsername = (value: string) =>
+		localAD && value.trim() ? undefined : validateUsername(value, tCommon);
+	const validateLoginPassword = (value: string) =>
+		localAD && value ? undefined : validatePassword(value, tCommon);
 
 	const rememberMeField = (
 		<form.Field name="rememberMe">
@@ -96,13 +105,7 @@ export function LoginFormPanel({
 			<div className="relative">
 				{/* Mobile logo */}
 				<div className="mb-7 flex items-center gap-2.5 lg:hidden">
-					<img
-						src={logoSrc}
-						alt={t("brand.logoAlt")}
-						width={127}
-						height={175}
-						className="h-auto w-8"
-					/>
+					<WorkspaceLogo />
 					<span className="text-base font-bold tracking-tight text-(--sea-ink)">
 						{brandName ?? "paca"}
 					</span>
@@ -113,7 +116,11 @@ export function LoginFormPanel({
 					{t("login.title")}
 				</h1>
 				<p className="mb-8 text-sm text-(--sea-ink-soft)">
-					{t("login.subtitle")}
+					{localAD
+						? t("login.adSubtitle")
+						: adminSignIn
+							? t("login.subtitle")
+							: t("login.sahayakSubtitle")}
 				</p>
 
 				<SsoErrorNotice code={ssoError} />
@@ -124,7 +131,9 @@ export function LoginFormPanel({
 					</p>
 				) : null}
 				{ssoOnly &&
+				!localProfile &&
 				!adminSignIn &&
+				!loginOptions?.portal_url &&
 				(ssoProvidersFailed || ssoProviders?.length === 0) ? (
 					<div
 						role="alert"
@@ -147,8 +156,8 @@ export function LoginFormPanel({
 						<form.Field
 							name="username"
 							validators={{
-								onBlur: ({ value }) => validateUsername(value, tCommon),
-								onChange: ({ value }) => validateUsername(value, tCommon),
+								onBlur: ({ value }) => validateLoginUsername(value),
+								onChange: ({ value }) => validateLoginUsername(value),
 							}}
 						>
 							{(field) => (
@@ -183,8 +192,8 @@ export function LoginFormPanel({
 						<form.Field
 							name="password"
 							validators={{
-								onBlur: ({ value }) => validatePassword(value, tCommon),
-								onChange: ({ value }) => validatePassword(value, tCommon),
+								onBlur: ({ value }) => validateLoginPassword(value),
+								onChange: ({ value }) => validateLoginPassword(value),
 							}}
 						>
 							{(field) => (
@@ -268,31 +277,35 @@ export function LoginFormPanel({
 						</form.Subscribe>
 					</form>
 				) : (
-					// Keep me signed in applies to the SSO session too.
-					rememberMeField
+					<div className="space-y-5">
+						<a
+							href={loginOptions?.portal_url ?? SAHAYAK_URL}
+							className={cn(buttonVariants({ size: "lg" }), "h-11 w-full")}
+						>
+							{t("login.sahayakSignIn")}
+						</a>
+						{showOIDC && rememberMeField}
+					</div>
 				)}
 
-				<form.Subscribe selector={(state) => state.values.rememberMe}>
-					{(rememberMe) => (
-						<SsoSignInButtons
-							rememberMe={rememberMe}
-							divider={showPasswordForm}
-						/>
-					)}
-				</form.Subscribe>
+				{showOIDC && (
+					<form.Subscribe selector={(state) => state.values.rememberMe}>
+						{(rememberMe) => (
+							<SsoSignInButtons rememberMe={rememberMe} divider />
+						)}
+					</form.Subscribe>
+				)}
 
-				{ssoOnly ? (
-					<p className="mt-5 text-center text-sm">
-						<a
-							href={loginHref(redirectTo, !adminSignIn)}
-							className="font-medium text-(--sea-ink-soft) underline-offset-4 hover:text-(--sea-ink) hover:underline"
-						>
-							{adminSignIn
-								? t("login.ssoOnly.backToSso")
-								: t("login.ssoOnly.adminSignIn")}
-						</a>
-					</p>
-				) : null}
+				<p className="mt-5 text-center text-sm">
+					<a
+						href={loginHref(redirectTo, !adminSignIn)}
+						className="font-medium text-(--sea-ink-soft) underline-offset-4 hover:text-(--sea-ink) hover:underline"
+					>
+						{adminSignIn
+							? t(localProfile ? "login.signIn" : "login.ssoOnly.backToSso")
+							: t("login.ssoOnly.adminSignIn")}
+					</a>
+				</p>
 
 				{/* Divider + admin note */}
 				<div className="mt-6 border-t border-(--line) pt-5">

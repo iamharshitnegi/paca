@@ -91,7 +91,7 @@ describe("useLoginForm", () => {
 			});
 		});
 
-		expect(login).toHaveBeenCalledWith("alice", "password123", true);
+		expect(login).toHaveBeenCalledWith("alice", "password123", true, false);
 		// The login flow invalidates the entire "auth" namespace so both the
 		// "auth"/"me" and "auth"/"me-optional" caches are refreshed.
 		expect(mocks.invalidateQueriesMock).toHaveBeenCalledWith({

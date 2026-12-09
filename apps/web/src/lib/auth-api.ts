@@ -68,6 +68,7 @@ export async function login(
 	username: string,
 	password: string,
 	rememberMe: boolean,
+	localAD = false,
 ): Promise<MfaChallenge | null> {
 	const { data } = await apiClient.instance.post<
 		SuccessEnvelope<{
@@ -75,7 +76,7 @@ export async function login(
 			mfa_challenge?: string;
 			mfa_methods?: MfaMethod[] | null;
 		}>
-	>("/auth/login", {
+	>(localAD ? "/auth/login/ad" : "/auth/login", {
 		username,
 		password,
 		remember_me: rememberMe,

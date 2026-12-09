@@ -45,9 +45,11 @@ type SSOService interface {
 
 // SSOHandler serves SSO sign-in (public) and provider management (admin).
 type SSOHandler struct {
-	svc       SSOService
-	auth      *AuthHandler
-	publicURL string
+	svc          SSOService
+	auth         *AuthHandler
+	publicURL    string
+	portalOrigin string
+	portalLogin  func(context.Context, string, string) (*domainauth.TokenPair, error)
 }
 
 // NewSSOHandler returns an SSOHandler. auth supplies the session cookies —

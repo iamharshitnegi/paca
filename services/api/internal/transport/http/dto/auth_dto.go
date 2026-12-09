@@ -128,7 +128,9 @@ type AuthSecurityPolicy struct {
 type LoginOptionsResponse struct {
 	// SSOOnly means only SSO sign-in is offered; the password form is kept
 	// for the default super admin behind a separate entry.
-	SSOOnly bool `json:"sso_only"`
+	SSOOnly   bool   `json:"sso_only"`
+	LocalAD   bool   `json:"local_ad,omitempty"`
+	PortalURL string `json:"portal_url,omitempty"`
 }
 
 // AllowedCIDRsRequest is an account's IP/CIDR allow-list; empty is unrestricted.

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PartyPopper, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { WorkspaceLogo } from "@/components/app-shell/workspace-logo";
 import { SetPasswordForm } from "@/components/auth/SetPasswordForm";
 import LanguageToggle from "@/components/LanguageToggle";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -43,15 +44,7 @@ function SetPasswordPage() {
 							<div className="pointer-events-none absolute right-0 top-1/2 h-64 w-64 -translate-y-1/2 translate-x-[42%] rounded-full border border-white/7" />
 							<div className="relative">
 								<div className="mb-10 flex items-center gap-3">
-									<div className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/6 shadow-sm shadow-black/40">
-										<img
-											src="/paca-logo-dark.svg"
-											alt={t("brand.logoAlt")}
-											width={127}
-											height={175}
-											className="h-auto w-5 brightness-0 invert"
-										/>
-									</div>
+									<WorkspaceLogo className="h-9" />
 									<span className="text-xl font-bold tracking-tight text-white">
 										paca
 									</span>

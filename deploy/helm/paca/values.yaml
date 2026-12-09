@@ -246,6 +246,12 @@ api:
     accessTtl: 15m
     refreshTtl: 168h
     refreshSessionTtl: 24h
+  portalLogin:
+    # Name of a Secret containing PORTAL_JWT_SECRET. Empty disables portal sign-in.
+    existingSecret: ""
+    origin: ""
+    issuer: torus-company-portal
+    audience: torus-paca
   # Set to false only when TLS isn't terminated anywhere in front of this
   # deployment (plain HTTP end to end) — matches docker-compose.prod.yml's
   # COOKIE_SECURE. This includes the no-Ingress, empty-publicUrl quick

@@ -161,6 +161,8 @@
 	log {
 		output stdout
 	}
+	# The portal handoff URL contains a short-lived sign-in credential.
+	log_skip /login
 
 	header {
 		X-Frame-Options "DENY"

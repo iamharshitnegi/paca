@@ -6,6 +6,8 @@ import { LoginFormPanel } from "./LoginFormPanel";
 
 const mocks = vi.hoisted(() => ({
 	ssoOnly: false,
+	localAD: false,
+	portalURL: undefined as string | undefined,
 	providers: [{ slug: "corp", display_name: "Corp SSO" }] as {
 		slug: string;
 		display_name: string;
@@ -18,7 +20,15 @@ vi.mock("@/lib/api-client", () => ({
 		instance: {
 			get: vi.fn(async (url: string) => {
 				if (url === "/auth/login-options") {
-					return { data: { data: { sso_only: mocks.ssoOnly } } };
+					return {
+						data: {
+							data: {
+								sso_only: mocks.ssoOnly,
+								local_ad: mocks.localAD,
+								portal_url: mocks.portalURL,
+							},
+						},
+					};
 				}
 				if (url === "/auth/sso/providers") {
 					if (mocks.providersFail) throw new Error("network");
@@ -43,20 +53,52 @@ function renderPanel(props: Parameters<typeof LoginFormPanel>[0] = {}) {
 
 beforeEach(() => {
 	mocks.ssoOnly = false;
+	mocks.localAD = false;
+	mocks.portalURL = undefined;
 	mocks.providersFail = false;
 	mocks.providers = [{ slug: "corp", display_name: "Corp SSO" }];
 });
 
 describe("LoginFormPanel", () => {
-	it("offers the password form and SSO side by side by default", async () => {
+	it("offers Sahayak and keeps Paca passwords behind the administrator link", async () => {
+		renderPanel();
+		expect(
+			screen.getByRole("link", { name: "Continue with Sahayak" }),
+		).toHaveAttribute("href", "https://sahayak.torusfinancialmarkets.com/");
+		expect(
+			await screen.findByRole("link", { name: /continue with corp sso/i }),
+		).toBeInTheDocument();
+		expect(screen.queryByLabelText(/username/i)).toBeNull();
+		expect(
+			screen.getByRole("link", { name: /sign in as administrator/i }),
+		).toBeInTheDocument();
+		expect(screen.getByAltText("Torus Digital")).toHaveAttribute(
+			"src",
+			"/torus-logo.webp",
+		);
+	});
+
+	it("shows the AD credential form for the local profile", async () => {
+		mocks.localAD = true;
+		renderPanel();
+		expect(
+			await screen.findByText(/corporate Active Directory/i),
+		).toBeInTheDocument();
+		expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
+		expect(
+			screen.queryByRole("link", { name: "Continue with Sahayak" }),
+		).toBeNull();
+	});
+
+	it("uses the configured portal origin as the Sahayak destination", async () => {
+		mocks.portalURL = "https://portal.example.com";
 		renderPanel();
 		expect(
 			await screen.findByRole("link", { name: /continue with corp sso/i }),
 		).toBeInTheDocument();
-		expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
 		expect(
-			screen.queryByRole("link", { name: /sign in as administrator/i }),
-		).toBeNull();
+			screen.getByRole("link", { name: "Continue with Sahayak" }),
+		).toHaveAttribute("href", mocks.portalURL);
 	});
 
 	it("offers only SSO when the instance is SSO-only, with a link to the administrator sign-in", async () => {
@@ -68,7 +110,7 @@ describe("LoginFormPanel", () => {
 		});
 		expect(admin).toHaveAttribute("href", "/?admin=1&redirect=%2Fprojects");
 		expect(
-			screen.getByRole("link", { name: /continue with corp sso/i }),
+			await screen.findByRole("link", { name: /continue with corp sso/i }),
 		).toBeInTheDocument();
 		expect(screen.queryByLabelText(/username/i)).toBeNull();
 		expect(screen.queryByLabelText(/password/i)).toBeNull();
@@ -88,7 +130,7 @@ describe("LoginFormPanel", () => {
 		expect(back).toHaveAttribute("href", "/");
 		expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
 		expect(
-			screen.getByText(/only the default administrator account/i),
+			await screen.findByText(/only the default administrator account/i),
 		).toBeInTheDocument();
 	});
 

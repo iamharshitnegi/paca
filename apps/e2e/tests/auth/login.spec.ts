@@ -28,7 +28,7 @@ test.describe("Authentication", () => {
 	test("shows error on invalid username", async ({ loginPage }) => {
 		await loginPage.login("nonexistentuser", "wrongpassword");
 		await expect(loginPage.errorMessage).toBeVisible();
-		await expect(loginPage.page).toHaveURL("/");
+		await expect(loginPage.page).toHaveURL("/?admin=1");
 		await expect(loginPage.usernameInput).toHaveValue("nonexistentuser");
 		await expect(loginPage.passwordInput).toHaveValue("wrongpassword");
 	});
@@ -39,7 +39,7 @@ test.describe("Authentication", () => {
 			"wrongpassword123",
 		);
 		await expect(loginPage.errorMessage).toBeVisible();
-		await expect(loginPage.page).toHaveURL("/");
+		await expect(loginPage.page).toHaveURL("/?admin=1");
 		await expect(loginPage.usernameInput).toHaveValue(
 			process.env.E2E_USERNAME ?? "admin",
 		);

@@ -32,7 +32,7 @@ export default async function globalSetup(config: FullConfig) {
 	const context = await browser.newContext();
 	const page = await context.newPage();
 
-	await page.goto(`${baseURL}/`);
+	await page.goto(`${baseURL}/?admin=1`);
 	await page.getByRole("textbox", { name: "Username" }).fill(username);
 	await page.getByRole("textbox", { name: "Password" }).fill(password);
 	await page.getByRole("button", { name: "Sign in" }).click();

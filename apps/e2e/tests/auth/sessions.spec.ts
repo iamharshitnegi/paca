@@ -195,7 +195,7 @@ test.describe("Signing a device out", () => {
 			expect(await whoAmIStatus(other.context)).toBe(401);
 			await other.page.reload();
 			await expect(
-				other.page.getByRole("textbox", { name: "Username" }),
+				other.page.getByRole("link", { name: "Continue with Sahayak" }),
 			).toBeVisible();
 
 			// This device is unaffected.

@@ -56,6 +56,21 @@ spec:
                   key: JWT_SECRET
             - name: JWT_ACCESS_TTL
               value: {{ .Values.api.jwt.accessTtl | quote }}
+            {{- with .Values.api.portalLogin }}
+            {{- if .existingSecret }}
+            - name: PORTAL_JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .existingSecret | quote }}
+                  key: PORTAL_JWT_SECRET
+            - name: PORTAL_LOGIN_ORIGIN
+              value: {{ required "api.portalLogin.origin is required for portal login" .origin | quote }}
+            - name: PORTAL_JWT_ISSUER
+              value: {{ .issuer | quote }}
+            - name: PORTAL_JWT_AUDIENCE
+              value: {{ .audience | quote }}
+            {{- end }}
+            {{- end }}
             - name: JWT_REFRESH_TTL
               value: {{ .Values.api.jwt.refreshTtl | quote }}
             - name: JWT_REFRESH_SESSION_TTL

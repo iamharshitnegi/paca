@@ -31,13 +31,13 @@ export async function authRequest(request: APIRequestContext): Promise<void> {
  * to a blank page while the API is busy with other workers; one reload fixes it.
  */
 export async function ensureLoginForm(page: Page): Promise<void> {
-	try {
-		await page
-			.getByRole("textbox", { name: "Username" })
-			.waitFor({ state: "visible", timeout: 10_000 });
-	} catch {
-		await page.reload();
+	const username = page.getByRole("textbox", { name: "Username" });
+	const adminSignIn = page.getByRole("link", { name: "Sign in as administrator" });
+	await expect(username.or(adminSignIn).first()).toBeVisible();
+	if (!(await username.isVisible())) {
+		await adminSignIn.click();
 	}
+	await expect(username).toBeVisible();
 }
 
 export async function signIn(

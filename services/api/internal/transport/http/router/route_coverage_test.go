@@ -138,6 +138,7 @@ func walkGates(t *testing.T, deps Deps) []routeGates {
 var ssoOpenRoutes = []string{
 	// The login page lists the enabled providers before anyone is signed in.
 	"GET /api/v1/auth/sso/providers",
+	"POST /api/v1/auth/portal/login",
 	// Top-level browser navigations to and back from the identity provider:
 	// the provider's signed response (state + code) is the credential.
 	"GET /api/v1/auth/sso/{slug}/login",
