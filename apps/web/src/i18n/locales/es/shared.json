@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Actualización disponible",
-			"upstream": "Paca lanzó la versión {{version}}.",
+			"upstream": "Sanchalan lanzó la versión {{version}}.",
 			"fork": "Tu versión {{version}} está disponible.",
 			"current": "Estás en la {{version}}.",
 			"viewRelease": "Ver versión",
@@ -137,7 +137,7 @@
 		"gettingStarted": {
 			"title": "Primeros pasos",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Completa estos pasos para aprovechar todo el potencial de Paca.",
+			"subtitle": "Completa estos pasos para aprovechar todo el potencial de Sanchalan.",
 			"steps": {
 				"createProject": {
 					"title": "Crea tu primer proyecto",
@@ -173,11 +173,10 @@
 			}
 		},
 		"about": {
-			"title": "Cómo funciona Paca",
+			"title": "Cómo funciona Sanchalan",
 			"descriptionLead": "Combina la creatividad humana con la velocidad de la IA en un tablero scrumban compartido. Las tareas fluyen a través del ciclo",
 			"workflow": "Planificar → Actuar → Verificar → Adaptar",
-			"descriptionTrail": "con total transparencia sobre quién — humano o IA — hizo qué.",
-			"openSource": "Código abierto · Apache-2.0"
+			"descriptionTrail": "con total transparencia sobre quién — humano o IA — hizo qué."
 		},
 		"createDialog": {
 			"title": "Nuevo proyecto",
@@ -185,7 +184,7 @@
 			"nameLabel": "Nombre del proyecto *",
 			"namePlaceholder": "p. ej. Platform v3",
 			"prefixLabel": "Prefijo de ID de tarea",
-			"prefixHint": "(p. ej. PACA)",
+			"prefixHint": "(p. ej. SANCH)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "Las tareas se etiquetarán como",
 			"descriptionLabel": "Descripción",
@@ -198,7 +197,7 @@
 				"nameTaken": "Ya existe un proyecto con este nombre.",
 				"nameInvalid": "El nombre del proyecto está vacío o no es válido.",
 				"prefixTaken": "Otro proyecto ya utiliza este prefijo.",
-				"prefixInvalid": "El prefijo debe tener entre 1 y 10 letras mayúsculas/dígitos (p. ej. PACA).",
+				"prefixInvalid": "El prefijo debe tener entre 1 y 10 letras mayúsculas/dígitos (p. ej. SANCH).",
 				"generic": "Algo salió mal. Inténtalo de nuevo."
 			}
 		},

@@ -6,10 +6,10 @@
  * query-string parameter of the same name.
  */
 
-export const FEEDBACK_REPO_URL = "https://github.com/Paca-AI/paca";
+import { PRODUCT_REPO_URL } from "./product-brand";
 
 /** GitHub's template chooser: lets the user pick bug report or feature request. */
-export const FEEDBACK_NEW_ISSUE_URL = `${FEEDBACK_REPO_URL}/issues/new/choose`;
+export const FEEDBACK_NEW_ISSUE_URL = `${PRODUCT_REPO_URL}/issues/new/choose`;
 
 export type FeedbackKind = "bug" | "feature";
 
@@ -81,7 +81,7 @@ export function buildIssueUrl(draft: FeedbackDraft): {
 		const title = draft.title?.trim();
 		if (title) params.set("title", TITLE_PREFIX[draft.kind] + title);
 		for (const [key, value] of Object.entries(fields)) params.set(key, value);
-		return `${FEEDBACK_REPO_URL}/issues/new?${params.toString()}`;
+		return `${PRODUCT_REPO_URL}/issues/new?${params.toString()}`;
 	};
 
 	let url = build();

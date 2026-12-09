@@ -25,6 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import type { PluginKnownPermission } from "@/lib/plugin-api";
 import { applyHint, policyHints } from "@/lib/policy";
+import { PRODUCT_REPO_URL } from "@/lib/product-brand";
 import {
 	attributeSchemaQueryOptions,
 	knownActionsQueryOptions,
@@ -60,8 +61,7 @@ interface PolicyEditorProps {
  * document as JSON (advanced). Both edit one policy; see usePolicyEditor.
  */
 /** The guide to writing role policies, linked from the Advanced (JSON) view. */
-export const IAM_DOCS_URL =
-	"https://github.com/Paca-AI/paca/blob/HEAD/docs/guides/iam-authorization.md";
+export const IAM_DOCS_URL = `${PRODUCT_REPO_URL}/blob/HEAD/docs/guides/iam-authorization.md`;
 
 export function PolicyEditor({
 	editor,

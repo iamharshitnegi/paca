@@ -130,7 +130,7 @@
 		"subtitle": "Elige cómo quieres recibir avisos.",
 		"push": {
 			"title": "Notificaciones push",
-			"description": "Recibe una notificación del navegador cuando algo requiera tu atención, incluso con Paca cerrado.",
+			"description": "Recibe una notificación del navegador cuando algo requiera tu atención, incluso con Sanchalan cerrado.",
 			"unsupported": "Este navegador no admite notificaciones push.",
 			"device": {
 				"label": "Notificar en este navegador",

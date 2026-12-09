@@ -130,7 +130,7 @@
 		"subtitle": "Chọn cách bạn muốn nhận thông báo.",
 		"push": {
 			"title": "Thông báo đẩy",
-			"description": "Nhận thông báo trên trình duyệt khi có việc cần bạn xử lý, ngay cả khi Paca không mở.",
+			"description": "Nhận thông báo trên trình duyệt khi có việc cần bạn xử lý, ngay cả khi Sanchalan không mở.",
 			"unsupported": "Trình duyệt này không hỗ trợ thông báo đẩy.",
 			"device": {
 				"label": "Thông báo trên trình duyệt này",

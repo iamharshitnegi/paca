@@ -115,7 +115,7 @@
 				},
 				"label": {
 					"label": "Label",
-					"description": "The label \"paca\" (or \"paca:<agent handle>\") is added to an issue or pull request."
+					"description": "The label \"sanchalan\" (or \"sanchalan:<agent handle>\") is added to an issue or pull request."
 				},
 				"auto_review": {
 					"label": "Review every pull request",
@@ -175,17 +175,17 @@
 				},
 				"label": {
 					"title": "Add a label",
-					"description": "Add the \"paca\" label to an issue or pull request."
+					"description": "Add the \"sanchalan\" label to an issue or pull request."
 				},
 				"automatic": "Agents can also start on their own, for example to follow up on their pull requests or review every new one. Turn these on in each agent's Git tab."
 			},
 			"connections": {
 				"title": "Connections",
-				"description": "The GitHub Apps and access tokens Paca uses to reach your repositories. A project can have several, from different organizations; each is either shared by every project or limited to this one.",
+				"description": "The GitHub Apps and access tokens Sanchalan uses to reach your repositories. A project can have several, from different organizations; each is either shared by every project or limited to this one.",
 				"add": "Add {{provider}}",
 				"empty": {
 					"title": "No connection yet",
-					"description": "Add a connection so Paca can reach your repositories. Use an app, or paste an access token if your platform has no apps.",
+					"description": "Add a connection so Sanchalan can reach your repositories. Use an app, or paste an access token if your platform has no apps.",
 					"noPermission": "Ask someone who can manage Git connections to add one."
 				},
 				"scope": {
@@ -197,11 +197,11 @@
 				"remove": "Remove"
 			},
 			"webhook": {
-				"title": "Events from this repository aren't reaching Paca",
-				"description": "Paca couldn't register a webhook on this repository through this connection.",
+				"title": "Events from this repository aren't reaching Sanchalan",
+				"description": "Sanchalan couldn't register a webhook on this repository through this connection.",
 				"permissionHint": "The most common cause is a token without the permission to manage webhooks (the Maintainer role on GitLab, the Webhooks permission on GitHub). Give the token that permission (on GitLab, create a new token with the Maintainer role and add it as a connection), then try again.",
 				"retry": "Try again",
-				"descriptionNotTried": "Paca hasn't registered a webhook on this repository yet (for example, it was carried over from an earlier version of the plugin). Register it to start receiving events.",
+				"descriptionNotTried": "Sanchalan hasn't registered a webhook on this repository yet (for example, it was carried over from an earlier version of the plugin). Register it to start receiving events.",
 				"register": "Register webhook",
 				"failed": "Still couldn't register the webhook."
 			},
@@ -229,11 +229,11 @@
 			"projectRoleHint": "Controls what the agent can read and modify in this project.",
 			"agentTypeLabel": "Agent Type",
 			"agentTypeLLM": "LLM (API key)",
-			"agentTypeLLMHint": "Paca calls a model API directly and runs the agent in a sandboxed container on the server hosting Paca.",
+			"agentTypeLLMHint": "Sanchalan calls a model API directly and runs the agent in a sandboxed container on the server hosting Sanchalan.",
 			"agentTypeACP": "ACP (local CLI)",
 			"agentTypeACPHint": "Delegates to a coding CLI you run yourself — Claude Code, Codex, Gemini CLI, or a custom ACP server.",
 			"agentTypeProviderCLI": "Provider CLI",
-			"agentTypeProviderCLIHint": "Runs Claude Code, Codex, Cursor, or Gemini CLI in a Paca-hosted static environment, controlled the same way as an LLM agent.",
+			"agentTypeProviderCLIHint": "Runs Claude Code, Codex, Cursor, or Gemini CLI in a Sanchalan-hosted static environment, controlled the same way as an LLM agent.",
 			"agentTypeProviderCLIGlobalDisabledHint": "Only available for project agents. Create this from a project's Agents page instead.",
 			"modelSection": "Model",
 			"providerLabel": "Provider",
@@ -256,7 +256,7 @@
 			"acpCommandLabel": "Command",
 			"acpCommandPlaceholder": "npx -y my-acp-server",
 			"acpCommandHint": "Space-separated command used to launch your ACP server.",
-			"acpGuidance": "Tools, MCP servers, and skills aren't configured here — they come from your ACP client's own local settings, running with your own git/gh credentials (clone, push, and open PRs all work natively). After you create this agent, we'll walk you through connecting the local bridge, installing the Paca skill, and wiring up the MCP server.",
+			"acpGuidance": "Tools, MCP servers, and skills aren't configured here — they come from your ACP client's own local settings, running with your own git/gh credentials (clone, push, and open PRs all work natively). After you create this agent, we'll walk you through connecting the local bridge, installing the Sanchalan skill, and wiring up the MCP server.",
 			"cliSection": "Provider CLI",
 			"cliProviderLabel": "CLI provider",
 			"cliProviderClaudeCode": "Claude Code",
@@ -346,7 +346,7 @@
 			"stepSkillMcpSkillLabel": "Install the skill:",
 			"stepSkillMcpConnectLabel": "Connect the MCP server:",
 			"stepSkillMcpConnectLabelConfig": "Add this to {{file}} (merge it into any existing \"{{section}}\" section):",
-			"step3NotAvailable": "Automatic installation is available for Claude Code, Gemini CLI, and Codex. {{provider}} doesn't have a known custom-prompt installer yet — Paca's MCP tools below still work without it.",
+			"step3NotAvailable": "Automatic installation is available for Claude Code, Gemini CLI, and Codex. {{provider}} doesn't have a known custom-prompt installer yet — Sanchalan's MCP tools below still work without it.",
 			"step3ViewContent": "View skill instructions",
 			"step4NoKeyYet": "Generate a key to reveal the setup commands.",
 			"step4GenerateButton": "Generate key",
@@ -444,7 +444,7 @@
 				"acpProviderCustom": "Custom…",
 				"acpCommandLabel": "Command",
 				"acpCommandHint": "Space-separated command used to launch your ACP server.",
-				"acpGuidanceBanner": "This agent's tools, MCP servers, and skills are configured in your local ACP client, which runs with your own git/gh credentials — not in Paca.",
+				"acpGuidanceBanner": "This agent's tools, MCP servers, and skills are configured in your local ACP client, which runs with your own git/gh credentials — not in Sanchalan.",
 				"cliConfiguration": "Provider CLI Configuration",
 				"cliProviderLabel": "CLI provider",
 				"cliProviderClaudeCode": "Claude Code",
@@ -486,8 +486,8 @@
 				},
 				"system": {
 					"title": "System MCP servers",
-					"description": "Provided by Paca to every agent. These can't be edited.",
-					"pacaDetail": "Built-in Paca tools (projects, tasks, docs)"
+					"description": "Provided by Sanchalan to every agent. These can't be edited.",
+					"pacaDetail": "Built-in Sanchalan tools (projects, tasks, docs)"
 				}
 			},
 			"envVars": {
@@ -532,13 +532,13 @@
 					"urlLabel": "URL",
 					"cancel": "Cancel",
 					"addSkill": "Add skill",
-					"nameReserved": "That name is reserved for Paca's own scaffolding. Choose another.",
+					"nameReserved": "That name is reserved for Sanchalan's own scaffolding. Choose another.",
 					"nameInvalid": "Skill name can't be \".\", \"..\", or contain a slash.",
 					"addFailed": "Failed to add skill. Please try again."
 				},
 				"system": {
 					"title": "System skills",
-					"description": "Bundled with Paca and available to every agent. These can't be edited."
+					"description": "Bundled with Sanchalan and available to every agent. These can't be edited."
 				}
 			},
 			"activity": {
@@ -944,7 +944,7 @@
 			},
 			"terminal": {
 				"notRunning": "Start the environment to open a terminal.",
-				"title": "paca@{{slug}} — bash",
+				"title": "{{slug}} — bash",
 				"titleLoading": "bash",
 				"connecting": "Connecting…",
 				"connected": "Connected",
@@ -1232,7 +1232,7 @@
 			"projectNameLabel": "Project name",
 			"projectNamePlaceholder": "My awesome project",
 			"taskIdPrefixLabel": "Task ID prefix",
-			"taskIdPrefixHint": "e.g. PACA → PACA-1, PACA-2…",
+			"taskIdPrefixHint": "e.g. SANCH → SANCH-1, SANCH-2…",
 			"taskIdPrefixPlaceholder": "PROJ",
 			"descriptionLabel": "Description",
 			"descriptionPlaceholder": "Describe what this project is about…",
@@ -1243,7 +1243,7 @@
 				"nameTaken": "A project with this name already exists.",
 				"nameInvalid": "Project name is empty or invalid.",
 				"prefixTaken": "This prefix is already used by another project.",
-				"prefixInvalid": "Prefix must be 1–10 uppercase letters/digits (e.g. PACA).",
+				"prefixInvalid": "Prefix must be 1–10 uppercase letters/digits (e.g. SANCH).",
 				"updateFailed": "Failed to update project. Please try again."
 			}
 		},
@@ -2021,7 +2021,7 @@
 			}
 		},
 		"comments": {
-			"empty": "No comments yet. Install the Paca browser extension to comment directly on elements of this port forward's preview.",
+			"empty": "No comments yet. Install the Sanchalan browser extension to comment directly on elements of this port forward's preview.",
 			"status": {
 				"open": "Open",
 				"resolved": "Resolved"

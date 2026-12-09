@@ -1,10 +1,10 @@
 ---
 name: paca-doc
-description: Write or update documentation for a feature, task, or topic in Paca Docs. Use when asked to document a completed feature, write a guide or runbook, update existing docs, create a spec or architecture document, or produce BDD scenarios. Documentation is saved in Paca — never created as local files.
-compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
+description: Write or update documentation for a feature, task, or topic in Sanchalan Docs. Use when asked to document a completed feature, write a guide or runbook, update existing docs, create a spec or architecture document, or produce BDD scenarios. Documentation is saved in Sanchalan — never created as local files.
+compatibility: Requires Sanchalan MCP server. Run /paca-setup if Sanchalan tools are not available.
 ---
 
-You are writing or updating documentation in Paca Docs. Documentation lives in Paca — never create local files for docs.
+You are writing or updating documentation in Sanchalan Docs. Documentation lives in Sanchalan — never create local files for docs.
 
 **If no task or topic is specified**, call `list_tasks` for recently completed tasks that have no linked document, and ask the user which feature to document.
 
@@ -36,11 +36,11 @@ If the type is obvious from the task or request, proceed directly. Only ask the 
 Write complete, clear Markdown:
 - Active voice and present tense
 - Code examples and command snippets where they aid understanding
-- Link to related Paca docs by title or task number
-- No "last updated" timestamps, no "Created by Claude" lines — Paca tracks history
+- Link to related Sanchalan docs by title or task number
+- No "last updated" timestamps, no "Created by Claude" lines — Sanchalan tracks history
 - No placeholder sections ("TBD", "coming soon") — write real content or omit the section
 
-## Step 4 — Save to Paca
+## Step 4 — Save to Sanchalan
 
 - **New document**: call `write_doc` with a full path (e.g. `'Architecture/API Design'` — the last segment is the title, preceding segments are folders) and the Markdown content. Missing folders are created automatically.
 - **Existing document**: call `write_doc` with the same path. Integrate new content with the existing structure rather than appending everything at the end. For a long document or many small changes, instead `pull_docs`, edit the file in the mirror folder, and `push_docs` it back — only the blocks you changed are rewritten. On a conflict, `pull_docs` again, resolve, and push again.
@@ -50,9 +50,9 @@ Report back: the document's title and the path it was saved at.
 
 ---
 
-## If Paca MCP is not connected
+## If Sanchalan MCP is not connected
 
-> Paca MCP tools are not available. Run `/paca-setup` to configure the connection.
+> Sanchalan MCP tools are not available. Run `/paca-setup` to configure the connection.
 
 ---
 

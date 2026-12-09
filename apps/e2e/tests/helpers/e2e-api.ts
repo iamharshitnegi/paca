@@ -32,10 +32,12 @@ export async function authRequest(request: APIRequestContext): Promise<void> {
  */
 export async function ensureLoginForm(page: Page): Promise<void> {
 	const username = page.getByRole("textbox", { name: "Username" });
-	const adminSignIn = page.getByRole("link", { name: "Sign in as administrator" });
-	await expect(username.or(adminSignIn).first()).toBeVisible();
+	const sahayakSignIn = page.getByRole("link", { name: "Continue with Sahayak" });
+	await expect(username.or(sahayakSignIn).first()).toBeVisible();
 	if (!(await username.isVisible())) {
-		await adminSignIn.click();
+		const adminUrl = new URL(page.url());
+		adminUrl.searchParams.set("admin", "1");
+		await page.goto(adminUrl.toString());
 	}
 	await expect(username).toBeVisible();
 }

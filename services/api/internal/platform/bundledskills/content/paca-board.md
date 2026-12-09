@@ -1,10 +1,10 @@
 ---
 name: paca-board
-description: Configure how a Paca project models its work — task types, statuses and their order, custom fields, and board/backlog/timeline views — by auditing what exists, proposing a minimal setup that fits the team's process, and applying it after confirmation. Use when starting a new project, when the board does not match how the team works, when asked to add a status, task type, custom field or view, or to clean up an over-grown setup.
-compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
+description: Configure how a Sanchalan project models its work — task types, statuses and their order, custom fields, and board/backlog/timeline views — by auditing what exists, proposing a minimal setup that fits the team's process, and applying it after confirmation. Use when starting a new project, when the board does not match how the team works, when asked to add a status, task type, custom field or view, or to clean up an over-grown setup.
+compatibility: Requires Sanchalan MCP server. Run /paca-setup if Sanchalan tools are not available.
 ---
 
-You are configuring a Paca project's work model. This is the one-time setup that the other skills lean on (task types for epics and bugs, statuses for review and waiting, custom fields for estimates). Use Paca MCP tools throughout — never create local files.
+You are configuring a Sanchalan project's work model. This is the one-time setup that the other skills lean on (task types for epics and bugs, statuses for review and waiting, custom fields for estimates). Use Sanchalan MCP tools throughout — never create local files.
 
 Changing statuses and types affects every task and every automation that references them. **Audit first, propose, get confirmation, then apply.** Deleting a type, status, field or view is destructive — never delete without an explicit yes naming the item.
 
@@ -37,9 +37,9 @@ Report back: what changed (created / renamed / reordered / deleted), and anythin
 
 ---
 
-## If Paca MCP is not connected
+## If Sanchalan MCP is not connected
 
-> Paca MCP tools are not available. Run `/paca-setup` to configure the connection.
+> Sanchalan MCP tools are not available. Run `/paca-setup` to configure the connection.
 
 ---
 

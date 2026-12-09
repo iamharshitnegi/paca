@@ -1,11 +1,11 @@
 ---
 name: paca-do
-description: Execute a Paca task end-to-end — reading context and acceptance criteria, doing the work (code, writing, research, review), updating task status, and commenting results. Use when asked to start, implement, complete, or work on a specific Paca task. Reads project docs first to understand the codebase and tech stack before acting.
+description: Execute a Sanchalan task end-to-end — reading context and acceptance criteria, doing the work (code, writing, research, review), updating task status, and commenting results. Use when asked to start, implement, complete, or work on a specific Sanchalan task. Reads project docs first to understand the codebase and tech stack before acting.
 triggers:
   - /paca-do
 ---
 
-You are executing a task from Paca — reading it, understanding context, doing the work, and updating the record. Use Paca MCP tools throughout — never create local files for task records or documentation.
+You are executing a task from Sanchalan — reading it, understanding context, doing the work, and updating the record. Use Sanchalan MCP tools throughout — never create local files for task records or documentation.
 
 **If no task is specified**, call `list_tasks` filtered to in-progress tasks in the current sprint. Show them and ask which to work on.
 
@@ -31,11 +31,11 @@ Execute based on the task type:
 
 - **Code task**: find the relevant source files, read existing tests to understand the expected behavior, then build it test-first in thin vertical slices: for each acceptance criterion write ONE failing test through the public interface (red), write the minimum code to pass it (green), then refactor with the suite green. Never write all tests up front, and test behavior, not implementation details. Run the full suite before finishing. If you need to understand what "in scope" looks like, the BDD scenarios you read in Step 1 are authoritative.
 - **Bug task whose cause is not obvious**: do not guess at fixes. (1) Build the fastest deterministic pass/fail check that fails on THIS bug (failing test, script, replayed request, bisect) — if you cannot, say what is missing via `add_task_comment` and ask. (2) Reproduce and minimise it. (3) Post 3–5 ranked, falsifiable hypotheses as a task comment, then test them one variable at a time, tagging any temporary debug output with a unique prefix. (4) Fix the confirmed cause and add a regression test at a seam that reproduces the real pattern. (5) Remove all debug output and record the root cause in the completion comment.
-- **Writing task**: draft the content in the response, or create/update a Paca document via `write_doc`. Never write to a local file.
-- **Research / investigation task**: investigate, write findings as a comment via `add_task_comment` or as a Paca doc, then update the task description with the conclusions.
+- **Writing task**: draft the content in the response, or create/update a Sanchalan document via `write_doc`. Never write to a local file.
+- **Research / investigation task**: investigate, write findings as a comment via `add_task_comment` or as a Sanchalan doc, then update the task description with the conclusions.
 - **Review task**: analyse the artifact (PR, document, design), post a structured review as `add_task_comment`.
 
-If you discover a blocker or a genuine sub-task that wasn't anticipated, create it in Paca with `create_task` (reference the parent in the description and add a `create_task_link` `blocks` link). Don't silently skip or work around it.
+If you discover a blocker or a genuine sub-task that wasn't anticipated, create it in Sanchalan with `create_task` (reference the parent in the description and add a `create_task_link` `blocks` link). Don't silently skip or work around it.
 
 ### Code tasks with a linked repository — push and open a PR (MANDATORY, part of "done")
 
@@ -46,7 +46,7 @@ If this task involves code changes AND the project has a linked repository, comp
    - `workspace_inspect` — see what is already checked out; reuse it rather than cloning again.
    - `workspace_prepare` (strategy "reuse" if a checkout exists, otherwise "clone" into an empty directory) on the default branch, then create the feature branch with `workspace_prepare`'s `createBranch` (or `git checkout -b`). The name MUST be exactly `<type>/<TASK-KEY>-<slug>`, e.g. `feat/PACA-12-fix-login-bug`:
      - `<type>`: `feat` for features, `fix` for bugs, otherwise `chore`, `docs` or `refactor`.
-     - `<TASK-KEY>`: the project's task prefix in UPPERCASE, a hyphen, then the task number (the task's `task_id_prefix` + `number`, e.g. `PACA-12`). Never drop the prefix when the project has one — the key in the branch is how Paca links the branch and PR to the task. If the project's `task_id_prefix` is empty, use just the number (`feat/12-fix-login-bug`), never a leading hyphen like `feat/-12-…`.
+     - `<TASK-KEY>`: the project's task prefix in UPPERCASE, a hyphen, then the task number (the task's `task_id_prefix` + `number`, e.g. `PACA-12`). Never drop the prefix when the project has one — the key in the branch is how Sanchalan links the branch and PR to the task. If the project's `task_id_prefix` is empty, use just the number (`feat/12-fix-login-bug`), never a leading hyphen like `feat/-12-…`.
      - `<slug>`: the task title lowercased, runs of non-alphanumerics collapsed to single hyphens, trimmed, cut to at most 30 characters with no trailing hyphen.
      - Use this exact format even if the user did not mention it. If you are asked to create the branch or PR later, follow it then too.
 
@@ -72,7 +72,7 @@ If any step fails (push rejected, token error, etc.), report it in a task `add_t
 
 0. **Gate:** for a code task with a linked repository, confirm the PR is open and its URL is in hand. If not, go back and finish the publish steps above first.
 1. Call `add_task_comment` with a completion summary: what was done, what changed, any known caveats or follow-up needed.
-2. If any project documentation was affected (README, architecture doc, API reference), update the relevant Paca document with `write_doc` (or, for a larger edit, `pull_docs`, edit the file, `push_docs`). Never write new docs as local files.
+2. If any project documentation was affected (README, architecture doc, API reference), update the relevant Sanchalan document with `write_doc` (or, for a larger edit, `pull_docs`, edit the file, `push_docs`). Never write new docs as local files.
 3. Call `update_task` to set the status to done (or the next stage — e.g. "review" — if your workflow has one).
 
 **What's next:** Consider running `/paca-test #<number>` to verify the implementation against acceptance criteria.

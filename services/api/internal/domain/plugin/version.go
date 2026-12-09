@@ -106,7 +106,7 @@ func (m PluginManifest) CheckMinCoreVersion(hostVersion string) error {
 		if hostCore[i] != minCore[i] {
 			if hostCore[i] < minCore[i] {
 				return fmt.Errorf(
-					"plugin %q requires Paca %s or later (running %s)",
+					"plugin %q requires workspace version %s or later (running %s)",
 					m.ID, m.MinCoreVersion, hostVersion,
 				)
 			}

@@ -1,0 +1,248 @@
+.sanchalan-auth {
+	--auth-ink: #0b2428;
+	--auth-muted: #52666a;
+	--auth-teal: #005865;
+	--auth-aqua: #75ffff;
+	--auth-deep: #001316;
+	--sea-ink: var(--auth-ink);
+	--sea-ink-soft: var(--auth-muted);
+	--foreground: var(--auth-ink);
+	--muted-foreground: var(--auth-muted);
+	--background: #fff;
+	--line: #d6e2e2;
+	--border: #c5d4d5;
+	--input: var(--border);
+	--primary: var(--auth-teal);
+	--primary-foreground: #fff;
+	--ring: var(--auth-teal);
+	--lagoon: var(--auth-teal);
+	--accent: #eaf4f3;
+	--accent-foreground: var(--auth-ink);
+	--destructive: #ad2525;
+	--warning: #8d4e15;
+	--success: #167045;
+	--brand-gutter: clamp(30px, 7vw, 104px);
+	color-scheme: light;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 0.98fr);
+	min-height: 100svh;
+	background: var(--background);
+	color: var(--auth-ink);
+	font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+.sanchalan-auth-brand {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	align-content: center;
+	overflow: hidden;
+	padding: 152px var(--brand-gutter) 125px;
+	background:
+		radial-gradient(ellipse at 85% 85%, #084048, transparent 68%),
+		var(--auth-deep);
+	color: white;
+}
+
+.sanchalan-auth-brand::before {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	background-image:
+		linear-gradient(#75ffff14 1px, transparent 1px),
+		linear-gradient(90deg, #75ffff14 1px, transparent 1px);
+	background-size: 48px 48px;
+	mask-image: radial-gradient(
+		ellipse at bottom right,
+		#000 5%,
+		transparent 71%
+	);
+	content: "";
+}
+
+.sanchalan-auth-logo {
+	position: absolute;
+	top: clamp(34px, 5vw, 66px);
+	left: var(--brand-gutter);
+	width: clamp(112px, 11vw, 148px);
+	height: auto;
+}
+
+.sanchalan-auth-mark {
+	position: absolute;
+	z-index: -1;
+	right: -73px;
+	bottom: -98px;
+	width: clamp(250px, 35vw, 485px);
+	max-width: none;
+	height: auto;
+	opacity: 0.095;
+	transform: rotate(-13deg);
+	pointer-events: none;
+}
+
+.sanchalan-auth-name {
+	font-size: clamp(2.9rem, 5.65vw, 5.25rem);
+	font-weight: 660;
+	letter-spacing: -0.072em;
+	line-height: 0.99;
+}
+
+.sanchalan-auth-description {
+	max-width: 310px;
+	margin-top: 23px;
+	color: #b5cccd;
+	font-size: clamp(1rem, 1.25vw, 1.125rem);
+	line-height: 1.55;
+}
+
+.sanchalan-auth-panel {
+	display: grid;
+	place-items: center;
+	padding: clamp(32px, 5.5vw, 80px);
+}
+
+.sanchalan-auth-content {
+	width: min(100%, 400px);
+	min-width: 0;
+}
+
+.sanchalan-auth-icon {
+	display: grid;
+	width: 46px;
+	height: 46px;
+	margin-bottom: 23px;
+	place-items: center;
+	border: 1px solid #cde5e6;
+	border-radius: 12px;
+	background: #eaf7f6;
+	color: var(--auth-teal);
+}
+
+.sanchalan-auth-title {
+	font-size: clamp(1.875rem, 3vw, 2.375rem);
+	font-weight: 680;
+	letter-spacing: -0.048em;
+	line-height: 1.08;
+	text-wrap: balance;
+}
+
+.sanchalan-auth-intro {
+	margin: 12px 0 26px;
+	color: var(--auth-muted);
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+
+.sanchalan-auth-input {
+	height: 47px;
+	padding-inline: 12px;
+	background: #fbfdfd;
+	font-size: 1rem;
+}
+
+.sanchalan-auth-password {
+	padding-inline-end: 72px;
+}
+
+.sanchalan-auth-reveal {
+	position: absolute;
+	inset-block: 4px;
+	inset-inline-end: 4px;
+	min-width: 54px;
+	padding-inline: 8px;
+	border-radius: 5px;
+	color: var(--auth-teal);
+	font-size: 0.8125rem;
+	font-weight: 650;
+	cursor: pointer;
+}
+
+.sanchalan-auth-reveal:hover {
+	background: var(--accent);
+}
+
+.sanchalan-auth-primary {
+	position: relative;
+	display: flex;
+	min-height: 49px;
+	width: 100%;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 40px;
+	border-radius: 9px;
+	background: var(--auth-deep);
+	color: var(--auth-aqua);
+	font-size: 0.9375rem;
+	font-weight: 650;
+	line-height: 1.35;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.sanchalan-auth-primary:hover {
+	background: #06434a;
+	color: var(--auth-aqua);
+}
+
+.sanchalan-auth-primary:disabled {
+	cursor: not-allowed;
+	opacity: 0.65;
+}
+
+.sanchalan-auth-primary > svg {
+	position: absolute;
+	inset-inline-end: 16px;
+}
+
+.sanchalan-auth
+	:is(.sanchalan-auth-primary, .sanchalan-auth-reveal):focus-visible {
+	outline: 2px solid var(--auth-teal);
+	outline-offset: 3px;
+}
+
+.sanchalan-auth-access {
+	margin-top: 22px;
+	padding-top: 17px;
+	border-top: 1px solid var(--line);
+	color: var(--auth-muted);
+	font-size: 0.8125rem;
+	text-align: center;
+}
+
+@media (max-width: 740px) {
+	.sanchalan-auth {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto 1fr;
+	}
+
+	.sanchalan-auth-brand {
+		padding: 25px 24px 27px;
+	}
+
+	.sanchalan-auth-logo {
+		position: static;
+		width: 106px;
+		margin-bottom: 22px;
+	}
+
+	.sanchalan-auth-name {
+		font-size: clamp(2rem, 7vw, 2.9rem);
+		letter-spacing: -0.055em;
+	}
+
+	.sanchalan-auth-description {
+		margin-top: 10px;
+		font-size: 0.875rem;
+	}
+
+	.sanchalan-auth-mark {
+		right: -65px;
+		bottom: -135px;
+	}
+
+	.sanchalan-auth-panel {
+		padding: 32px 24px;
+	}
+}

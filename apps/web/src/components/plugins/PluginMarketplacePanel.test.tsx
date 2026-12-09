@@ -131,7 +131,7 @@ describe("PluginMarketplacePanel", () => {
 		await waitFor(() => {
 			expect(
 				screen.getByText(
-					"This plugin requires Paca v0.11.2 or later — you're running v0.10.0.",
+					"This plugin requires Sanchalan v0.11.2 or later — you're running v0.10.0.",
 				),
 			).toBeInTheDocument();
 		});
@@ -154,7 +154,7 @@ describe("PluginMarketplacePanel", () => {
 		await waitFor(() => {
 			expect(
 				screen.getByText(
-					"This plugin requires a newer version of Paca than you're running.",
+					"This plugin requires a newer version of Sanchalan than you're running.",
 				),
 			).toBeInTheDocument();
 		});
@@ -176,7 +176,7 @@ describe("PluginMarketplacePanel", () => {
 
 	it("clears a previous install error once a retry succeeds", async () => {
 		const errorText =
-			"This plugin requires a newer version of Paca than you're running.";
+			"This plugin requires a newer version of Sanchalan than you're running.";
 		mockInstallMarketplacePlugin.mockRejectedValueOnce({
 			response: {
 				data: {

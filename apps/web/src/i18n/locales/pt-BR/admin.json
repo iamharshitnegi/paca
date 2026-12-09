@@ -372,7 +372,7 @@
 		},
 		"marketplace": {
 			"title": "Marketplace",
-			"description": "Instale ou desinstale plugins do catálogo público paca-plugins."
+			"description": "Instale ou desinstale plugins do catálogo público."
 		},
 		"layout": {
 			"title": "Layout de Pontos de Extensão",
@@ -381,7 +381,7 @@
 	},
 	"changelog": {
 		"title": "Novidades",
-		"description": "Acompanhe as melhorias e novidades das últimas versões do Paca.",
+		"description": "Acompanhe as melhorias e novidades das últimas versões do Sanchalan.",
 		"current": "Versão atual",
 		"error": "Não foi possível carregar as novidades agora. Tente novamente mais tarde.",
 		"empty": "Nenhuma novidade disponível no momento."
@@ -430,7 +430,7 @@
 		"general": {
 			"title": "Geral",
 			"brandNameLabel": "Nome da marca",
-			"brandNamePlaceholder": "Paca",
+			"brandNamePlaceholder": "Sanchalan",
 			"colorsLabel": "Cor principal",
 			"colorsDescription": "Escolha uma cor de destaque para os botões e elementos em destaque do app — ajustada automaticamente para os modos claro e escuro.",
 			"colorPresets": {
@@ -464,7 +464,7 @@
 			"dialog": {
 				"createTitle": "Adicionar provedor SSO",
 				"editTitle": "Editar provedor SSO",
-				"description": "Registre o Paca como cliente OpenID Connect no seu provedor de identidade e depois informe os dados fornecidos por ele.",
+				"description": "Registre o Sanchalan como cliente OpenID Connect no seu provedor de identidade e depois informe os dados fornecidos por ele.",
 				"cancel": "Cancelar",
 				"save": "Salvar"
 			},
@@ -476,7 +476,7 @@
 				"callbackUrl": "URL de retorno",
 				"callbackUrlHint": "Registre-a como URI de redirecionamento no seu provedor de identidade.",
 				"issuerUrl": "URL do emissor",
-				"issuerUrlHint": "O emissor OpenID Connect. Seu documento de descoberta precisa estar acessível a partir do servidor do Paca.",
+				"issuerUrlHint": "O emissor OpenID Connect. Seu documento de descoberta precisa estar acessível a partir do servidor do Sanchalan.",
 				"clientId": "ID do cliente",
 				"clientSecret": "Segredo do cliente",
 				"clientSecretKeepHint": "Há um segredo salvo. Deixe em branco para mantê-lo.",
@@ -747,7 +747,7 @@
 		"cancel": "Cancelar",
 		"setup": {
 			"dialogTitle": "Configurar {{provider}} em {{host}}",
-			"dialogDescription": "O Paca vai criar em {{host}} uma identidade de bot que os agentes usam para clonar, enviar alterações e trabalhar em {{changeRequests}}. Você será enviado a {{host}} para aprovar e depois voltará aqui.",
+			"dialogDescription": "O Sanchalan vai criar em {{host}} uma identidade de bot que os agentes usam para clonar, enviar alterações e trabalhar em {{changeRequests}}. Você será enviado a {{host}} para aprovar e depois voltará aqui.",
 			"name": "Nome do app (opcional)",
 			"nameHelp": "Como o bot aparece na plataforma. Deixe vazio para usar o padrão.",
 			"org": "Organização (opcional)",
@@ -757,18 +757,18 @@
 			"public": "Permitir instalar em outras contas (app público)",
 			"publicHelp": "Necessário quando os projetos usam repositórios de usuários ou organizações diferentes. Um app privado só pode ser instalado na conta que o possui.",
 			"next": "Avançar",
-			"tokenDescription": "O Paca se conecta ao {{host}} com um token de acesso que você cria lá. Na próxima etapa, você o cola.",
+			"tokenDescription": "O Sanchalan se conecta ao {{host}} com um token de acesso que você cria lá. Na próxima etapa, você o cola.",
 			"host": "Host",
 			"hostHelp": "O endereço da sua instância, por exemplo gitlab.example.com.",
 			"kind": {
 				"label": "Conectar com",
 				"app": {
 					"title": "Aplicativo",
-					"help": "O Paca cria um aplicativo no {{provider}} para você. O acesso fica limitado aos repositórios em que você o instalar."
+					"help": "O Sanchalan cria um aplicativo no {{provider}} para você. O acesso fica limitado aos repositórios em que você o instalar."
 				},
 				"bot_user": {
 					"title": "Token de acesso",
-					"help": "Cole um token de acesso de projeto ou de grupo. O Paca age como o usuário bot dele."
+					"help": "Cole um token de acesso de projeto ou de grupo. O Sanchalan age como o usuário bot dele."
 				},
 				"token": {
 					"title": "Token de acesso",

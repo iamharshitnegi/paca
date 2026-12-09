@@ -15,6 +15,7 @@ import (
 
 	gitdom "github.com/Paca-AI/api/internal/domain/git"
 	"github.com/Paca-AI/api/internal/platform/gitprovider"
+	"github.com/Paca-AI/api/internal/product"
 )
 
 // AgentRef is an agent a project can route events to.
@@ -39,8 +40,12 @@ type RunStarter interface {
 	StartRun(ctx context.Context, projectID, agentID uuid.UUID, message string) (conversationID uuid.UUID, err error)
 }
 
-// runStatusPrefix starts the name of the check/status Paca shows for a run.
-const runStatusPrefix = "Paca / "
+// runStatusPrefix starts the status name the workspace posts for a run.
+const runStatusPrefix = product.Name + " / "
+
+func ownRunStatus(name string) bool {
+	return strings.HasPrefix(name, runStatusPrefix) || strings.HasPrefix(name, "Paca / ")
+}
 
 // RouterOptions tunes the router; zero values take the defaults.
 type RouterOptions struct {
@@ -359,10 +364,10 @@ func (r *Router) decide(ctx context.Context, in *gitdom.InboxEvent, repo *gitdom
 			out.ignore("check did not fail")
 			return nil, nil
 		}
-		if strings.HasPrefix(ev.Check.Name, runStatusPrefix) {
-			// The status Paca itself shows for a run: reacting to its failure
+		if ownRunStatus(ev.Check.Name) {
+			// The status the workspace shows for a run: reacting to its failure
 			// would start a run about a failed run, forever.
-			out.ignore("check is Paca's own run status")
+			out.ignore("check is the workspace's own run status")
 			return nil, nil
 		}
 		if ev.Subject == nil || ev.Subject.Kind != gitprovider.SubjectChangeRequest {
@@ -552,19 +557,19 @@ func (r *Router) responder(ctx context.Context, repo *gitdom.Repository, ev *git
 	return AgentRef{}, false, nil
 }
 
-// labelTarget maps the label "paca" to the responder and "paca:<handle>" to that agent.
+// labelTarget maps a project label to the default responder or a named agent.
 func (r *Router) labelTarget(ctx context.Context, repo *gitdom.Repository, label string, st *gitdom.ProjectSettings,
 	byID map[uuid.UUID]AgentRef, agents []AgentRef, endpoint *uuid.UUID) (AgentRef, bool, error) {
-	l := strings.ToLower(strings.TrimSpace(label))
-	switch {
-	case l == "paca":
+	prefix, handle, named := strings.Cut(strings.ToLower(strings.TrimSpace(label)), ":")
+	if prefix != product.GitLabel && prefix != "paca" {
+		return AgentRef{}, false, nil
+	}
+	if !named {
 		return r.responder(ctx, repo, &gitprovider.Event{}, st, byID, agents, endpoint)
-	case strings.HasPrefix(l, "paca:"):
-		handle := strings.TrimPrefix(l, "paca:")
-		for _, a := range agents {
-			if strings.EqualFold(a.Handle, handle) {
-				return a, true, nil
-			}
+	}
+	for _, a := range agents {
+		if strings.EqualFold(a.Handle, handle) {
+			return a, true, nil
 		}
 	}
 	return AgentRef{}, false, nil

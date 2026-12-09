@@ -1,19 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { AlertCircle, Eye, EyeOff } from "lucide-react";
+import { AlertCircle, ArrowRight, LockKeyhole } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { WorkspaceLogo } from "@/components/app-shell/workspace-logo";
-import { buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { useBranding } from "@/hooks/use-branding";
 import { useLoginForm } from "@/hooks/use-login-form";
 import { validatePassword, validateUsername } from "@/lib/auth-validation";
 import { loginOptionsQueryOptions } from "@/lib/mfa-api";
 import { publicSsoProvidersQueryOptions } from "@/lib/sso-api";
-import { cn } from "@/lib/utils";
 
 import { FieldError } from "./FieldError";
 import { MfaLoginSetup } from "./MfaLoginSetup";
@@ -30,10 +26,6 @@ function loginHref(redirectTo: string | undefined, admin: boolean): string {
 	return query ? `/?${query}` : "/";
 }
 
-/**
- * Local development shows AD credentials. The normal entry point starts at
- * Sahayak, with Paca password sign-in available via the administrator link.
- */
 export function LoginFormPanel({
 	ssoError,
 	redirectTo,
@@ -46,22 +38,30 @@ export function LoginFormPanel({
 	const { t } = useTranslation("auth");
 	const { t: tCommon } = useTranslation("common");
 	const [showPassword, setShowPassword] = useState(false);
-	const { data: loginOptions } = useQuery(loginOptionsQueryOptions);
+	const { data: loginOptions, isPending: loadingOptions } = useQuery(
+		loginOptionsQueryOptions,
+	);
 	const ssoOnly = loginOptions?.sso_only === true;
 	const localProfile = loginOptions?.local_ad === true;
 	const localAD = localProfile && !adminSignIn;
 	const showPasswordForm = localAD || adminSignIn;
+	const offerOtherProviders =
+		!loadingOptions &&
+		!localProfile &&
+		!adminSignIn &&
+		!loginOptions?.portal_url;
 	const { form, serverError, mfaSetup, finishMfaSetup } = useLoginForm(
 		redirectTo,
 		localAD,
 	);
 	const { data: ssoProviders, isError: ssoProvidersFailed } = useQuery({
 		...publicSsoProvidersQueryOptions,
-		enabled: !localProfile,
+		enabled: offerOtherProviders,
 	});
-	const showOIDC = !localProfile && (ssoProviders?.length ?? 0) > 0;
-	const branding = useBranding();
-	const brandName = branding?.brand_name;
+	const showOIDC = offerOtherProviders && (ssoProviders?.length ?? 0) > 0;
+	const showAdminLink =
+		adminSignIn || (offerOtherProviders && (ssoOnly || showOIDC));
+	const passwordToggleLabel = showPassword ? "hide" : "show";
 	const validateLoginUsername = (value: string) =>
 		localAD && value.trim() ? undefined : validateUsername(value, tCommon);
 	const validateLoginPassword = (value: string) =>
@@ -89,213 +89,203 @@ export function LoginFormPanel({
 
 	if (mfaSetup) {
 		return (
-			<div className="relative flex flex-col justify-center px-8 py-10 sm:px-10">
-				<MfaLoginSetup
-					username={mfaSetup.username}
-					password={mfaSetup.password}
-					onDone={finishMfaSetup}
-					onCancel={() => window.location.reload()}
-				/>
-			</div>
+			<MfaLoginSetup
+				username={mfaSetup.username}
+				password={mfaSetup.password}
+				onDone={finishMfaSetup}
+				onCancel={() => window.location.reload()}
+			/>
 		);
 	}
 
 	return (
-		<div className="relative flex flex-col justify-center px-8 py-10 sm:px-10">
-			<div className="relative">
-				{/* Mobile logo */}
-				<div className="mb-7 flex items-center gap-2.5 lg:hidden">
-					<WorkspaceLogo />
-					<span className="text-base font-bold tracking-tight text-(--sea-ink)">
-						{brandName ?? "paca"}
-					</span>
-				</div>
-
-				{/* Heading */}
-				<h1 className="display-title mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
-					{t("login.title")}
-				</h1>
-				<p className="mb-8 text-sm text-(--sea-ink-soft)">
-					{localAD
-						? t("login.adSubtitle")
+		<>
+			<div className="sanchalan-auth-icon" aria-hidden="true">
+				<LockKeyhole className="size-[18px]" />
+			</div>
+			<h1 className="sanchalan-auth-title">
+				{t(
+					localAD
+						? "login.adTitle"
 						: adminSignIn
-							? t("login.subtitle")
-							: t("login.sahayakSubtitle")}
+							? "login.title"
+							: "login.signIn",
+				)}
+			</h1>
+			<p className="sanchalan-auth-intro">
+				{localAD
+					? t("login.adSubtitle")
+					: adminSignIn
+						? t("login.subtitle")
+						: t("login.sahayakSubtitle")}
+			</p>
+
+			<SsoErrorNotice code={ssoError} />
+
+			{ssoOnly && adminSignIn ? (
+				<p className="mb-5 text-sm text-(--sea-ink-soft)">
+					{t("login.ssoOnly.adminHint")}
 				</p>
+			) : null}
+			{ssoOnly &&
+			offerOtherProviders &&
+			(ssoProvidersFailed || ssoProviders?.length === 0) ? (
+				<div
+					role="alert"
+					className="mb-5 flex items-start gap-2.5 rounded-lg border border-warning/30 bg-warning/10 px-3.5 py-3 text-sm text-warning"
+				>
+					<AlertCircle className="mt-px size-4 shrink-0" />
+					<span>{t("login.ssoOnly.noProviders")}</span>
+				</div>
+			) : null}
 
-				<SsoErrorNotice code={ssoError} />
-
-				{ssoOnly && adminSignIn ? (
-					<p className="mb-5 text-sm text-(--sea-ink-soft)">
-						{t("login.ssoOnly.adminHint")}
-					</p>
-				) : null}
-				{ssoOnly &&
-				!localProfile &&
-				!adminSignIn &&
-				!loginOptions?.portal_url &&
-				(ssoProvidersFailed || ssoProviders?.length === 0) ? (
-					<div
-						role="alert"
-						className="mb-5 flex items-start gap-2.5 rounded-lg border border-warning/30 bg-warning/10 px-3.5 py-3 text-sm text-warning"
-					>
-						<AlertCircle className="mt-px size-4 shrink-0" />
-						<span>{t("login.ssoOnly.noProviders")}</span>
-					</div>
-				) : null}
-
-				{showPasswordForm ? (
-					<form
-						onSubmit={(event) => {
-							event.preventDefault();
-							event.stopPropagation();
-							form.handleSubmit();
+			{showPasswordForm ? (
+				<form
+					onSubmit={(event) => {
+						event.preventDefault();
+						event.stopPropagation();
+						form.handleSubmit();
+					}}
+					className="space-y-4"
+				>
+					<form.Field
+						name="username"
+						validators={{
+							onBlur: ({ value }) => validateLoginUsername(value),
+							onChange: ({ value }) => validateLoginUsername(value),
 						}}
-						className="space-y-5"
 					>
-						<form.Field
-							name="username"
-							validators={{
-								onBlur: ({ value }) => validateLoginUsername(value),
-								onChange: ({ value }) => validateLoginUsername(value),
-							}}
-						>
-							{(field) => (
-								<div className="space-y-1.5">
-									<Label
-										htmlFor={field.name}
-										className="text-xs font-semibold tracking-wide text-(--sea-ink) uppercase"
-									>
-										{t("login.usernameLabel")}
-									</Label>
+						{(field) => (
+							<div className="space-y-1.5">
+								<Label
+									htmlFor={field.name}
+									className="text-[0.8125rem] font-semibold"
+								>
+									{t(localAD ? "login.adUsernameLabel" : "login.usernameLabel")}
+								</Label>
+								<Input
+									id={field.name}
+									name={field.name}
+									type="text"
+									autoComplete="username"
+									autoCapitalize="none"
+									spellCheck={false}
+									placeholder={t("login.usernamePlaceholder")}
+									value={field.state.value}
+									onBlur={field.handleBlur}
+									onChange={(event) => {
+										field.handleChange(event.target.value);
+									}}
+									className="sanchalan-auth-input"
+								/>
+								<FieldError
+									isTouched={field.state.meta.isTouched}
+									error={field.state.meta.errors[0]}
+								/>
+							</div>
+						)}
+					</form.Field>
+
+					<form.Field
+						name="password"
+						validators={{
+							onBlur: ({ value }) => validateLoginPassword(value),
+							onChange: ({ value }) => validateLoginPassword(value),
+						}}
+					>
+						{(field) => (
+							<div className="space-y-1.5">
+								<Label
+									htmlFor={field.name}
+									className="text-[0.8125rem] font-semibold"
+								>
+									{t("login.passwordLabel")}
+								</Label>
+								<div className="relative">
 									<Input
 										id={field.name}
 										name={field.name}
-										type="text"
-										autoComplete="username"
-										placeholder={t("login.usernamePlaceholder")}
+										type={showPassword ? "text" : "password"}
+										autoComplete="current-password"
+										placeholder={t("login.passwordPlaceholder")}
 										value={field.state.value}
 										onBlur={field.handleBlur}
-										onChange={(event) => {
-											field.handleChange(event.target.value);
-										}}
-										className="h-10"
+										onChange={(event) => field.handleChange(event.target.value)}
+										className="sanchalan-auth-input sanchalan-auth-password"
 									/>
-									<FieldError
-										isTouched={field.state.meta.isTouched}
-										error={field.state.meta.errors[0]}
-									/>
-								</div>
-							)}
-						</form.Field>
-
-						<form.Field
-							name="password"
-							validators={{
-								onBlur: ({ value }) => validateLoginPassword(value),
-								onChange: ({ value }) => validateLoginPassword(value),
-							}}
-						>
-							{(field) => (
-								<div className="space-y-1.5">
-									<Label
-										htmlFor={field.name}
-										className="text-xs font-semibold tracking-wide text-(--sea-ink) uppercase"
+									<button
+										type="button"
+										onClick={() => setShowPassword((current) => !current)}
+										className="sanchalan-auth-reveal"
+										aria-controls={field.name}
+										aria-label={
+											showPassword
+												? t("login.hidePassword")
+												: t("login.showPassword")
+										}
 									>
-										{t("login.passwordLabel")}
-									</Label>
-									<div className="relative">
-										<Input
-											id={field.name}
-											name={field.name}
-											type={showPassword ? "text" : "password"}
-											autoComplete="current-password"
-											placeholder="••••••••"
-											value={field.state.value}
-											onBlur={field.handleBlur}
-											onChange={(event) =>
-												field.handleChange(event.target.value)
-											}
-											className="h-10 pr-10"
-										/>
-										<button
-											type="button"
-											onClick={() => setShowPassword((current) => !current)}
-											className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-(--sea-ink-soft) transition-colors hover:text-(--sea-ink)"
-											aria-label={
-												showPassword
-													? t("login.hidePassword")
-													: t("login.showPassword")
-											}
-										>
-											{showPassword ? (
-												<EyeOff className="size-4" />
-											) : (
-												<Eye className="size-4" />
-											)}
-										</button>
-									</div>
-									<FieldError
-										isTouched={field.state.meta.isTouched}
-										error={field.state.meta.errors[0]}
-									/>
+										{t(`login.${passwordToggleLabel}`)}
+									</button>
 								</div>
-							)}
-						</form.Field>
-
-						{serverError && (
-							<div
-								role="alert"
-								className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 px-3.5 py-3 text-sm text-destructive"
-							>
-								<AlertCircle className="mt-px size-4 shrink-0" />
-								<span>{serverError}</span>
+								<FieldError
+									isTouched={field.state.meta.isTouched}
+									error={field.state.meta.errors[0]}
+								/>
 							</div>
 						)}
+					</form.Field>
 
-						{rememberMeField}
-
-						<form.Subscribe
-							selector={(state) => ({
-								username: state.values.username,
-								password: state.values.password,
-								isSubmitting: state.isSubmitting,
-							})}
+					{serverError && (
+						<div
+							role="alert"
+							className="flex items-start gap-2.5 rounded-lg border border-destructive/30 bg-destructive/10 px-3.5 py-3 text-sm text-destructive"
 						>
-							{({ username, password, isSubmitting }) => (
-								<button
-									type="submit"
-									className={cn(
-										buttonVariants({ size: "lg" }),
-										"mt-1 h-11 w-full font-semibold tracking-wide bg-primary text-primary-foreground hover:bg-primary/90",
-									)}
-									disabled={isSubmitting || !username.trim() || !password}
-								>
-									{isSubmitting ? t("login.signingIn") : t("login.signIn")}
-								</button>
-							)}
-						</form.Subscribe>
-					</form>
-				) : (
-					<div className="space-y-5">
-						<a
-							href={loginOptions?.portal_url ?? SAHAYAK_URL}
-							className={cn(buttonVariants({ size: "lg" }), "h-11 w-full")}
-						>
-							{t("login.sahayakSignIn")}
-						</a>
-						{showOIDC && rememberMeField}
-					</div>
-				)}
+							<AlertCircle className="mt-px size-4 shrink-0" />
+							<span>{serverError}</span>
+						</div>
+					)}
 
-				{showOIDC && (
-					<form.Subscribe selector={(state) => state.values.rememberMe}>
-						{(rememberMe) => (
-							<SsoSignInButtons rememberMe={rememberMe} divider />
+					{adminSignIn && rememberMeField}
+
+					<form.Subscribe
+						selector={(state) => ({
+							username: state.values.username,
+							password: state.values.password,
+							isSubmitting: state.isSubmitting,
+						})}
+					>
+						{({ username, password, isSubmitting }) => (
+							<button
+								type="submit"
+								className="sanchalan-auth-primary mt-5"
+								disabled={isSubmitting || !username.trim() || !password}
+							>
+								{isSubmitting ? t("login.signingIn") : t("login.signIn")}
+								<ArrowRight className="size-4" aria-hidden="true" />
+							</button>
 						)}
 					</form.Subscribe>
-				)}
+				</form>
+			) : (
+				<div className="space-y-5">
+					<a
+						href={loginOptions?.portal_url ?? SAHAYAK_URL}
+						className="sanchalan-auth-primary"
+					>
+						{t("login.sahayakSignIn")}
+						<ArrowRight className="size-4" aria-hidden="true" />
+					</a>
+					{showOIDC && rememberMeField}
+				</div>
+			)}
 
+			{showOIDC && (
+				<form.Subscribe selector={(state) => state.values.rememberMe}>
+					{(rememberMe) => <SsoSignInButtons rememberMe={rememberMe} divider />}
+				</form.Subscribe>
+			)}
+
+			{showAdminLink && (
 				<p className="mt-5 text-center text-sm">
 					<a
 						href={loginHref(redirectTo, !adminSignIn)}
@@ -306,14 +296,9 @@ export function LoginFormPanel({
 							: t("login.ssoOnly.adminSignIn")}
 					</a>
 				</p>
+			)}
 
-				{/* Divider + admin note */}
-				<div className="mt-6 border-t border-(--line) pt-5">
-					<p className="text-xs leading-relaxed text-(--sea-ink-soft)/70">
-						{t("login.adminManagedNote")}
-					</p>
-				</div>
-			</div>
-		</div>
+			<p className="sanchalan-auth-access">{t("login.employeeAccess")}</p>
+		</>
 	);
 }

@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Có bản cập nhật",
-			"upstream": "Paca đã phát hành {{version}}.",
+			"upstream": "Sanchalan đã phát hành {{version}}.",
 			"fork": "Phiên bản {{version}} của bạn đã có sẵn.",
 			"current": "Bạn đang dùng {{version}}.",
 			"viewRelease": "Xem bản phát hành",
@@ -137,7 +137,7 @@
 		"gettingStarted": {
 			"title": "Bắt đầu",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Hoàn thành các bước này để khai thác toàn bộ sức mạnh của Paca.",
+			"subtitle": "Hoàn thành các bước này để khai thác toàn bộ sức mạnh của Sanchalan.",
 			"steps": {
 				"createProject": {
 					"title": "Tạo dự án đầu tiên của bạn",
@@ -173,11 +173,10 @@
 			}
 		},
 		"about": {
-			"title": "Paca hoạt động như thế nào",
+			"title": "Sanchalan hoạt động như thế nào",
 			"descriptionLead": "Kết hợp sự sáng tạo của con người với tốc độ của AI trên một bảng scrumban chung. Nhiệm vụ di chuyển qua",
 			"workflow": "Plan → Act → Check → Adapt",
-			"descriptionTrail": "với sự minh bạch hoàn toàn về việc ai — con người hay AI — đã làm gì.",
-			"openSource": "Mã nguồn mở · Apache-2.0"
+			"descriptionTrail": "với sự minh bạch hoàn toàn về việc ai — con người hay AI — đã làm gì."
 		},
 		"createDialog": {
 			"title": "Dự án mới",
@@ -185,7 +184,7 @@
 			"nameLabel": "Tên dự án *",
 			"namePlaceholder": "vd: Platform v3",
 			"prefixLabel": "Tiền tố mã nhiệm vụ",
-			"prefixHint": "(vd: PACA)",
+			"prefixHint": "(vd: SANCH)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "Nhiệm vụ sẽ được gắn nhãn",
 			"descriptionLabel": "Mô tả",
@@ -198,7 +197,7 @@
 				"nameTaken": "Đã tồn tại một dự án với tên này.",
 				"nameInvalid": "Tên dự án trống hoặc không hợp lệ.",
 				"prefixTaken": "Tiền tố này đã được một dự án khác sử dụng.",
-				"prefixInvalid": "Tiền tố phải gồm 1–10 chữ in hoa/chữ số (vd: PACA).",
+				"prefixInvalid": "Tiền tố phải gồm 1–10 chữ in hoa/chữ số (vd: SANCH).",
 				"generic": "Đã xảy ra lỗi. Vui lòng thử lại."
 			}
 		},

@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "有可用更新",
-			"upstream": "Paca 发布了 {{version}}。",
+			"upstream": "Sanchalan 发布了 {{version}}。",
 			"fork": "您的版本 {{version}} 已可用。",
 			"current": "您当前使用 {{version}}。",
 			"viewRelease": "查看发布",
@@ -137,7 +137,7 @@
 		"gettingStarted": {
 			"title": "快速开始",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "完成以下步骤，解锁 Paca 的全部功能。",
+			"subtitle": "完成以下步骤，解锁 Sanchalan 的全部功能。",
 			"steps": {
 				"createProject": {
 					"title": "创建您的第一个项目",
@@ -173,11 +173,10 @@
 			}
 		},
 		"about": {
-			"title": "Paca 是如何运作的",
+			"title": "Sanchalan 是如何运作的",
 			"descriptionLead": "在共享的 scrumban 看板上，将人类的创造力与 AI 的速度相结合。任务流经",
 			"workflow": "计划 → 执行 → 检查 → 调整",
-			"descriptionTrail": "并完全透明地展示是谁 — 人类还是 AI — 完成了什么。",
-			"openSource": "开源 · Apache-2.0"
+			"descriptionTrail": "并完全透明地展示是谁 — 人类还是 AI — 完成了什么。"
 		},
 		"createDialog": {
 			"title": "新建项目",
@@ -185,7 +184,7 @@
 			"nameLabel": "项目名称 *",
 			"namePlaceholder": "例如：Platform v3",
 			"prefixLabel": "任务编号前缀",
-			"prefixHint": "（例如 PACA）",
+			"prefixHint": "（例如 SANCH）",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "任务编号将标记为",
 			"descriptionLabel": "描述",
@@ -198,7 +197,7 @@
 				"nameTaken": "已存在同名项目。",
 				"nameInvalid": "项目名称为空或无效。",
 				"prefixTaken": "此前缀已被其他项目使用。",
-				"prefixInvalid": "前缀必须为 1–10 个大写字母/数字（例如 PACA）。",
+				"prefixInvalid": "前缀必须为 1–10 个大写字母/数字（例如 SANCH）。",
 				"generic": "出现错误，请重试。"
 			}
 		},

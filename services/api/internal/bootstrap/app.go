@@ -25,6 +25,7 @@ import (
 	pluginrt "github.com/Paca-AI/api/internal/platform/plugin"
 	"github.com/Paca-AI/api/internal/platform/secret"
 	jwttoken "github.com/Paca-AI/api/internal/platform/token"
+	"github.com/Paca-AI/api/internal/product"
 	pgRepo "github.com/Paca-AI/api/internal/repository/postgres"
 	redisRepo "github.com/Paca-AI/api/internal/repository/redis"
 	activitysvc "github.com/Paca-AI/api/internal/service/activity"
@@ -271,14 +272,14 @@ func New(cfg *config.Config) (*App, error) {
 	// IP allow-lists and TOTP second factor, checked after the password. With
 	// no enrollments, CIDRs or policy configured (the default) it is a no-op.
 	// TOTP enrollment needs the encryptor; without it only the allow-lists work.
-	mfaService := mfasvc.New(pgRepo.NewMFARepository(db), encryptor, "Paca")
+	mfaService := mfasvc.New(pgRepo.NewMFARepository(db), encryptor, product.Name)
 	// Passkeys need a relying-party identity, taken from PUBLIC_URL; without
 	// one they stay off and accounts keep using TOTP.
 	// The store is installed either way, so accounts that already registered a
 	// passkey keep owing a second factor if the relying party goes missing.
 	passkeyRepo := pgRepo.NewPasskeyRepository(db)
 	mfaService.WithPasskeyStore(passkeyRepo)
-	if rp, ok := mfasvc.RelyingPartyFromURL(cfg.Server.PublicURL, cfg.Server.PasskeyRPID, "Paca"); ok {
+	if rp, ok := mfasvc.RelyingPartyFromURL(cfg.Server.PublicURL, cfg.Server.PasskeyRPID, product.Name); ok {
 		if _, err := mfaService.WithPasskeys(passkeyRepo, redisRepo.NewCeremonyStore(redisClient), rp); err != nil {
 			log.Warn("passkeys disabled: invalid relying-party config; accounts with a passkey cannot sign in until it is fixed", "error", err)
 		}

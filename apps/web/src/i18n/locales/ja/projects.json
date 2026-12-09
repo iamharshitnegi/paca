@@ -115,7 +115,7 @@
 				},
 				"label": {
 					"label": "ラベル",
-					"description": "Issue やプルリクエストにラベル「paca」(または「paca:<エージェントのハンドル>」)が付いたとき。"
+					"description": "Issue やプルリクエストにラベル「sanchalan」(または「sanchalan:<エージェントのハンドル>」)が付いたとき。"
 				},
 				"auto_review": {
 					"label": "すべてのプルリクエストをレビュー",
@@ -175,17 +175,17 @@
 				},
 				"label": {
 					"title": "ラベルを付ける",
-					"description": "Issue またはプルリクエストに「paca」ラベルを付けます。"
+					"description": "Issue またはプルリクエストに「sanchalan」ラベルを付けます。"
 				},
 				"automatic": "エージェントは、自分のプルリクエストのフォローアップや新規プルリクエストすべてのレビューなど、自動で起動することもできます。各エージェントの Git タブで有効にします。"
 			},
 			"connections": {
 				"title": "接続",
-				"description": "Paca がリポジトリにアクセスするために使う GitHub アプリとアクセストークンです。プロジェクトには異なる組織の接続を複数持てます。各接続は、すべてのプロジェクトで共有するか、このプロジェクトに限定されます。",
+				"description": "Sanchalan がリポジトリにアクセスするために使う GitHub アプリとアクセストークンです。プロジェクトには異なる組織の接続を複数持てます。各接続は、すべてのプロジェクトで共有するか、このプロジェクトに限定されます。",
 				"add": "{{provider}} を追加",
 				"empty": {
 					"title": "接続はまだありません",
-					"description": "Paca がリポジトリにアクセスできるよう接続を追加してください。アプリを使うか、プラットフォームにアプリがない場合はアクセストークンを貼り付けます。",
+					"description": "Sanchalan がリポジトリにアクセスできるよう接続を追加してください。アプリを使うか、プラットフォームにアプリがない場合はアクセストークンを貼り付けます。",
 					"noPermission": "Git 接続を管理できる人に追加を依頼してください。"
 				},
 				"scope": {
@@ -197,11 +197,11 @@
 				"remove": "削除"
 			},
 			"webhook": {
-				"title": "このリポジトリのイベントが Paca に届いていません",
-				"description": "Paca はこの接続を通じてこのリポジトリに Webhook を登録できませんでした。",
+				"title": "このリポジトリのイベントが Sanchalan に届いていません",
+				"description": "Sanchalan はこの接続を通じてこのリポジトリに Webhook を登録できませんでした。",
 				"permissionHint": "最も多い原因は、トークンに Webhook を管理する権限がないことです（GitLab は Maintainer ロール、GitHub は Webhooks 権限）。トークンにその権限を付与して（GitLab では Maintainer ロールの新しいトークンを作成し、接続として追加）、再試行してください。",
 				"retry": "再試行",
-				"descriptionNotTried": "Paca はまだこのリポジトリに Webhook を登録していません(たとえば、以前のバージョンのプラグインから引き継がれたリポジトリです)。登録すると、イベントの受信が始まります。",
+				"descriptionNotTried": "Sanchalan はまだこのリポジトリに Webhook を登録していません(たとえば、以前のバージョンのプラグインから引き継がれたリポジトリです)。登録すると、イベントの受信が始まります。",
 				"register": "Webhook を登録",
 				"failed": "Webhook をまだ登録できませんでした。"
 			},
@@ -229,11 +229,11 @@
 			"projectRoleHint": "このプロジェクト内でエージェントが読み取り・変更できる範囲を制御します。",
 			"agentTypeLabel": "エージェントタイプ",
 			"agentTypeLLM": "LLM（APIキー）",
-			"agentTypeLLMHint": "Pacaがモデル API を直接呼び出し、Paca をホストしているサーバー上のサンドボックス化されたコンテナでエージェントを実行します。",
+			"agentTypeLLMHint": "Sanchalanがモデル API を直接呼び出し、Sanchalan をホストしているサーバー上のサンドボックス化されたコンテナでエージェントを実行します。",
 			"agentTypeACP": "ACP（ローカルCLI）",
 			"agentTypeACPHint": "自分で実行するコーディングCLI（Claude Code、Codex、Gemini CLI、またはカスタムACPサーバー）に処理を委任します。",
 			"agentTypeProviderCLI": "プロバイダーCLI",
-			"agentTypeProviderCLIHint": "Pacaがホストする静的環境内でClaude Code、Codex、Cursor、またはGemini CLIを実行し、LLMエージェントと同じ方法で制御します。",
+			"agentTypeProviderCLIHint": "Sanchalanがホストする静的環境内でClaude Code、Codex、Cursor、またはGemini CLIを実行し、LLMエージェントと同じ方法で制御します。",
 			"agentTypeProviderCLIGlobalDisabledHint": "プロジェクトエージェントでのみ利用可能です。プロジェクトの「エージェント」ページから作成してください。",
 			"modelSection": "モデル",
 			"providerLabel": "プロバイダー",
@@ -256,7 +256,7 @@
 			"acpCommandLabel": "コマンド",
 			"acpCommandPlaceholder": "npx -y my-acp-server",
 			"acpCommandHint": "ACPサーバーの起動に使用する、スペース区切りのコマンドです。",
-			"acpGuidance": "ツール、MCPサーバー、スキルはここでは設定しません — これらはACPクライアント自身のローカル設定から取得され、あなた自身のgit/gh認証情報で実行されます（クローン、push、PRの作成もすべてネイティブに動作します）。このエージェントを作成すると、ローカルブリッジの接続、Pacaスキルのインストール、MCPサーバーの設定を順を追ってご案内します。",
+			"acpGuidance": "ツール、MCPサーバー、スキルはここでは設定しません — これらはACPクライアント自身のローカル設定から取得され、あなた自身のgit/gh認証情報で実行されます（クローン、push、PRの作成もすべてネイティブに動作します）。このエージェントを作成すると、ローカルブリッジの接続、Sanchalanスキルのインストール、MCPサーバーの設定を順を追ってご案内します。",
 			"cliSection": "プロバイダーCLI",
 			"cliProviderLabel": "CLIプロバイダー",
 			"cliProviderClaudeCode": "Claude Code",
@@ -346,7 +346,7 @@
 			"stepSkillMcpSkillLabel": "スキルをインストール:",
 			"stepSkillMcpConnectLabel": "MCPサーバーに接続:",
 			"stepSkillMcpConnectLabelConfig": "これを {{file}} に追加してください（既存の \"{{section}}\" セクションがある場合は統合します）:",
-			"step3NotAvailable": "自動インストールはClaude Code、Gemini CLI、Codexで利用できます。{{provider}}には既知のカスタムプロンプトインストーラーがまだありません — 下記のPacaのMCPツールはこれがなくても機能します。",
+			"step3NotAvailable": "自動インストールはClaude Code、Gemini CLI、Codexで利用できます。{{provider}}には既知のカスタムプロンプトインストーラーがまだありません — 下記のSanchalanのMCPツールはこれがなくても機能します。",
 			"step3ViewContent": "スキルの内容を見る",
 			"step4NoKeyYet": "キーを生成すると設定コマンドが表示されます。",
 			"step4GenerateButton": "キーを生成",
@@ -441,7 +441,7 @@
 				"acpProviderCustom": "カスタム…",
 				"acpCommandLabel": "コマンド",
 				"acpCommandHint": "ACPサーバーの起動に使用する、スペース区切りのコマンドです。",
-				"acpGuidanceBanner": "このエージェントのツール、MCPサーバー、スキルはPacaではなく、あなた自身のgit/gh認証情報で動作するローカルACPクライアントで設定されます。",
+				"acpGuidanceBanner": "このエージェントのツール、MCPサーバー、スキルはSanchalanではなく、あなた自身のgit/gh認証情報で動作するローカルACPクライアントで設定されます。",
 				"cliConfiguration": "プロバイダーCLI設定",
 				"cliProviderLabel": "CLIプロバイダー",
 				"cliProviderClaudeCode": "Claude Code",
@@ -486,8 +486,8 @@
 				},
 				"system": {
 					"title": "システム MCP サーバー",
-					"description": "Paca がすべてのエージェントに提供します。編集はできません。",
-					"pacaDetail": "Paca 組み込みツール（プロジェクト、タスク、ドキュメント）"
+					"description": "Sanchalan がすべてのエージェントに提供します。編集はできません。",
+					"pacaDetail": "Sanchalan 組み込みツール（プロジェクト、タスク、ドキュメント）"
 				}
 			},
 			"envVars": {
@@ -532,13 +532,13 @@
 					"urlLabel": "URL",
 					"cancel": "キャンセル",
 					"addSkill": "スキルを追加",
-					"nameReserved": "その名前はPaca自体の内部構造用に予約されています。別の名前を選択してください。",
+					"nameReserved": "その名前はSanchalan自体の内部構造用に予約されています。別の名前を選択してください。",
 					"nameInvalid": "スキル名に「.」「..」を使用したり、スラッシュを含めたりすることはできません。",
 					"addFailed": "スキルの追加に失敗しました。もう一度お試しください。"
 				},
 				"system": {
 					"title": "システムスキル",
-					"description": "Paca に同梱され、すべてのエージェントで利用できます。編集はできません。"
+					"description": "Sanchalan に同梱され、すべてのエージェントで利用できます。編集はできません。"
 				}
 			},
 			"activity": {
@@ -944,7 +944,7 @@
 			},
 			"terminal": {
 				"notRunning": "ターミナルを開くには環境を開始してください。",
-				"title": "paca@{{slug}} — bash",
+				"title": "{{slug}} — bash",
 				"titleLoading": "bash",
 				"connecting": "接続中…",
 				"connected": "接続済み",
@@ -1232,7 +1232,7 @@
 			"projectNameLabel": "プロジェクト名",
 			"projectNamePlaceholder": "My awesome project",
 			"taskIdPrefixLabel": "タスクIDプレフィックス",
-			"taskIdPrefixHint": "例: PACA → PACA-1, PACA-2…",
+			"taskIdPrefixHint": "例: SANCH → SANCH-1, SANCH-2…",
 			"taskIdPrefixPlaceholder": "PROJ",
 			"descriptionLabel": "説明",
 			"descriptionPlaceholder": "このプロジェクトについて説明してください…",
@@ -1243,7 +1243,7 @@
 				"nameTaken": "この名前のプロジェクトは既に存在します。",
 				"nameInvalid": "プロジェクト名が空か無効です。",
 				"prefixTaken": "このプレフィックスは別のプロジェクトですでに使用されています。",
-				"prefixInvalid": "プレフィックスは1〜10文字の大文字英数字で入力してください（例: PACA）。",
+				"prefixInvalid": "プレフィックスは1〜10文字の大文字英数字で入力してください（例: SANCH）。",
 				"updateFailed": "プロジェクトの更新に失敗しました。もう一度お試しください。"
 			}
 		},
@@ -2021,7 +2021,7 @@
 			}
 		},
 		"comments": {
-			"empty": "コメントはまだありません。Paca ブラウザ拡張機能をインストールすると、このポートフォワードのプレビューの要素に直接コメントできます。",
+			"empty": "コメントはまだありません。Sanchalan ブラウザ拡張機能をインストールすると、このポートフォワードのプレビューの要素に直接コメントできます。",
 			"status": {
 				"open": "未解決",
 				"resolved": "解決済み"

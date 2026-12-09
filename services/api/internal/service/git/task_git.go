@@ -137,7 +137,7 @@ const maxFailingNames = 5
 func summarizeChecks(all []gitprovider.Check) *gitdom.CISummary {
 	checks := make([]gitprovider.Check, 0, len(all))
 	for _, c := range all {
-		if !strings.HasPrefix(c.Name, runStatusPrefix) {
+		if !ownRunStatus(c.Name) {
 			checks = append(checks, c)
 		}
 	}

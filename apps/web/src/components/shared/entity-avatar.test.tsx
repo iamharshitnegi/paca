@@ -10,7 +10,7 @@ describe("EntityAvatar fallback", () => {
 		expect(getByText("AL")).toBeInTheDocument();
 	});
 
-	it("shows the Paca mark for a service account", () => {
+	it("shows the Torus mark for a service account", () => {
 		const { container, queryByText } = render(
 			<EntityAvatar name="CI Bot" type="service_account" />,
 		);
@@ -18,10 +18,10 @@ describe("EntityAvatar fallback", () => {
 		const srcs = [...container.querySelectorAll("img")].map((i) =>
 			i.getAttribute("src"),
 		);
-		expect(srcs).toContain("/paca-logo.svg");
+		expect(srcs).toContain("/torus-favicon.svg");
 	});
 
-	it("shows the Paca mark for an agent with an unmapped provider", () => {
+	it("shows the Torus mark for an agent with an unmapped provider", () => {
 		const { container } = render(
 			<EntityAvatar
 				name="Helper"
@@ -32,7 +32,7 @@ describe("EntityAvatar fallback", () => {
 		const srcs = [...container.querySelectorAll("img")].map((i) =>
 			i.getAttribute("src"),
 		);
-		expect(srcs).toContain("/paca-logo.svg");
+		expect(srcs).toContain("/torus-favicon.svg");
 	});
 
 	it("uses the given fallback for a nameless human", () => {

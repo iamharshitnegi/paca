@@ -372,7 +372,7 @@
 		},
 		"marketplace": {
 			"title": "Marketplace",
-			"description": "Installez ou désinstallez des plugins depuis le catalogue public paca-plugins."
+			"description": "Installez ou désinstallez des plugins depuis le catalogue public."
 		},
 		"layout": {
 			"title": "Disposition des points d'extension",
@@ -381,7 +381,7 @@
 	},
 	"changelog": {
 		"title": "Nouveautés",
-		"description": "Suivez les améliorations et les nouveautés des dernières versions de Paca.",
+		"description": "Suivez les améliorations et les nouveautés des dernières versions de Sanchalan.",
 		"current": "Version actuelle",
 		"error": "Impossible de charger les nouveautés pour le moment. Veuillez réessayer plus tard.",
 		"empty": "Aucune note de version disponible pour le moment."
@@ -430,7 +430,7 @@
 		"general": {
 			"title": "Général",
 			"brandNameLabel": "Nom de la marque",
-			"brandNamePlaceholder": "Paca",
+			"brandNamePlaceholder": "Sanchalan",
 			"colorsLabel": "Couleur principale",
 			"colorsDescription": "Choisissez une couleur d’accent pour les boutons et les éléments mis en avant de l’application ; elle s’adapte automatiquement au mode clair et au mode sombre.",
 			"colorPresets": {
@@ -464,7 +464,7 @@
 			"dialog": {
 				"createTitle": "Ajouter un fournisseur SSO",
 				"editTitle": "Modifier le fournisseur SSO",
-				"description": "Enregistrez Paca comme client OpenID Connect auprès de votre fournisseur d'identité, puis saisissez les informations qu'il vous fournit.",
+				"description": "Enregistrez Sanchalan comme client OpenID Connect auprès de votre fournisseur d'identité, puis saisissez les informations qu'il vous fournit.",
 				"cancel": "Annuler",
 				"save": "Enregistrer"
 			},
@@ -476,7 +476,7 @@
 				"callbackUrl": "URL de retour",
 				"callbackUrlHint": "Enregistrez-la comme URI de redirection auprès de votre fournisseur d'identité.",
 				"issuerUrl": "URL de l'émetteur",
-				"issuerUrlHint": "L'émetteur OpenID Connect. Son document de découverte doit être accessible depuis le serveur Paca.",
+				"issuerUrlHint": "L'émetteur OpenID Connect. Son document de découverte doit être accessible depuis le serveur Sanchalan.",
 				"clientId": "ID client",
 				"clientSecret": "Secret client",
 				"clientSecretKeepHint": "Un secret est enregistré. Laissez vide pour le conserver.",
@@ -747,7 +747,7 @@
 		"cancel": "Annuler",
 		"setup": {
 			"dialogTitle": "Configurer {{provider}} sur {{host}}",
-			"dialogDescription": "Paca va créer sur {{host}} une identité de bot que les agents utilisent pour cloner, pousser et travailler sur {{changeRequests}}. Vous serez redirigé vers {{host}} pour l'approuver, puis ramené ici.",
+			"dialogDescription": "Sanchalan va créer sur {{host}} une identité de bot que les agents utilisent pour cloner, pousser et travailler sur {{changeRequests}}. Vous serez redirigé vers {{host}} pour l'approuver, puis ramené ici.",
 			"name": "Nom de l'app (facultatif)",
 			"nameHelp": "Nom sous lequel le bot apparaît sur la plateforme. Laissez vide pour utiliser la valeur par défaut.",
 			"org": "Organisation (facultatif)",
@@ -757,18 +757,18 @@
 			"public": "Autoriser l'installation sur d'autres comptes (app publique)",
 			"publicHelp": "Nécessaire lorsque les projets utilisent des dépôts de différents utilisateurs ou organisations. Une app privée ne peut être installée que sur le compte qui la possède.",
 			"next": "Suivant",
-			"tokenDescription": "Paca se connecte à {{host}} avec un jeton d'accès que vous y créez. À l'étape suivante, vous le collez.",
+			"tokenDescription": "Sanchalan se connecte à {{host}} avec un jeton d'accès que vous y créez. À l'étape suivante, vous le collez.",
 			"host": "Hôte",
 			"hostHelp": "L'adresse de votre instance, par exemple gitlab.example.com.",
 			"kind": {
 				"label": "Se connecter avec",
 				"app": {
 					"title": "Application",
-					"help": "Paca crée une application sur {{provider}} pour vous. L'accès est limité aux dépôts sur lesquels vous l'installez."
+					"help": "Sanchalan crée une application sur {{provider}} pour vous. L'accès est limité aux dépôts sur lesquels vous l'installez."
 				},
 				"bot_user": {
 					"title": "Jeton d'accès",
-					"help": "Collez un jeton d'accès de projet ou de groupe. Paca agit comme son utilisateur bot."
+					"help": "Collez un jeton d'accès de projet ou de groupe. Sanchalan agit comme son utilisateur bot."
 				},
 				"token": {
 					"title": "Jeton d'accès",

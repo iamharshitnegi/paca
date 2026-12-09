@@ -372,7 +372,7 @@
 		},
 		"marketplace": {
 			"title": "マーケットプレイス",
-			"description": "公開のpaca-pluginsカタログからプラグインをインストール・アンインストールします。"
+			"description": "公開のカタログからプラグインをインストール・アンインストールします。"
 		},
 		"layout": {
 			"title": "拡張ポイントレイアウト",
@@ -381,7 +381,7 @@
 	},
 	"changelog": {
 		"title": "新着情報",
-		"description": "Paca の最新リリースの改善点やハイライトをチェックしましょう。",
+		"description": "Sanchalan の最新リリースの改善点やハイライトをチェックしましょう。",
 		"current": "現在のバージョン",
 		"error": "現在、変更履歴を読み込めませんでした。しばらくしてからもう一度お試しください。",
 		"empty": "まだリリースノートはありません。"
@@ -430,7 +430,7 @@
 		"general": {
 			"title": "一般",
 			"brandNameLabel": "ブランド名",
-			"brandNamePlaceholder": "Paca",
+			"brandNamePlaceholder": "Sanchalan",
 			"colorsLabel": "プライマリカラー",
 			"colorsDescription": "アプリ全体のボタンやハイライトに使うアクセントカラーを選択します。ライトモードとダークモードに合わせて自動的に調整されます。",
 			"colorPresets": {
@@ -464,7 +464,7 @@
 			"dialog": {
 				"createTitle": "SSO プロバイダーを追加",
 				"editTitle": "SSO プロバイダーを編集",
-				"description": "ID プロバイダーに Paca を OpenID Connect クライアントとして登録し、発行された情報を入力してください。",
+				"description": "ID プロバイダーに Sanchalan を OpenID Connect クライアントとして登録し、発行された情報を入力してください。",
 				"cancel": "キャンセル",
 				"save": "保存"
 			},
@@ -476,7 +476,7 @@
 				"callbackUrl": "コールバック URL",
 				"callbackUrlHint": "これを ID プロバイダーのリダイレクト URI として登録してください。",
 				"issuerUrl": "発行者 URL",
-				"issuerUrlHint": "OpenID Connect の発行者 (issuer) です。Paca サーバーからディスカバリードキュメントにアクセスできる必要があります。",
+				"issuerUrlHint": "OpenID Connect の発行者 (issuer) です。Sanchalan サーバーからディスカバリードキュメントにアクセスできる必要があります。",
 				"clientId": "クライアント ID",
 				"clientSecret": "クライアントシークレット",
 				"clientSecretKeepHint": "シークレットは保存済みです。変更しない場合は空欄のままにしてください。",
@@ -747,7 +747,7 @@
 		"cancel": "キャンセル",
 		"setup": {
 			"dialogTitle": "{{host}} で {{provider}} を設定",
-			"dialogDescription": "Paca は {{host}} 上に、エージェントがクローン、プッシュ、{{changeRequests}}の作業に使うボット ID を作成します。承認のため {{host}} に移動し、その後ここに戻ります。",
+			"dialogDescription": "Sanchalan は {{host}} 上に、エージェントがクローン、プッシュ、{{changeRequests}}の作業に使うボット ID を作成します。承認のため {{host}} に移動し、その後ここに戻ります。",
 			"name": "アプリ名（任意）",
 			"nameHelp": "プラットフォーム上でのボットの表示名です。空欄の場合は既定の名前になります。",
 			"org": "組織（任意）",
@@ -757,18 +757,18 @@
 			"public": "他のアカウントへのインストールを許可（公開アプリ）",
 			"publicHelp": "プロジェクトごとに異なるユーザーや組織のリポジトリを使う場合に必要です。非公開アプリは、所有するアカウントにのみインストールできます。",
 			"next": "次へ",
-			"tokenDescription": "Paca は、{{host}} で作成したアクセストークンで接続します。次の手順でトークンを貼り付けます。",
+			"tokenDescription": "Sanchalan は、{{host}} で作成したアクセストークンで接続します。次の手順でトークンを貼り付けます。",
 			"host": "ホスト",
 			"hostHelp": "インスタンスのアドレスです（例: gitlab.example.com）。",
 			"kind": {
 				"label": "接続方法",
 				"app": {
 					"title": "アプリ",
-					"help": "Paca が {{provider}} 上にアプリを作成します。アクセスはアプリをインストールしたリポジトリに限られます。"
+					"help": "Sanchalan が {{provider}} 上にアプリを作成します。アクセスはアプリをインストールしたリポジトリに限られます。"
 				},
 				"bot_user": {
 					"title": "アクセストークン",
-					"help": "プロジェクトまたはグループのアクセストークンを貼り付けます。Paca はそのボットユーザーとして動作します。"
+					"help": "プロジェクトまたはグループのアクセストークンを貼り付けます。Sanchalan はそのボットユーザーとして動作します。"
 				},
 				"token": {
 					"title": "アクセストークン",

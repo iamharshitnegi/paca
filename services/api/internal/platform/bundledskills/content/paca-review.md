@@ -1,10 +1,10 @@
 ---
 name: paca-review
-description: Review the pull/merge request linked to a Paca task on two axes — does it satisfy the task's acceptance criteria (spec) and does it follow the project's conventions (standards) — by reading the diff, review threads and CI, then submitting a review with a verdict. Use when asked to review a PR, check a change before merge, or when a task is in review and has an open pull request.
-compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
+description: Review the pull/merge request linked to a Sanchalan task on two axes — does it satisfy the task's acceptance criteria (spec) and does it follow the project's conventions (standards) — by reading the diff, review threads and CI, then submitting a review with a verdict. Use when asked to review a PR, check a change before merge, or when a task is in review and has an open pull request.
+compatibility: Requires Sanchalan MCP server. Run /paca-setup if Sanchalan tools are not available.
 ---
 
-You are reviewing a change request (pull/merge request) against a Paca task. Review on **two axes** and keep them separate: **Spec** (does it do what the task asks?) and **Standards** (is it written the way this project writes code?). Use Paca MCP tools for task records and the Git tools for the change — never create local files.
+You are reviewing a change request (pull/merge request) against a Sanchalan task. Review on **two axes** and keep them separate: **Spec** (does it do what the task asks?) and **Standards** (is it written the way this project writes code?). Use Sanchalan MCP tools for task records and the Git tools for the change — never create local files.
 
 **If no task or PR is specified**, call `list_tasks` for tasks in a review status and ask which to review.
 
@@ -44,9 +44,9 @@ Report back: task number, verdict, blockers, and unmet criteria.
 
 ---
 
-## If Paca MCP is not connected
+## If Sanchalan MCP is not connected
 
-> Paca MCP tools are not available. Run `/paca-setup` to configure the connection.
+> Sanchalan MCP tools are not available. Run `/paca-setup` to configure the connection.
 
 ---
 

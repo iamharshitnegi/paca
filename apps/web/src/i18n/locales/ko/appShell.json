@@ -4,7 +4,7 @@
 		"toggleTooltip": "언어: {{language}} — 클릭하여 변경"
 	},
 	"brand": {
-		"logoAlt": "Paca 로고"
+		"logoAlt": "Sanchalan 로고"
 	},
 	"theme": {
 		"label": "테마",
@@ -102,7 +102,7 @@
 			"earlier": "이전"
 		},
 		"push": {
-			"prompt": "Paca를 닫아도 알림을 받아 보세요.",
+			"prompt": "Sanchalan를 닫아도 알림을 받아 보세요.",
 			"enable": "켜기",
 			"dismiss": "나중에"
 		}

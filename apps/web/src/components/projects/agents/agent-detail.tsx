@@ -763,7 +763,7 @@ function OverviewTab({
 									value={committerName}
 									onChange={(e) => setCommitterName(e.target.value)}
 									disabled={!canWrite}
-									placeholder="paca-agent"
+									placeholder="sanchalan-agent"
 								/>
 							</div>
 							<div className="space-y-1.5">
@@ -773,7 +773,7 @@ function OverviewTab({
 									value={committerEmail}
 									onChange={(e) => setCommitterEmail(e.target.value)}
 									disabled={!canWrite}
-									placeholder="paca-agent@users.noreply.github.com"
+									placeholder="sanchalan-agent@users.noreply.github.com"
 								/>
 							</div>
 						</div>
@@ -1349,7 +1349,7 @@ function MCPServersTab({
 				</div>
 				<SystemResourceRow
 					icon={<Server className="size-4 text-muted-foreground shrink-0" />}
-					name="paca"
+					name="Sanchalan"
 					detail={t("agents.detail.mcp.system.pacaDetail")}
 				/>
 			</div>
@@ -1488,7 +1488,7 @@ function AddSkillDialog({
 							<Input
 								placeholder={
 									source === "marketplace"
-										? "paca/code-reviewer@1.0.0"
+										? "team/code-reviewer@1.0.0"
 										: "https://github.com/org/skills/blob/main/SKILL.md"
 								}
 								value={sourceUrl}

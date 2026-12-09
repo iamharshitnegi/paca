@@ -1,10 +1,10 @@
 ---
 name: paca-retro
-description: Run a sprint retrospective in Paca — gather what was planned vs. delivered, what slipped and why, how estimates held up, and how agents and humans worked together, then record the retro as a doc, turn improvements into tasks, and optionally complete the sprint. Use at the end of a sprint, when asked for a retro, a sprint review, or "what went well / what to change".
-compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
+description: Run a sprint retrospective in Sanchalan — gather what was planned vs. delivered, what slipped and why, how estimates held up, and how agents and humans worked together, then record the retro as a doc, turn improvements into tasks, and optionally complete the sprint. Use at the end of a sprint, when asked for a retro, a sprint review, or "what went well / what to change".
+compatibility: Requires Sanchalan MCP server. Run /paca-setup if Sanchalan tools are not available.
 ---
 
-You are running the Check and Adapt steps of Paca's Plan-Act-Check-Adapt cycle for a sprint. Evidence first, opinions second. Use Paca MCP tools throughout — never create local files.
+You are running the Check and Adapt steps of Sanchalan's Plan-Act-Check-Adapt cycle for a sprint. Evidence first, opinions second. Use Sanchalan MCP tools throughout — never create local files.
 
 **If no sprint is specified**, `list_sprints` and take the active one (or the most recently ended); confirm with the user if it is ambiguous.
 
@@ -42,9 +42,9 @@ Report back: the retro doc path, tasks created, and whether the sprint was compl
 
 ---
 
-## If Paca MCP is not connected
+## If Sanchalan MCP is not connected
 
-> Paca MCP tools are not available. Run `/paca-setup` to configure the connection.
+> Sanchalan MCP tools are not available. Run `/paca-setup` to configure the connection.
 
 ---
 

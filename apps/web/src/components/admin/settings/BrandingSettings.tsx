@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
 import type { AvatarResult } from "@/lib/avatar-api";
+import { customWorkspaceName } from "@/lib/product-brand";
 import {
 	brandingQueryOptions,
 	setBrandingQueryData,
@@ -36,7 +37,7 @@ export function BrandingSettings() {
 	const { data: branding } = useQuery(brandingQueryOptions);
 
 	const [brandName, setBrandName] = useState<string | null>(
-		branding?.brand_name ?? null,
+		customWorkspaceName(branding?.brand_name) ?? null,
 	);
 	const [colorLight, setColorLight] = useState<string | null>(
 		branding?.primary_color_light ?? null,
@@ -70,7 +71,7 @@ export function BrandingSettings() {
 	});
 
 	const isDirty =
-		brandName !== (branding?.brand_name ?? null) ||
+		brandName !== (customWorkspaceName(branding?.brand_name) ?? null) ||
 		colorLight !== (branding?.primary_color_light ?? null) ||
 		colorDark !== (branding?.primary_color_dark ?? null) ||
 		feedbackEnabled !== (branding?.feedback_enabled !== false);

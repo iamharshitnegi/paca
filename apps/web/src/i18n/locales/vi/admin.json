@@ -372,7 +372,7 @@
 		},
 		"marketplace": {
 			"title": "Chợ Plugin",
-			"description": "Cài đặt hoặc gỡ cài đặt plugin từ danh mục công khai paca-plugins."
+			"description": "Cài đặt hoặc gỡ cài đặt plugin từ danh mục công khai."
 		},
 		"layout": {
 			"title": "Bố cục điểm mở rộng",
@@ -381,7 +381,7 @@
 	},
 	"changelog": {
 		"title": "Có gì mới",
-		"description": "Theo dõi các cải tiến và điểm nổi bật từ những phiên bản Paca mới nhất.",
+		"description": "Theo dõi các cải tiến và điểm nổi bật từ những phiên bản Sanchalan mới nhất.",
 		"current": "Phiên bản hiện tại",
 		"error": "Hiện không thể tải nhật ký thay đổi. Vui lòng thử lại sau.",
 		"empty": "Chưa có ghi chú phát hành nào."
@@ -430,7 +430,7 @@
 		"general": {
 			"title": "Chung",
 			"brandNameLabel": "Tên thương hiệu",
-			"brandNamePlaceholder": "Paca",
+			"brandNamePlaceholder": "Sanchalan",
 			"colorsLabel": "Màu chủ đạo",
 			"colorsDescription": "Chọn màu nhấn dùng cho nút bấm và điểm nhấn trên toàn bộ ứng dụng — màu sẽ tự động điều chỉnh cho chế độ sáng và tối.",
 			"colorPresets": {
@@ -464,7 +464,7 @@
 			"dialog": {
 				"createTitle": "Thêm nhà cung cấp SSO",
 				"editTitle": "Sửa nhà cung cấp SSO",
-				"description": "Đăng ký Paca làm ứng dụng OpenID Connect tại nhà cung cấp danh tính của bạn, sau đó nhập các thông tin được cấp.",
+				"description": "Đăng ký Sanchalan làm ứng dụng OpenID Connect tại nhà cung cấp danh tính của bạn, sau đó nhập các thông tin được cấp.",
 				"cancel": "Hủy",
 				"save": "Lưu"
 			},
@@ -476,7 +476,7 @@
 				"callbackUrl": "URL callback",
 				"callbackUrlHint": "Đăng ký URL này làm redirect URI tại nhà cung cấp danh tính.",
 				"issuerUrl": "URL issuer",
-				"issuerUrlHint": "Issuer OpenID Connect. Máy chủ Paca phải truy cập được tài liệu discovery của nó.",
+				"issuerUrlHint": "Issuer OpenID Connect. Máy chủ Sanchalan phải truy cập được tài liệu discovery của nó.",
 				"clientId": "Client ID",
 				"clientSecret": "Client secret",
 				"clientSecretKeepHint": "Đã lưu một secret. Để trống để giữ nguyên.",
@@ -747,7 +747,7 @@
 		"cancel": "Hủy",
 		"setup": {
 			"dialogTitle": "Thiết lập {{provider}} trên {{host}}",
-			"dialogDescription": "Paca sẽ tạo trên {{host}} một danh tính bot để các agent dùng khi clone, push và làm việc với {{changeRequests}}. Bạn sẽ được chuyển đến {{host}} để phê duyệt, rồi quay lại đây.",
+			"dialogDescription": "Sanchalan sẽ tạo trên {{host}} một danh tính bot để các agent dùng khi clone, push và làm việc với {{changeRequests}}. Bạn sẽ được chuyển đến {{host}} để phê duyệt, rồi quay lại đây.",
 			"name": "Tên ứng dụng (tùy chọn)",
 			"nameHelp": "Tên bot hiển thị trên nền tảng. Để trống để dùng mặc định.",
 			"org": "Tổ chức (tùy chọn)",
@@ -757,18 +757,18 @@
 			"public": "Cho phép cài đặt trên tài khoản khác (ứng dụng công khai)",
 			"publicHelp": "Cần khi các dự án dùng repository của những người dùng hoặc tổ chức khác nhau. Ứng dụng riêng tư chỉ cài được trên tài khoản sở hữu nó.",
 			"next": "Tiếp theo",
-			"tokenDescription": "Paca kết nối tới {{host}} bằng một access token mà bạn tạo ở đó. Ở bước tiếp theo, bạn dán token vào.",
+			"tokenDescription": "Sanchalan kết nối tới {{host}} bằng một access token mà bạn tạo ở đó. Ở bước tiếp theo, bạn dán token vào.",
 			"host": "Máy chủ",
 			"hostHelp": "Địa chỉ của hệ thống của bạn, ví dụ gitlab.example.com.",
 			"kind": {
 				"label": "Kết nối bằng",
 				"app": {
 					"title": "Ứng dụng (App)",
-					"help": "Paca tạo một ứng dụng trên {{provider}} cho bạn. Quyền truy cập chỉ giới hạn ở các kho bạn cài ứng dụng vào."
+					"help": "Sanchalan tạo một ứng dụng trên {{provider}} cho bạn. Quyền truy cập chỉ giới hạn ở các kho bạn cài ứng dụng vào."
 				},
 				"bot_user": {
 					"title": "Access token",
-					"help": "Dán access token của dự án hoặc nhóm. Paca hoạt động với tư cách người dùng bot của token đó."
+					"help": "Dán access token của dự án hoặc nhóm. Sanchalan hoạt động với tư cách người dùng bot của token đó."
 				},
 				"token": {
 					"title": "Access token",

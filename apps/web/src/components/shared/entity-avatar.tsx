@@ -2,11 +2,10 @@ import { User } from "lucide-react";
 import type { ReactNode } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { getInitials } from "@/lib/initials";
+import { TORUS_MARK_URL } from "@/lib/product-brand";
 import {
 	type AgentProviderInfo,
 	type AvatarSubject,
-	PACA_AVATAR_DARK,
-	PACA_AVATAR_LIGHT,
 	resolveAvatarSrc,
 } from "@/lib/provider-logos";
 import { cn } from "@/lib/utils";
@@ -63,11 +62,11 @@ export interface EntityAvatarProps {
 }
 
 /**
- * The one avatar component used everywhere in Paca. What it shows:
+ * Shared avatar display:
  *
  *   human            uploaded avatar -> initials
- *   agent            uploaded avatar -> provider logo -> Paca avatar
- *   service account  uploaded avatar -> Paca avatar
+ *   agent            uploaded avatar -> provider logo -> Torus mark
+ *   service account  uploaded avatar -> Torus mark
  *
  * The chain itself lives in lib/provider-logos.ts (resolveAvatarSrc); pass a
  * record through one of its adapters (agentAvatar, memberAvatar, ...) rather
@@ -118,34 +117,20 @@ export function EntityAvatar({
 					radius.self,
 					FALLBACK_TEXT[size],
 					"bg-primary/10 font-semibold leading-none text-primary",
-					type !== "human" && "p-[15%]",
+					type !== "human" && "bg-[#001316] p-[15%]",
 				)}
 			>
 				{type === "human" ? (
 					getInitials(name) || fallback || <User className="size-1/2" />
 				) : (
-					<PacaMark />
+					<img
+						src={TORUS_MARK_URL}
+						alt=""
+						className="size-full object-contain"
+					/>
 				)}
 			</AvatarFallback>
 			{badge}
 		</Avatar>
-	);
-}
-
-/** The Paca mark, swapped for the light/dark theme with CSS alone. */
-function PacaMark() {
-	return (
-		<>
-			<img
-				src={PACA_AVATAR_LIGHT}
-				alt=""
-				className="size-full object-contain dark:hidden"
-			/>
-			<img
-				src={PACA_AVATAR_DARK}
-				alt=""
-				className="hidden size-full object-contain dark:block"
-			/>
-		</>
 	);
 }

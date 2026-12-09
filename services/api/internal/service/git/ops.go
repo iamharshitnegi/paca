@@ -12,6 +12,7 @@ import (
 
 	gitdom "github.com/Paca-AI/api/internal/domain/git"
 	"github.com/Paca-AI/api/internal/platform/gitprovider"
+	"github.com/Paca-AI/api/internal/product"
 )
 
 // maxBodyBytes caps a comment, review or description an agent posts.
@@ -202,9 +203,9 @@ func (s *Service) footer(ctx context.Context, sc Scope) string {
 		}
 	}
 	if s.publicURL != "" && sc.ConversationID != nil {
-		return fmt.Sprintf("\n\n---\n<sub>Posted by %s via [Paca](%s/projects/%s/conversations/%s)</sub>", name, s.publicURL, sc.ProjectID, sc.ConversationID)
+		return fmt.Sprintf("\n\n---\n<sub>Posted by %s via [%s](%s/projects/%s/conversations/%s)</sub>", name, product.Name, s.publicURL, sc.ProjectID, sc.ConversationID)
 	}
-	return fmt.Sprintf("\n\n---\n<sub>Posted by %s via Paca</sub>", name)
+	return fmt.Sprintf("\n\n---\n<sub>Posted by %s via %s</sub>", name, product.Name)
 }
 
 func (s *Service) index(ctx context.Context, sc Scope, repo *gitdom.Repository, kind gitprovider.SubjectKind, number, commentID, threadID string) {

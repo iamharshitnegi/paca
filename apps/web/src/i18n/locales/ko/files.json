@@ -184,7 +184,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "해당 항목이 더 이상 없습니다.",
 		"FILE_NAME_INVALID": "이름은 비워 둘 수 없고 슬래시를 포함할 수 없습니다.",
-		"FILE_NODE_LOCKED": "이 항목은 Paca에서 관리하므로 변경할 수 없습니다.",
+		"FILE_NODE_LOCKED": "이 항목은 Sanchalan에서 관리하므로 변경할 수 없습니다.",
 		"FILE_NOT_FOLDER": "폴더가 아닙니다.",
 		"FILE_NOT_FILE": "파일이 아닙니다.",
 		"FILE_MOVE_INTO_SELF": "폴더를 자기 자신 안으로 이동할 수 없습니다.",

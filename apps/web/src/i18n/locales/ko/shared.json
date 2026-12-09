@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "업데이트 사용 가능",
-			"upstream": "Paca가 {{version}}을(를) 출시했습니다.",
+			"upstream": "Sanchalan가 {{version}}을(를) 출시했습니다.",
 			"fork": "버전 {{version}}을(를) 사용할 수 있습니다.",
 			"current": "현재 {{version}}을(를) 사용 중입니다.",
 			"viewRelease": "릴리스 보기",
@@ -137,7 +137,7 @@
 		"gettingStarted": {
 			"title": "시작하기",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Paca의 모든 기능을 활용하려면 다음 단계를 완료하세요.",
+			"subtitle": "Sanchalan의 모든 기능을 활용하려면 다음 단계를 완료하세요.",
 			"steps": {
 				"createProject": {
 					"title": "첫 프로젝트 만들기",
@@ -173,11 +173,10 @@
 			}
 		},
 		"about": {
-			"title": "Paca 작동 방식",
+			"title": "Sanchalan 작동 방식",
 			"descriptionLead": "공유 스크럼반 보드에서 인간의 창의성과 AI의 속도를 결합하세요. 작업은",
 			"workflow": "계획 → 실행 → 점검 → 개선",
-			"descriptionTrail": "단계를 거치며, 사람인지 AI인지 누가 무엇을 했는지 완전히 투명하게 확인할 수 있습니다.",
-			"openSource": "오픈소스 · Apache-2.0"
+			"descriptionTrail": "단계를 거치며, 사람인지 AI인지 누가 무엇을 했는지 완전히 투명하게 확인할 수 있습니다."
 		},
 		"createDialog": {
 			"title": "새 프로젝트",
@@ -185,7 +184,7 @@
 			"nameLabel": "프로젝트 이름 *",
 			"namePlaceholder": "예: Platform v3",
 			"prefixLabel": "작업 ID 접두사",
-			"prefixHint": "(예: PACA)",
+			"prefixHint": "(예: SANCH)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "작업에는 다음과 같이 라벨이 지정됩니다",
 			"descriptionLabel": "설명",
@@ -198,7 +197,7 @@
 				"nameTaken": "이미 존재하는 프로젝트 이름입니다.",
 				"nameInvalid": "프로젝트 이름이 비어 있거나 올바르지 않습니다.",
 				"prefixTaken": "다른 프로젝트에서 이미 사용 중인 접두사입니다.",
-				"prefixInvalid": "접두사는 1~10자의 대문자/숫자여야 합니다(예: PACA).",
+				"prefixInvalid": "접두사는 1~10자의 대문자/숫자여야 합니다(예: SANCH).",
 				"generic": "문제가 발생했습니다. 다시 시도해 주세요."
 			}
 		},

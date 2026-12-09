@@ -1,4 +1,4 @@
-// Paca service worker: shows Web Push notifications and opens the right page
+// Sanchalan service worker: shows Web Push notifications and opens the right page
 // when one is clicked. It does no caching and no offline work.
 
 self.addEventListener("install", () => self.skipWaiting());
@@ -17,7 +17,7 @@ self.addEventListener("push", (event) => {
 	} catch {
 		data = {};
 	}
-	const title = data.title || "Paca";
+	const title = data.title || "Sanchalan";
 	const tag = data.id || undefined;
 
 	event.waitUntil(
@@ -33,7 +33,7 @@ self.addEventListener("push", (event) => {
 				body: data.body || "",
 				tag,
 				data: { url: data.url || "/" },
-				icon: "/paca-logo.svg",
+				icon: "/torus-favicon.svg",
 			});
 			if (appIsFocused) {
 				await new Promise((resolve) => setTimeout(resolve, FOCUSED_DISPLAY_MS));

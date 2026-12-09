@@ -111,10 +111,10 @@ func TestList_DerivedAgentContent(t *testing.T) {
 		t.Errorf("expected agent flavor of %q to declare a matching trigger", derivedSkillName)
 	}
 
-	if !strings.Contains(cliContent, "If Paca MCP is not connected") {
+	if !strings.Contains(cliContent, "If Sanchalan MCP is not connected") {
 		t.Errorf("expected cli flavor of %q to have the fallback section", derivedSkillName)
 	}
-	if strings.Contains(agentContent, "If Paca MCP is not connected") {
+	if strings.Contains(agentContent, "If Sanchalan MCP is not connected") {
 		t.Errorf("expected agent flavor of %q to have the fallback section stripped", derivedSkillName)
 	}
 }
@@ -391,7 +391,7 @@ func TestRouter_PluginRoutesJoinTheTable(t *testing.T) {
 // no-ops and the agent flavor would ship CLI-only instructions.
 func TestList_AgentFlavorHasNoCLIOnlyText(t *testing.T) {
 	for _, s := range List(TargetAgent) {
-		for _, banned := range []string{compatibilityLine, "## If Paca MCP is not connected"} {
+		for _, banned := range []string{compatibilityLine, "## If Sanchalan MCP is not connected"} {
 			if strings.Contains(s.Content, banned) {
 				t.Errorf("agent/%s: contains CLI-only text %q", s.Name, banned)
 			}
@@ -431,7 +431,7 @@ func TestPacaAnalyst_ToolReferenceNamesRealTools(t *testing.T) {
 	}
 	for _, m := range regexp.MustCompile("`([a-z_]+)`").FindAllStringSubmatch(ref, -1) {
 		if !registered[m[1]] {
-			t.Errorf("tool reference names %q, which is not a Paca MCP tool", m[1])
+			t.Errorf("tool reference names %q, which is not a Sanchalan MCP tool", m[1])
 		}
 	}
 }

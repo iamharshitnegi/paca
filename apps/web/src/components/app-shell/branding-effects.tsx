@@ -1,13 +1,14 @@
+import { useMatch } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useBranding } from "@/hooks/use-branding";
 import { useThemeMode } from "@/hooks/use-theme-mode";
+import {
+	customWorkspaceName,
+	PRODUCT_NAME,
+	TORUS_MARK_URL,
+} from "@/lib/product-brand";
 
 const FAVICON_LINK_ID = "app-favicon";
-const DEFAULT_FAVICON_HREF = "/torus-logo.webp";
-// Exported so useDocumentTitle (see hooks/use-document-title.ts) can prefix
-// the same base title with an unread count/project name without hardcoding
-// it a second time.
-export const DEFAULT_TITLE = "Paca";
 
 // Exported for unit testing (see branding-effects.test.ts) — otherwise only
 // used within this module.
@@ -50,10 +51,8 @@ export function darken(hex: string, amount: number): string {
 // are all meant to read as one brand color, not independently-styled ones) —
 // so an admin-set color needs to override the whole family together, or the
 // app keeps showing the old hardcoded green everywhere these are used
-// instead of --primary directly: the sidebar, every <a> link (index.css's
-// `@layer base` sets `color: var(--lagoon)` globally), the login hero's
-// feature icons, and the rich-text editor's dark-mode text-selection
-// highlight.
+// instead of --primary directly: the sidebar, default link color, and the
+// rich-text editor's dark-mode text-selection highlight.
 const DIRECT_VARS = [
 	"--primary",
 	"--sidebar-primary",
@@ -78,6 +77,7 @@ const DARKEN_AMOUNT = 0.25;
 export function BrandingEffects() {
 	const branding = useBranding();
 	const { resolvedMode } = useThemeMode();
+	const workspace = useMatch({ from: "/_authenticated", shouldThrow: false });
 
 	const colorLight = branding?.primary_color_light;
 	const colorDark = branding?.primary_color_dark;
@@ -98,7 +98,9 @@ export function BrandingEffects() {
 		}
 	}, [colorLight, colorDark, resolvedMode]);
 
-	const faviconUrl = branding?.favicon_thumb_url ?? branding?.favicon_url;
+	const faviconUrl = workspace
+		? (branding?.favicon_thumb_url ?? branding?.favicon_url)
+		: undefined;
 
 	useEffect(() => {
 		const link = document.getElementById(
@@ -110,16 +112,17 @@ export function BrandingEffects() {
 			link.href = faviconUrl;
 			link.type = "image/png";
 		} else {
-			link.href = DEFAULT_FAVICON_HREF;
-			link.type = "image/webp";
+			link.href = TORUS_MARK_URL;
+			link.type = "image/svg+xml";
 		}
 	}, [faviconUrl]);
 
-	const brandName = branding?.brand_name;
+	const appTitle =
+		(workspace && customWorkspaceName(branding?.brand_name)) || PRODUCT_NAME;
 
 	useEffect(() => {
-		document.title = brandName || DEFAULT_TITLE;
-	}, [brandName]);
+		document.title = appTitle;
+	}, [appTitle]);
 
 	return null;
 }

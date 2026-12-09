@@ -450,7 +450,7 @@ describe("GitSettings", () => {
 		expect(screen.queryByRole("button", { name: "Reconnect" })).toBeNull();
 	});
 
-	it("says when Paca could not register a webhook, and retries", async () => {
+	it("says when the workspace could not register a webhook, and retries", async () => {
 		const user = userEvent.setup();
 		repos = [
 			{
@@ -464,7 +464,7 @@ describe("GitSettings", () => {
 		});
 		renderPanel();
 		expect(
-			await screen.findByText(/aren't reaching Paca/i),
+			await screen.findByText(/aren't reaching Sanchalan/i),
 		).toBeInTheDocument();
 		// Paca creates the webhook itself: nothing to copy and paste by hand.
 		expect(screen.queryByText(/paca\.example\.com/)).toBeNull();
@@ -475,7 +475,7 @@ describe("GitSettings", () => {
 			),
 		);
 		await waitFor(() =>
-			expect(screen.queryByText(/aren't reaching Paca/i)).toBeNull(),
+			expect(screen.queryByText(/aren't reaching Sanchalan/i)).toBeNull(),
 		);
 	});
 

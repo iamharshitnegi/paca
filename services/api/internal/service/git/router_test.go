@@ -469,15 +469,15 @@ func TestRouter_LabelsNameAnAgent(t *testing.T) {
 	label := func(l string) gitprovider.Event {
 		return gitprovider.Event{Kind: gitprovider.EventLabel, Action: "labeled", Actor: human("alice"), Label: l, Subject: issue}
 	}
-	fx.feed(label("paca:reviewer"))
+	fx.feed(label("sanchalan:reviewer"))
 	fx.tick()
 	if fx.starter.calls[len(fx.starter.calls)-1].agent != fx.reviewer.ID || fx.rs.runs[len(fx.rs.runs)-1].Trigger != gitdom.TriggerLabel {
-		t.Fatal("paca:<handle> must start that agent")
+		t.Fatal("sanchalan:<handle> must start that agent")
 	}
 	fx.feed(label("paca"))
 	fx.tick()
 	if fx.starter.calls[len(fx.starter.calls)-1].agent != fx.dev.ID {
-		t.Fatal("plain paca must start the default responder")
+		t.Fatal("the legacy label must still start the default responder")
 	}
 	n := len(fx.starter.calls)
 	other := fx.feed(label("bug"))
@@ -660,7 +660,7 @@ func TestRouter_RunsAreFinalizedFromTheirConversation(t *testing.T) {
 				t.Fatalf("status = %s", got.Status)
 			}
 			st, ok := fx.pr.last.(gitprovider.SetStatusRequest)
-			if !ok || st.State != want.state || st.StatusRef != "s-1" || !strings.HasPrefix(st.Title, "Paca / ") {
+			if !ok || st.State != want.state || st.StatusRef != "s-1" || !strings.HasPrefix(st.Title, "Sanchalan / ") {
 				t.Fatalf("final status = %+v", fx.pr.last)
 			}
 			if !strings.Contains(st.URL, "/conversations/"+run.ConversationID.String()) {

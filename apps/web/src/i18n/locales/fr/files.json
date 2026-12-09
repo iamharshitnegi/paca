@@ -185,7 +185,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "Cet élément n’existe plus.",
 		"FILE_NAME_INVALID": "Les noms ne peuvent pas être vides ni contenir de barres obliques.",
-		"FILE_NODE_LOCKED": "Cet élément est géré par Paca et ne peut pas être modifié.",
+		"FILE_NODE_LOCKED": "Cet élément est géré par Sanchalan et ne peut pas être modifié.",
 		"FILE_NOT_FOLDER": "Ce n’est pas un dossier.",
 		"FILE_NOT_FILE": "Ce n’est pas un fichier.",
 		"FILE_MOVE_INTO_SELF": "Un dossier ne peut pas être déplacé dans lui-même.",

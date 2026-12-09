@@ -305,7 +305,9 @@ func TestOps_PostCommentAddsFooterIndexesAndAudits(t *testing.T) {
 		t.Fatalf("res = %+v %v", res, err)
 	}
 	req := fx.pr.last.(gitprovider.CommentRequest)
-	if !strings.HasPrefix(req.Body, "Looks good") || !strings.Contains(req.Body, "Posted by **Reviewer** via [Paca](https://paca.example/projects/"+fx.sc.ProjectID.String()+"/conversations/"+fx.sc.ConversationID.String()+")") {
+	wantFooter := "Posted by **Reviewer** via [Sanchalan](https://paca.example/projects/" +
+		fx.sc.ProjectID.String() + "/conversations/" + fx.sc.ConversationID.String() + ")"
+	if !strings.HasPrefix(req.Body, "Looks good") || !strings.Contains(req.Body, wantFooter) {
 		t.Fatalf("body = %q", req.Body)
 	}
 	if req.IdempotencyKey == "" || req.Subject.Kind != gitprovider.SubjectChangeRequest || req.Subject.Number != "7" {

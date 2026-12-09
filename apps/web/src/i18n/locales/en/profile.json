@@ -130,7 +130,7 @@
 		"subtitle": "Choose how you want to be notified.",
 		"push": {
 			"title": "Push notifications",
-			"description": "Get a browser notification when something needs you, even when Paca isn't open.",
+			"description": "Get a browser notification when something needs you, even when Sanchalan isn't open.",
 			"unsupported": "This browser doesn't support push notifications.",
 			"device": {
 				"label": "Notify this browser",

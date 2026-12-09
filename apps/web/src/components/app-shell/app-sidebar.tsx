@@ -125,6 +125,7 @@ import type { PluginNavRegistration } from "@/lib/plugin-api";
 import { ExtensionPoint } from "@/lib/plugins/extension-point";
 import { resolvePluginIcon } from "@/lib/plugins/icon-resolver";
 import { usePluginRegistry } from "@/lib/plugins/registry";
+import { customWorkspaceName, PRODUCT_NAME } from "@/lib/product-brand";
 import {
 	projectQueryOptions,
 	projectsInfiniteQueryOptions,
@@ -1248,7 +1249,7 @@ function ProjectSwitcher({
 	// Outside a project the switcher stands for the workspace, under its brand.
 	const label = currentProjectId
 		? (currentProject?.name ?? t("projectSwitcher.projects"))
-		: (branding?.brand_name ?? "paca");
+		: (customWorkspaceName(branding?.brand_name) ?? PRODUCT_NAME);
 
 	const { data: user } = useQuery(currentUserQueryOptions);
 

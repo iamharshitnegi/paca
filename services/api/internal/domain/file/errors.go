@@ -13,7 +13,7 @@ var (
 	// ErrNameInvalid is returned for an empty, too long or malformed name.
 	ErrNameInvalid = errors.New("invalid file or folder name")
 	// ErrNodeLocked is returned when a product-managed node is changed.
-	ErrNodeLocked = errors.New("this item is managed by Paca and cannot be changed")
+	ErrNodeLocked = errors.New("this item is managed by the workspace and cannot be changed")
 	// ErrMoveIntoSelf is returned when a folder is moved into itself or one of
 	// its descendants.
 	ErrMoveIntoSelf = errors.New("a folder cannot be moved into itself")

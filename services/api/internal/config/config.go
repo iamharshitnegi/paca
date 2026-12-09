@@ -75,7 +75,7 @@ type ReleaseConfig struct {
 	// never show an update banner.
 	Version string
 	// UpstreamRepo is the "owner/name" whose releases represent the original
-	// project's evolution (default: "Paca-AI/paca").
+	// product's updates (defaults to the Sanchalan release repository).
 	UpstreamRepo string
 	// ForkRepo is the "owner/name" of the fork whose releases represent the
 	// deployer's own versions. Empty disables the fork check.

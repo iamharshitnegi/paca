@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LoginFormPanel } from "./LoginFormPanel";
+import { LoginShell } from "./LoginShell";
 
 const mocks = vi.hoisted(() => ({
 	ssoOnly: false,
@@ -46,7 +47,9 @@ function renderPanel(props: Parameters<typeof LoginFormPanel>[0] = {}) {
 	});
 	return render(
 		<QueryClientProvider client={client}>
-			<LoginFormPanel {...props} />
+			<LoginShell>
+				<LoginFormPanel {...props} />
+			</LoginShell>
 		</QueryClientProvider>,
 	);
 }
@@ -60,18 +63,15 @@ beforeEach(() => {
 });
 
 describe("LoginFormPanel", () => {
-	it("offers Sahayak and keeps Paca passwords behind the administrator link", async () => {
+	it("shows only Sahayak on the standard Sanchalan sign-in page", async () => {
+		mocks.providers = [];
 		renderPanel();
 		expect(
 			screen.getByRole("link", { name: "Continue with Sahayak" }),
 		).toHaveAttribute("href", "https://sahayak.torusfinancialmarkets.com/");
-		expect(
-			await screen.findByRole("link", { name: /continue with corp sso/i }),
-		).toBeInTheDocument();
+		expect(await screen.findByText("Sanchalan", { exact: true })).toBeVisible();
 		expect(screen.queryByLabelText(/username/i)).toBeNull();
-		expect(
-			screen.getByRole("link", { name: /sign in as administrator/i }),
-		).toBeInTheDocument();
+		expect(screen.getAllByRole("link")).toHaveLength(1);
 		expect(screen.getByAltText("Torus Digital")).toHaveAttribute(
 			"src",
 			"/torus-logo.webp",
@@ -82,23 +82,25 @@ describe("LoginFormPanel", () => {
 		mocks.localAD = true;
 		renderPanel();
 		expect(
-			await screen.findByText(/corporate Active Directory/i),
+			await screen.findByRole("heading", {
+				name: /sign in with Active Directory/i,
+			}),
 		).toBeInTheDocument();
-		expect(screen.getByLabelText(/username/i)).toBeInTheDocument();
+		expect(screen.getByLabelText("Work username or email")).toBeInTheDocument();
 		expect(
 			screen.queryByRole("link", { name: "Continue with Sahayak" }),
 		).toBeNull();
 	});
 
-	it("uses the configured portal origin as the Sahayak destination", async () => {
+	it("uses the configured portal as the sole employee sign-in option", async () => {
 		mocks.portalURL = "https://portal.example.com";
 		renderPanel();
-		expect(
-			await screen.findByRole("link", { name: /continue with corp sso/i }),
-		).toBeInTheDocument();
-		expect(
-			screen.getByRole("link", { name: "Continue with Sahayak" }),
-		).toHaveAttribute("href", mocks.portalURL);
+		await waitFor(() => {
+			expect(
+				screen.getByRole("link", { name: "Continue with Sahayak" }),
+			).toHaveAttribute("href", mocks.portalURL);
+		});
+		expect(screen.getAllByRole("link")).toHaveLength(1);
 	});
 
 	it("offers only SSO when the instance is SSO-only, with a link to the administrator sign-in", async () => {

@@ -15,6 +15,11 @@ import {
 	globalAcpBridgeStatusQueryOptions,
 } from "@/lib/agent-api";
 import { copyToClipboard } from "@/lib/clipboard";
+import {
+	PRODUCT_NAME,
+	PRODUCT_RAW_URL,
+	PRODUCT_REPO_URL,
+} from "@/lib/product-brand";
 
 // Fixed commands for the setup steps that don't depend on any
 // server-generated value — only the bridge run command comes back from the
@@ -23,8 +28,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 // release alongside the binaries themselves) — no Go toolchain, Python, or
 // uv required on the end user's machine, only Node.js for the `npx`-launched
 // ACP CLI itself.
-const BRIDGE_INSTALL_COMMAND =
-	"curl -fsSL https://github.com/Paca-AI/paca/releases/latest/download/install-acp-bridge.sh | bash";
+const BRIDGE_INSTALL_COMMAND = `curl -fsSL ${PRODUCT_RAW_URL}/scripts/install-acp-bridge.sh | bash`;
 
 // Claude Code's CLI needs its own one-time interactive login, separate from
 // (and prior to) authenticating the bridge to Paca — the bridge invokes
@@ -80,11 +84,10 @@ function localAuthExportCommand(provider: ACPProvider): string | null {
 function skillInstallCommand(apiKey?: string): string {
 	const envVars = [`PACA_API_URL=${window.location.origin}`];
 	if (apiKey) envVars.push(`PACA_API_KEY=${apiKey}`);
-	return `curl -fsSL https://raw.githubusercontent.com/Paca-AI/paca/master/scripts/install-paca-skills.sh | ${envVars.join(" ")} bash`;
+	return `curl -fsSL ${PRODUCT_RAW_URL}/scripts/install-paca-skills.sh | ${envVars.join(" ")} bash`;
 }
 
-const SKILL_CONTENT_URL =
-	"https://github.com/Paca-AI/paca/blob/master/skills/paca/SKILL.md";
+const SKILL_CONTENT_URL = `${PRODUCT_REPO_URL}/blob/master/skills/paca/SKILL.md`;
 
 // The installer has a known integration for these providers — Claude Code
 // and Gemini CLI both get their own global slash-command directory
@@ -186,7 +189,7 @@ function gooseMcpConfig(
 	return [
 		"extensions:",
 		"  paca:",
-		"    name: Paca",
+		`    name: ${PRODUCT_NAME}`,
 		"    type: stdio",
 		"    cmd: npx",
 		'    args: [-y, "@paca-ai/paca-mcp"]',

@@ -14,8 +14,7 @@ export const Route = createFileRoute("/")({
 	// `sso_error` is set by the API when an SSO sign-in fails (see
 	// SsoErrorNotice). `redirect` is where to go once signed in; it is only
 	// honoured when it is a same-origin path (see sanitizeRedirect). `admin`
-	// opens the password form when the instance is SSO-only, for the default
-	// super admin (see LoginFormPanel).
+	// opens the password form for administrator sign-in.
 	validateSearch: (
 		search: Record<string, unknown>,
 	): { sso_error?: string; redirect?: string; admin?: true } => ({

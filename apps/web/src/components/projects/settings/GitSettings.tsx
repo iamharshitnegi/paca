@@ -1219,7 +1219,7 @@ function HowToUse({ bot, agentHandle }: { bot: string; agentHandle: string }) {
 			id: "label",
 			title: t("project.git.usage.label.title"),
 			description: t("project.git.usage.label.description"),
-			example: "paca",
+			example: "sanchalan",
 		},
 	];
 	return (

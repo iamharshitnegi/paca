@@ -1,10 +1,10 @@
 ---
 name: paca-triage
-description: Triage new or unsorted Paca tasks — categorise each by task type, check for duplicates and whether the work already exists, reproduce reported bugs, then move it to a clear next state (ready for an agent, needs info, ready for a human, or declined) with a written reason. Use when the backlog has untriaged items, when asked to triage or sort incoming requests, or to decide what an agent can pick up.
-compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
+description: Triage new or unsorted Sanchalan tasks — categorise each by task type, check for duplicates and whether the work already exists, reproduce reported bugs, then move it to a clear next state (ready for an agent, needs info, ready for a human, or declined) with a written reason. Use when the backlog has untriaged items, when asked to triage or sort incoming requests, or to decide what an agent can pick up.
+compatibility: Requires Sanchalan MCP server. Run /paca-setup if Sanchalan tools are not available.
 ---
 
-You are triaging tasks in Paca: each gets a task type, a next state and a written reason. Use Paca MCP tools throughout — never create local files.
+You are triaging tasks in Sanchalan: each gets a task type, a next state and a written reason. Use Sanchalan MCP tools throughout — never create local files.
 
 Start every comment you post with `> Triage note (AI-generated)` so it is distinguishable from a human decision. Humans can override any call you make.
 
@@ -48,9 +48,9 @@ Report back, per task: number, task type, outcome, and the new status.
 
 ---
 
-## If Paca MCP is not connected
+## If Sanchalan MCP is not connected
 
-> Paca MCP tools are not available. Run `/paca-setup` to configure the connection.
+> Sanchalan MCP tools are not available. Run `/paca-setup` to configure the connection.
 
 ---
 

@@ -185,7 +185,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "Esse item não existe mais.",
 		"FILE_NAME_INVALID": "Os nomes não podem ficar vazios nem conter barras.",
-		"FILE_NODE_LOCKED": "Este item é gerenciado pelo Paca e não pode ser alterado.",
+		"FILE_NODE_LOCKED": "Este item é gerenciado pelo Sanchalan e não pode ser alterado.",
 		"FILE_NOT_FOLDER": "Isso não é uma pasta.",
 		"FILE_NOT_FILE": "Isso não é um arquivo.",
 		"FILE_MOVE_INTO_SELF": "Uma pasta não pode ser movida para dentro dela mesma.",

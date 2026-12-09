@@ -184,7 +184,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "Mục này không còn tồn tại.",
 		"FILE_NAME_INVALID": "Tên không được để trống hoặc chứa dấu gạch chéo.",
-		"FILE_NODE_LOCKED": "Mục này do Paca quản lý và không thể thay đổi.",
+		"FILE_NODE_LOCKED": "Mục này do Sanchalan quản lý và không thể thay đổi.",
 		"FILE_NOT_FOLDER": "Đó không phải là thư mục.",
 		"FILE_NOT_FILE": "Đó không phải là tệp.",
 		"FILE_MOVE_INTO_SELF": "Không thể di chuyển thư mục vào chính nó.",

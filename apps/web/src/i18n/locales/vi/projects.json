@@ -115,7 +115,7 @@
 				},
 				"label": {
 					"label": "Nhãn",
-					"description": "Nhãn \"paca\" (hoặc \"paca:<handle của tác nhân>\") được thêm vào issue hoặc pull request."
+					"description": "Nhãn \"sanchalan\" (hoặc \"sanchalan:<handle của tác nhân>\") được thêm vào issue hoặc pull request."
 				},
 				"auto_review": {
 					"label": "Review mọi pull request",
@@ -175,17 +175,17 @@
 				},
 				"label": {
 					"title": "Thêm nhãn",
-					"description": "Thêm nhãn \"paca\" vào issue hoặc pull request."
+					"description": "Thêm nhãn \"sanchalan\" vào issue hoặc pull request."
 				},
 				"automatic": "Tác nhân cũng có thể tự khởi động, ví dụ để theo dõi pull request của mình hoặc đánh giá mọi pull request mới. Bật trong thẻ Git của từng tác nhân."
 			},
 			"connections": {
 				"title": "Kết nối",
-				"description": "Các GitHub App và access token mà Paca dùng để truy cập kho của bạn. Một dự án có thể có nhiều kết nối từ các tổ chức khác nhau; mỗi kết nối hoặc được mọi dự án dùng chung, hoặc chỉ giới hạn ở dự án này.",
+				"description": "Các GitHub App và access token mà Sanchalan dùng để truy cập kho của bạn. Một dự án có thể có nhiều kết nối từ các tổ chức khác nhau; mỗi kết nối hoặc được mọi dự án dùng chung, hoặc chỉ giới hạn ở dự án này.",
 				"add": "Thêm {{provider}}",
 				"empty": {
 					"title": "Chưa có kết nối",
-					"description": "Thêm một kết nối để Paca truy cập được kho của bạn. Dùng một ứng dụng, hoặc dán access token nếu nền tảng của bạn không có ứng dụng.",
+					"description": "Thêm một kết nối để Sanchalan truy cập được kho của bạn. Dùng một ứng dụng, hoặc dán access token nếu nền tảng của bạn không có ứng dụng.",
 					"noPermission": "Hãy nhờ người có quyền quản lý kết nối Git thêm một kết nối."
 				},
 				"scope": {
@@ -197,11 +197,11 @@
 				"remove": "Gỡ"
 			},
 			"webhook": {
-				"title": "Sự kiện từ kho này chưa đến được Paca",
-				"description": "Paca không thể đăng ký webhook trên kho này qua kết nối này.",
+				"title": "Sự kiện từ kho này chưa đến được Sanchalan",
+				"description": "Sanchalan không thể đăng ký webhook trên kho này qua kết nối này.",
 				"permissionHint": "Nguyên nhân thường gặp nhất là token thiếu quyền quản lý webhook (vai trò Maintainer trên GitLab, quyền Webhooks trên GitHub). Hãy cấp quyền đó cho token (trên GitLab, tạo token mới với vai trò Maintainer và thêm làm kết nối), rồi thử lại.",
 				"retry": "Thử lại",
-				"descriptionNotTried": "Paca chưa đăng ký webhook trên kho này (ví dụ: kho được chuyển từ phiên bản plugin trước đó). Hãy đăng ký để bắt đầu nhận sự kiện.",
+				"descriptionNotTried": "Sanchalan chưa đăng ký webhook trên kho này (ví dụ: kho được chuyển từ phiên bản plugin trước đó). Hãy đăng ký để bắt đầu nhận sự kiện.",
 				"register": "Đăng ký webhook",
 				"failed": "Vẫn chưa đăng ký được webhook."
 			},
@@ -229,11 +229,11 @@
 			"projectRoleHint": "Kiểm soát những gì agent có thể đọc và sửa đổi trong dự án này.",
 			"agentTypeLabel": "Loại agent",
 			"agentTypeLLM": "LLM (khóa API)",
-			"agentTypeLLMHint": "Paca gọi trực tiếp API của mô hình và chạy agent trong một container sandbox trên máy chủ lưu trữ Paca.",
+			"agentTypeLLMHint": "Sanchalan gọi trực tiếp API của mô hình và chạy agent trong một container sandbox trên máy chủ lưu trữ Sanchalan.",
 			"agentTypeACP": "ACP (CLI cục bộ)",
 			"agentTypeACPHint": "Ủy quyền cho một CLI lập trình mà bạn tự chạy — Claude Code, Codex, Gemini CLI hoặc máy chủ ACP tùy chỉnh.",
 			"agentTypeProviderCLI": "CLI nhà cung cấp",
-			"agentTypeProviderCLIHint": "Chạy Claude Code, Codex, Cursor hoặc Gemini CLI trong một môi trường tĩnh do Paca lưu trữ, được điều khiển theo cách giống như một agent LLM.",
+			"agentTypeProviderCLIHint": "Chạy Claude Code, Codex, Cursor hoặc Gemini CLI trong một môi trường tĩnh do Sanchalan lưu trữ, được điều khiển theo cách giống như một agent LLM.",
 			"agentTypeProviderCLIGlobalDisabledHint": "Chỉ khả dụng cho agent thuộc dự án. Hãy tạo agent này từ trang Agents của một dự án.",
 			"modelSection": "Mô hình",
 			"providerLabel": "Nhà cung cấp",
@@ -256,7 +256,7 @@
 			"acpCommandLabel": "Lệnh",
 			"acpCommandPlaceholder": "npx -y my-acp-server",
 			"acpCommandHint": "Lệnh cách nhau bằng dấu cách, dùng để khởi chạy máy chủ ACP của bạn.",
-			"acpGuidance": "Công cụ, máy chủ MCP và skill không được cấu hình ở đây — chúng đến từ cấu hình cục bộ của chính client ACP của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn (clone, push và mở PR đều hoạt động gốc). Sau khi tạo agent này, chúng tôi sẽ hướng dẫn bạn kết nối bridge cục bộ, cài đặt skill Paca và thiết lập máy chủ MCP.",
+			"acpGuidance": "Công cụ, máy chủ MCP và skill không được cấu hình ở đây — chúng đến từ cấu hình cục bộ của chính client ACP của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn (clone, push và mở PR đều hoạt động gốc). Sau khi tạo agent này, chúng tôi sẽ hướng dẫn bạn kết nối bridge cục bộ, cài đặt skill Sanchalan và thiết lập máy chủ MCP.",
 			"cliSection": "CLI nhà cung cấp",
 			"cliProviderLabel": "Nhà cung cấp CLI",
 			"cliProviderClaudeCode": "Claude Code",
@@ -346,7 +346,7 @@
 			"stepSkillMcpSkillLabel": "Cài đặt skill:",
 			"stepSkillMcpConnectLabel": "Kết nối máy chủ MCP:",
 			"stepSkillMcpConnectLabelConfig": "Thêm đoạn này vào {{file}} (gộp vào mục \"{{section}}\" nếu đã có):",
-			"step3NotAvailable": "Cài đặt tự động khả dụng cho Claude Code, Gemini CLI và Codex. {{provider}} chưa có trình cài đặt prompt tùy chỉnh nào được biết đến — các công cụ MCP của Paca bên dưới vẫn hoạt động mà không cần nó.",
+			"step3NotAvailable": "Cài đặt tự động khả dụng cho Claude Code, Gemini CLI và Codex. {{provider}} chưa có trình cài đặt prompt tùy chỉnh nào được biết đến — các công cụ MCP của Sanchalan bên dưới vẫn hoạt động mà không cần nó.",
 			"step3ViewContent": "Xem hướng dẫn skill",
 			"step4NoKeyYet": "Tạo một khóa để hiển thị các lệnh thiết lập.",
 			"step4GenerateButton": "Tạo khóa",
@@ -441,7 +441,7 @@
 				"acpProviderCustom": "Tùy chỉnh…",
 				"acpCommandLabel": "Lệnh",
 				"acpCommandHint": "Lệnh cách nhau bằng dấu cách, dùng để khởi chạy máy chủ ACP của bạn.",
-				"acpGuidanceBanner": "Công cụ, máy chủ MCP và skill của agent này được cấu hình trong client ACP cục bộ của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn — không phải trong Paca.",
+				"acpGuidanceBanner": "Công cụ, máy chủ MCP và skill của agent này được cấu hình trong client ACP cục bộ của bạn, chạy với thông tin đăng nhập git/gh của riêng bạn — không phải trong Sanchalan.",
 				"cliConfiguration": "Cấu hình CLI nhà cung cấp",
 				"cliProviderLabel": "Nhà cung cấp CLI",
 				"cliProviderClaudeCode": "Claude Code",
@@ -486,8 +486,8 @@
 				},
 				"system": {
 					"title": "Máy chủ MCP hệ thống",
-					"description": "Do Paca cung cấp cho mọi agent. Không thể chỉnh sửa.",
-					"pacaDetail": "Công cụ tích hợp sẵn của Paca (dự án, tác vụ, tài liệu)"
+					"description": "Do Sanchalan cung cấp cho mọi agent. Không thể chỉnh sửa.",
+					"pacaDetail": "Công cụ tích hợp sẵn của Sanchalan (dự án, tác vụ, tài liệu)"
 				}
 			},
 			"envVars": {
@@ -532,13 +532,13 @@
 					"urlLabel": "URL",
 					"cancel": "Hủy",
 					"addSkill": "Thêm skill",
-					"nameReserved": "Tên đó được dành riêng cho scaffolding nội bộ của Paca. Hãy chọn một tên khác.",
+					"nameReserved": "Tên đó được dành riêng cho scaffolding nội bộ của Sanchalan. Hãy chọn một tên khác.",
 					"nameInvalid": "Tên skill không được là \".\", \"..\" hoặc chứa dấu gạch chéo.",
 					"addFailed": "Không thể thêm skill. Vui lòng thử lại."
 				},
 				"system": {
 					"title": "Kỹ năng hệ thống",
-					"description": "Được đóng gói cùng Paca và có sẵn cho mọi agent. Không thể chỉnh sửa."
+					"description": "Được đóng gói cùng Sanchalan và có sẵn cho mọi agent. Không thể chỉnh sửa."
 				}
 			},
 			"activity": {
@@ -944,7 +944,7 @@
 			},
 			"terminal": {
 				"notRunning": "Khởi động môi trường để mở terminal.",
-				"title": "paca@{{slug}} — bash",
+				"title": "{{slug}} — bash",
 				"titleLoading": "bash",
 				"connecting": "Đang kết nối…",
 				"connected": "Đã kết nối",
@@ -1232,7 +1232,7 @@
 			"projectNameLabel": "Tên dự án",
 			"projectNamePlaceholder": "Dự án tuyệt vời của tôi",
 			"taskIdPrefixLabel": "Tiền tố mã nhiệm vụ",
-			"taskIdPrefixHint": "vd: PACA → PACA-1, PACA-2…",
+			"taskIdPrefixHint": "vd: SANCH → SANCH-1, SANCH-2…",
 			"taskIdPrefixPlaceholder": "PROJ",
 			"descriptionLabel": "Mô tả",
 			"descriptionPlaceholder": "Mô tả dự án này nói về điều gì…",
@@ -1243,7 +1243,7 @@
 				"nameTaken": "Đã tồn tại một dự án với tên này.",
 				"nameInvalid": "Tên dự án trống hoặc không hợp lệ.",
 				"prefixTaken": "Tiền tố này đã được một dự án khác sử dụng.",
-				"prefixInvalid": "Tiền tố phải gồm 1–10 chữ in hoa/chữ số (vd: PACA).",
+				"prefixInvalid": "Tiền tố phải gồm 1–10 chữ in hoa/chữ số (vd: SANCH).",
 				"updateFailed": "Cập nhật dự án thất bại. Vui lòng thử lại."
 			}
 		},
@@ -2021,7 +2021,7 @@
 			}
 		},
 		"comments": {
-			"empty": "Chưa có bình luận nào. Cài đặt tiện ích mở rộng trình duyệt Paca để bình luận trực tiếp trên các phần tử của bản xem trước chuyển tiếp cổng này.",
+			"empty": "Chưa có bình luận nào. Cài đặt tiện ích mở rộng trình duyệt Sanchalan để bình luận trực tiếp trên các phần tử của bản xem trước chuyển tiếp cổng này.",
 			"status": {
 				"open": "Đang mở",
 				"resolved": "Đã giải quyết"

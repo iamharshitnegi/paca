@@ -16,7 +16,7 @@ import (
 )
 
 // VersionHandler reports the running build version and whether newer releases
-// exist upstream (Paca-AI/paca) and on the fork. It powers the "new version
+// exist for the configured repositories. It powers the "new version
 // available" banner on the home screen.
 type VersionHandler struct {
 	current      string
@@ -117,7 +117,7 @@ func (h *VersionHandler) latestRelease(ctx context.Context, repo string) (tag, u
 		return "", "", err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "paca-release-check")
+	req.Header.Set("User-Agent", "sanchalan-release-check")
 
 	res, err := h.httpClient.Do(req)
 	if err != nil {
@@ -125,6 +125,12 @@ func (h *VersionHandler) latestRelease(ctx context.Context, repo string) (tag, u
 	}
 	defer func() { _ = res.Body.Close() }()
 
+	if res.StatusCode == http.StatusNotFound {
+		if h.cache != nil {
+			_ = h.cache.Set(ctx, cacheKey, githubRelease{}, h.ttl)
+		}
+		return "", "", nil
+	}
 	if res.StatusCode != http.StatusOK {
 		return "", "", fmt.Errorf("github: unexpected status %d for %s", res.StatusCode, repo)
 	}
@@ -231,7 +237,7 @@ func (h *VersionHandler) fetchReleases(ctx context.Context, repo string) ([]gith
 		return nil, err
 	}
 	req.Header.Set("Accept", "application/vnd.github+json")
-	req.Header.Set("User-Agent", "paca-release-check")
+	req.Header.Set("User-Agent", "sanchalan-release-check")
 
 	res, err := h.httpClient.Do(req)
 	if err != nil {

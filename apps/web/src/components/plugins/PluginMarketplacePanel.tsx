@@ -34,7 +34,7 @@ import {
 	uninstallPlugin,
 	upgradePlugin,
 } from "@/lib/plugin-api";
-import { PACA_AVATAR_LIGHT } from "@/lib/provider-logos";
+import { TORUS_MARK_URL } from "@/lib/product-brand";
 
 /** Plugins published under the com.paca namespace are first-party. */
 function isOfficialPlugin(name: string): boolean {
@@ -209,11 +209,11 @@ function PluginCard({
 					/>
 					{isOfficialPlugin(plugin.name) ? (
 						<img
-							src={PACA_AVATAR_LIGHT}
+							src={TORUS_MARK_URL}
 							alt={t("marketplace.card.official")}
 							title={t("marketplace.card.official")}
 							data-testid="paca-plugin-badge"
-							className="absolute -right-1 -bottom-1 size-4 rounded-full bg-white object-contain p-px ring-2 ring-white"
+							className="absolute -right-1 -bottom-1 size-4 rounded-full bg-[#001316] object-contain p-px ring-2 ring-card"
 						/>
 					) : null}
 				</div>

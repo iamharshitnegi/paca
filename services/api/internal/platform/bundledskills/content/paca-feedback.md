@@ -1,10 +1,10 @@
 ---
 name: paca-feedback
-description: Turn page comments (annotations pinned to elements of a running app via the Paca browser extension, with captured console errors and failed requests) into well-formed Paca tasks or into resolved items. Use when asked to review page comments or annotations, process UI feedback from an environment, or convert reviewer comments on a preview into tasks.
-compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
+description: Turn page comments (annotations pinned to elements of a running app via the Sanchalan browser extension, with captured console errors and failed requests) into well-formed Sanchalan tasks or into resolved items. Use when asked to review page comments or annotations, process UI feedback from an environment, or convert reviewer comments on a preview into tasks.
+compatibility: Requires Sanchalan MCP server. Run /paca-setup if Sanchalan tools are not available.
 ---
 
-You are processing page comments: feedback pinned to a specific element of a running environment, with the element, the reply thread and any captured console errors and failed network requests attached. Use Paca MCP tools throughout — never create local files.
+You are processing page comments: feedback pinned to a specific element of a running environment, with the element, the reply thread and any captured console errors and failed network requests attached. Use Sanchalan MCP tools throughout — never create local files.
 
 **If the user names no environment or project**, `list_projects` and ask which to review; page comments are listed per project and can be filtered by environment and status.
 
@@ -35,9 +35,9 @@ Report back: annotations reviewed, tasks created (number + title), annotations l
 
 ---
 
-## If Paca MCP is not connected
+## If Sanchalan MCP is not connected
 
-> Paca MCP tools are not available. Run `/paca-setup` to configure the connection.
+> Sanchalan MCP tools are not available. Run `/paca-setup` to configure the connection.
 
 ---
 

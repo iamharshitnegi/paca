@@ -1,10 +1,10 @@
 ---
 name: paca-team
-description: Inspect and manage who has access to a Paca project — list members (humans and AI agents) with their roles and effective permissions, find over-privileged or missing access, and add, change or remove members after confirmation. Use when asked who can do what, to add or remove someone, to give an agent or person access, or to audit project access.
-compatibility: Requires Paca MCP server. Run /paca-setup if Paca tools are not available.
+description: Inspect and manage who has access to a Sanchalan project — list members (humans and AI agents) with their roles and effective permissions, find over-privileged or missing access, and add, change or remove members after confirmation. Use when asked who can do what, to add or remove someone, to give an agent or person access, or to audit project access.
+compatibility: Requires Sanchalan MCP server. Run /paca-setup if Sanchalan tools are not available.
 ---
 
-You are inspecting or changing project membership in Paca. Access is controlled by IAM-style roles (see `/paca-role-policy` for drafting a new role's JSON policy). Use Paca MCP tools throughout — never create local files.
+You are inspecting or changing project membership in Sanchalan. Access is controlled by IAM-style roles (see `/paca-role-policy` for drafting a new role's JSON policy). Use Sanchalan MCP tools throughout — never create local files.
 
 **Reading is free; writing is not.** Adding, re-roling and removing members changes what people and agents can do. State exactly what you will change and wait for an explicit yes before each write. Never remove a member or change a role on a guess about who someone is.
 
@@ -34,9 +34,9 @@ Report back: members changed, before → after roles, and any audit findings lef
 
 ---
 
-## If Paca MCP is not connected
+## If Sanchalan MCP is not connected
 
-> Paca MCP tools are not available. Run `/paca-setup` to configure the connection.
+> Sanchalan MCP tools are not available. Run `/paca-setup` to configure the connection.
 
 ---
 

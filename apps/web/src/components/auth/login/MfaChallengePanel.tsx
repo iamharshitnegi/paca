@@ -119,18 +119,18 @@ export function MfaChallengePanel({ pending }: { pending: PendingMfa }) {
 	) : null;
 
 	return (
-		<div className="relative flex flex-col justify-center px-8 py-10 sm:px-10">
-			<div className="mb-5 flex size-11 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20">
-				<ShieldCheck className="size-5 text-primary" />
+		<>
+			<div className="sanchalan-auth-icon" aria-hidden="true">
+				<ShieldCheck className="size-[18px]" />
 			</div>
-			<h1 className="display-title mb-1 text-2xl font-bold text-(--sea-ink) sm:text-3xl">
+			<h1 className="sanchalan-auth-title">
 				{hasCode && hasPasskey
 					? t("login.mfa.titleBoth")
 					: hasCode
 						? t("login.mfa.title")
 						: t("login.mfa.titlePasskey")}
 			</h1>
-			<p className="mb-8 text-sm text-(--sea-ink-soft)">
+			<p className="sanchalan-auth-intro">
 				{hasCode && hasPasskey
 					? t("login.mfa.subtitleBoth")
 					: hasCode
@@ -234,6 +234,6 @@ export function MfaChallengePanel({ pending }: { pending: PendingMfa }) {
 					{t("login.mfa.back")}
 				</button>
 			</div>
-		</div>
+		</>
 	);
 }

@@ -14,6 +14,7 @@ import (
 	"github.com/Paca-AI/api/internal/config"
 	roledom "github.com/Paca-AI/api/internal/domain/role"
 	userdom "github.com/Paca-AI/api/internal/domain/user"
+	"github.com/Paca-AI/api/internal/product"
 	pgRepo "github.com/Paca-AI/api/internal/repository/postgres"
 )
 
@@ -174,7 +175,7 @@ func seedAgentBotUser(ctx context.Context, repo userdom.Repository, seeder platf
 		ID:           agentBotUserID,
 		Username:     agentBotUsername,
 		PasswordHash: "!", // intentionally invalid — bot cannot log in with a password
-		FullName:     "Paca Agent Bot",
+		FullName:     product.Name + " Agent Bot",
 		Roles:        []roledom.Summary{{ID: superAdmin, Name: defaultroles.SuperAdmin}},
 		CreatedAt:    now,
 		UpdatedAt:    now,

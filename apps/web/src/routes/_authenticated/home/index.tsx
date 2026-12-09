@@ -9,7 +9,6 @@ import {
 	ArrowRight,
 	Bot,
 	FolderKanban,
-	GitMerge,
 	Layers,
 	Plus,
 	Users,
@@ -39,7 +38,6 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { usePermissions } from "@/hooks/use-permissions";
@@ -926,18 +924,6 @@ function HomePage() {
 										</span>{" "}
 										{t("home.about.descriptionTrail")}
 									</p>
-									<Separator className="my-3 opacity-50" />
-									<div className="flex items-center gap-2">
-										<GitMerge className="size-3.5 text-muted-foreground" />
-										<a
-											href="https://github.com/Paca-AI/paca"
-											target="_blank"
-											rel="noopener noreferrer"
-											className="text-xs text-muted-foreground transition-colors hover:text-foreground"
-										>
-											{t("home.about.openSource")}
-										</a>
-									</div>
 								</CardContent>
 							</Card>
 						</div>

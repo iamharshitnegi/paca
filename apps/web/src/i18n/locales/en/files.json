@@ -185,7 +185,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "That item no longer exists.",
 		"FILE_NAME_INVALID": "Names cannot be empty or contain slashes.",
-		"FILE_NODE_LOCKED": "This item is managed by Paca and cannot be changed.",
+		"FILE_NODE_LOCKED": "This item is managed by Sanchalan and cannot be changed.",
 		"FILE_NOT_FOLDER": "That is not a folder.",
 		"FILE_NOT_FILE": "That is not a file.",
 		"FILE_MOVE_INTO_SELF": "A folder cannot be moved into itself.",

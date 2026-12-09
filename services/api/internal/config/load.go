@@ -12,6 +12,8 @@ import (
 	"time"
 
 	"github.com/joho/godotenv"
+
+	"github.com/Paca-AI/api/internal/product"
 )
 
 // Minimum lenths enforced across the entire stack — install.sh, the Go
@@ -285,7 +287,7 @@ func Load() (*Config, error) {
 		},
 		Release: ReleaseConfig{
 			Version:      env("PACA_VERSION", "dev"),
-			UpstreamRepo: env("RELEASE_UPSTREAM_REPO", "Paca-AI/paca"),
+			UpstreamRepo: releaseRepository(env("RELEASE_UPSTREAM_REPO", product.ReleaseRepository)),
 			ForkRepo:     env("RELEASE_FORK_REPO", ""),
 			CacheTTL:     releaseCacheTTL,
 			Timeout:      releaseTimeout,
@@ -295,6 +297,13 @@ func Load() (*Config, error) {
 		SSHBastionHost:     env("SSH_BASTION_HOST", ""),
 		PortForwardHost:    env("PORT_FORWARD_HOST", ""),
 	}, nil
+}
+
+func releaseRepository(repo string) string {
+	if strings.EqualFold(repo, "Paca-AI/paca") {
+		return product.ReleaseRepository
+	}
+	return repo
 }
 
 // parseCommaList splits a comma-separated value into a list, trimming

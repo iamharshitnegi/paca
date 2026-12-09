@@ -4,7 +4,7 @@
 		"toggleTooltip": "Langue : {{language}} — cliquez pour changer"
 	},
 	"brand": {
-		"logoAlt": "Logo Paca"
+		"logoAlt": "Logo Sanchalan"
 	},
 	"theme": {
 		"label": "Thème",
@@ -102,7 +102,7 @@
 			"earlier": "Plus tôt"
 		},
 		"push": {
-			"prompt": "Soyez averti même quand Paca est fermé.",
+			"prompt": "Soyez averti même quand Sanchalan est fermé.",
 			"enable": "Activer",
 			"dismiss": "Pas maintenant"
 		}

@@ -184,7 +184,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "该项目已不存在。",
 		"FILE_NAME_INVALID": "名称不能为空，也不能包含斜杠。",
-		"FILE_NODE_LOCKED": "此项目由 Paca 管理，无法更改。",
+		"FILE_NODE_LOCKED": "此项目由 Sanchalan 管理，无法更改。",
 		"FILE_NOT_FOLDER": "这不是文件夹。",
 		"FILE_NOT_FILE": "这不是文件。",
 		"FILE_MOVE_INTO_SELF": "文件夹不能移动到自身内部。",

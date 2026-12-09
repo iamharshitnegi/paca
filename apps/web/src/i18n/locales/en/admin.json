@@ -389,7 +389,7 @@
 		},
 		"marketplace": {
 			"title": "Marketplace",
-			"description": "Install or uninstall plugins from the public paca-plugins catalog."
+			"description": "Install or uninstall plugins from the public catalog."
 		},
 		"layout": {
 			"title": "Extension Point Layout",
@@ -398,7 +398,7 @@
 	},
 	"changelog": {
 		"title": "What's New",
-		"description": "Follow the improvements and highlights from the latest Paca releases.",
+		"description": "Follow the improvements and highlights from the latest Sanchalan releases.",
 		"current": "Current version",
 		"error": "Couldn't load the changelog right now. Please try again later.",
 		"empty": "No release notes available yet."
@@ -430,7 +430,7 @@
 		"general": {
 			"title": "General",
 			"brandNameLabel": "Brand Name",
-			"brandNamePlaceholder": "Paca",
+			"brandNamePlaceholder": "Sanchalan",
 			"colorsLabel": "Primary Color",
 			"colorsDescription": "Choose an accent color used for buttons and highlights across the app — automatically adjusted for light and dark mode.",
 			"colorPresets": {
@@ -464,7 +464,7 @@
 			"dialog": {
 				"createTitle": "Add SSO provider",
 				"editTitle": "Edit SSO provider",
-				"description": "Register Paca as an OpenID Connect client at your identity provider, then enter the details it gives you.",
+				"description": "Register Sanchalan as an OpenID Connect client at your identity provider, then enter the details it gives you.",
 				"cancel": "Cancel",
 				"save": "Save"
 			},
@@ -476,7 +476,7 @@
 				"callbackUrl": "Callback URL",
 				"callbackUrlHint": "Register this as the redirect URI at your identity provider.",
 				"issuerUrl": "Issuer URL",
-				"issuerUrlHint": "The OpenID Connect issuer. Its discovery document must be reachable from the Paca server.",
+				"issuerUrlHint": "The OpenID Connect issuer. Its discovery document must be reachable from the Sanchalan server.",
 				"clientId": "Client ID",
 				"clientSecret": "Client secret",
 				"clientSecretKeepHint": "A secret is stored. Leave blank to keep it.",
@@ -747,7 +747,7 @@
 		"cancel": "Cancel",
 		"setup": {
 			"dialogTitle": "Set up {{provider}} on {{host}}",
-			"dialogDescription": "Paca will create a bot identity on {{host}} that agents use to clone, push and work on {{changeRequests}}. You will be sent to {{host}} to approve it, then brought back here.",
+			"dialogDescription": "Sanchalan will create a bot identity on {{host}} that agents use to clone, push and work on {{changeRequests}}. You will be sent to {{host}} to approve it, then brought back here.",
 			"name": "App name (optional)",
 			"nameHelp": "How the bot appears on the platform. Leave empty to use the default.",
 			"org": "Organization (optional)",
@@ -757,18 +757,18 @@
 			"public": "Allow installing on other accounts (public app)",
 			"publicHelp": "Needed when projects use repositories of different users or organizations. A private app can only be installed on the account that owns it.",
 			"next": "Next",
-			"tokenDescription": "Paca connects to {{host}} with an access token that you create there. On the next step you paste it.",
+			"tokenDescription": "Sanchalan connects to {{host}} with an access token that you create there. On the next step you paste it.",
 			"host": "Host",
 			"hostHelp": "The address of your instance, for example gitlab.example.com.",
 			"kind": {
 				"label": "Connect with",
 				"app": {
 					"title": "App",
-					"help": "Paca creates an app on {{provider}} for you. Access is limited to the repositories you install it on."
+					"help": "Sanchalan creates an app on {{provider}} for you. Access is limited to the repositories you install it on."
 				},
 				"bot_user": {
 					"title": "Access token",
-					"help": "Paste a project or group access token. Paca acts as its bot user."
+					"help": "Paste a project or group access token. Sanchalan acts as its bot user."
 				},
 				"token": {
 					"title": "Access token",

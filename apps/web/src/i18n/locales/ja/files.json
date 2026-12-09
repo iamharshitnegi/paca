@@ -184,7 +184,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "その項目はもう存在しません。",
 		"FILE_NAME_INVALID": "名前は空にできず、スラッシュも使えません。",
-		"FILE_NODE_LOCKED": "この項目は Paca が管理しているため変更できません。",
+		"FILE_NODE_LOCKED": "この項目は Sanchalan が管理しているため変更できません。",
 		"FILE_NOT_FOLDER": "フォルダではありません。",
 		"FILE_NOT_FILE": "ファイルではありません。",
 		"FILE_MOVE_INTO_SELF": "フォルダを自分自身の中に移動することはできません。",

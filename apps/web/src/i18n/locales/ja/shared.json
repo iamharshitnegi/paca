@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "アップデートがあります",
-			"upstream": "Paca が {{version}} をリリースしました。",
+			"upstream": "Sanchalan が {{version}} をリリースしました。",
 			"fork": "あなたのバージョン {{version}} が利用可能です。",
 			"current": "現在 {{version}} を使用中です。",
 			"viewRelease": "リリースを見る",
@@ -137,7 +137,7 @@
 		"gettingStarted": {
 			"title": "はじめに",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "以下のステップを完了して、Pacaの機能をフル活用しましょう。",
+			"subtitle": "以下のステップを完了して、Sanchalanの機能をフル活用しましょう。",
 			"steps": {
 				"createProject": {
 					"title": "最初のプロジェクトを作成する",
@@ -173,11 +173,10 @@
 			}
 		},
 		"about": {
-			"title": "Pacaの仕組み",
+			"title": "Sanchalanの仕組み",
 			"descriptionLead": "人間の創造力とAIのスピードを、共有のスクラムバンボード上で組み合わせます。タスクは",
 			"workflow": "計画 → 実行 → 確認 → 適応",
-			"descriptionTrail": "というサイクルを流れ、人間とAIどちらが何を行ったかも完全に可視化されます。",
-			"openSource": "オープンソース・Apache-2.0"
+			"descriptionTrail": "というサイクルを流れ、人間とAIどちらが何を行ったかも完全に可視化されます。"
 		},
 		"createDialog": {
 			"title": "新しいプロジェクト",
@@ -185,7 +184,7 @@
 			"nameLabel": "プロジェクト名 *",
 			"namePlaceholder": "例: Platform v3",
 			"prefixLabel": "タスクIDプレフィックス",
-			"prefixHint": "（例: PACA）",
+			"prefixHint": "（例: SANCH）",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "タスクには次のようなラベルが付きます:",
 			"descriptionLabel": "説明",
@@ -198,7 +197,7 @@
 				"nameTaken": "この名前のプロジェクトは既に存在します。",
 				"nameInvalid": "プロジェクト名が空か無効です。",
 				"prefixTaken": "このプレフィックスは別のプロジェクトですでに使用されています。",
-				"prefixInvalid": "プレフィックスは1〜10文字の大文字英数字で入力してください（例: PACA）。",
+				"prefixInvalid": "プレフィックスは1〜10文字の大文字英数字で入力してください（例: SANCH）。",
 				"generic": "問題が発生しました。もう一度お試しください。"
 			}
 		},

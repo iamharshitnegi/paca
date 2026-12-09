@@ -410,7 +410,7 @@ func (m SkillsManifest) validate() error {
 			return fmt.Errorf("skills: name %q is reserved", name)
 		}
 		if bundledskills.IsBuiltinName(name) {
-			return fmt.Errorf("skills: name %q collides with a bundled Paca skill", name)
+			return fmt.Errorf("skills: name %q collides with a built-in workspace skill", name)
 		}
 		if seen[name] {
 			return fmt.Errorf("skills: duplicate name %q", name)

@@ -13,6 +13,7 @@ import (
 	gitdom "github.com/Paca-AI/api/internal/domain/git"
 	plugindom "github.com/Paca-AI/api/internal/domain/plugin"
 	"github.com/Paca-AI/api/internal/platform/gitprovider"
+	"github.com/Paca-AI/api/internal/product"
 )
 
 // The automation node types the Git integration contributes. They belong to
@@ -458,7 +459,7 @@ func (s *Service) automationComment(ctx context.Context, n *automationNode) (boo
 	_, err = run(s, ctx, sc, t, "automation.comment", subject, func() (gitprovider.CommentResult, error) {
 		return t.api.Comment(ctx, gitprovider.CommentRequest{Target: t.target,
 			Subject: gitprovider.SubjectRef{Kind: gitprovider.SubjectChangeRequest, Number: cr.Number},
-			Body:    cfg.Body + "\n\n---\n<sub>Posted by a Paca automation</sub>", IdempotencyKey: key})
+			Body:    cfg.Body + "\n\n---\n<sub>Posted by a " + product.Name + " automation</sub>", IdempotencyKey: key})
 	})
 	if err != nil {
 		return false, fmt.Errorf("comment on pull request: %w", err)
@@ -564,7 +565,7 @@ func isIssueBody(ev *gitprovider.Event) bool {
 		(ev.Location == nil || ev.Location.CommentID == "")
 }
 
-// postedByPaca reports whether text carries the footer Paca appends to what it
+// postedByWorkspace reports whether text carries the footer the workspace appends to what it
 // posts (an agent's comment, or git.comment_pr). Through a personal access
 // token or OAuth identity such a comment comes back from the platform with a
 // human author, so the footer is what tells it apart from a person's.
@@ -572,7 +573,7 @@ func isIssueBody(ev *gitprovider.Event) bool {
 // The footer is always the trailing block, so only text that ends with it
 // counts: a person's reply that quotes a Paca comment keeps its own footer
 // mid-text and still triggers.
-func postedByPaca(text string) bool {
+func postedByWorkspace(text string) bool {
 	text = strings.TrimSpace(text)
 	if !strings.HasSuffix(text, "</sub>") {
 		return false
@@ -582,8 +583,13 @@ func postedByPaca(text string) bool {
 		return false
 	}
 	tail := text[i:]
-	return strings.HasSuffix(tail, "via Paca</sub>") || strings.Contains(tail, "via [Paca](") ||
-		strings.HasSuffix(tail, "a Paca automation</sub>")
+	for _, brand := range []string{product.Name, "Paca"} {
+		if strings.HasSuffix(tail, "via "+brand+"</sub>") || strings.Contains(tail, "via ["+brand+"](") ||
+			strings.HasSuffix(tail, "a "+brand+" automation</sub>") {
+			return true
+		}
+	}
+	return false
 }
 
 // emitEventTriggers feeds the triggers that come straight from a webhook event
@@ -596,7 +602,7 @@ func (s *Service) emitEventTriggers(ctx context.Context, repo *gitdom.Repository
 		return
 	}
 	sub := ev.Subject
-	human := ev.Actor.Kind != gitprovider.ActorBot && !postedByPaca(ev.Text)
+	human := ev.Actor.Kind != gitprovider.ActorBot && !postedByWorkspace(ev.Text)
 	if sub != nil && sub.Kind == gitprovider.SubjectIssue {
 		if isIssueBody(ev) && human {
 			title, _, _ := strings.Cut(strings.TrimSpace(ev.Text), "\n")
@@ -625,7 +631,7 @@ func (s *Service) emitEventTriggers(ctx context.Context, repo *gitdom.Repository
 			topic, extra["author"], extra["text"] = TriggerPRCommented, ev.Actor.Login, truncate(ev.Text, 2000)
 		}
 	case gitprovider.EventCheck:
-		if ev.Check != nil && !strings.HasPrefix(ev.Check.Name, runStatusPrefix) {
+		if ev.Check != nil && !ownRunStatus(ev.Check.Name) {
 			topic, extra["check_name"], extra["conclusion"] = TriggerPRCICompleted, ev.Check.Name, ev.Check.Conclusion
 		}
 	}

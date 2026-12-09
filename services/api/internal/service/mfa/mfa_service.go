@@ -24,6 +24,7 @@ import (
 	userdom "github.com/Paca-AI/api/internal/domain/user"
 	"github.com/Paca-AI/api/internal/platform/secret"
 	"github.com/Paca-AI/api/internal/platform/totp"
+	"github.com/Paca-AI/api/internal/product"
 )
 
 const (
@@ -66,7 +67,7 @@ type SSOProviders interface {
 // installs keep working, but enrollment is refused with ErrUnavailable.
 func New(store mfadom.Store, enc *secret.Encryptor, issuer string) *Service {
 	if issuer == "" {
-		issuer = "Paca"
+		issuer = product.Name
 	}
 	return &Service{store: store, enc: enc, issuer: issuer, now: time.Now}
 }

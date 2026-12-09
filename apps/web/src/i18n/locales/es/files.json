@@ -185,7 +185,7 @@
 	"errors": {
 		"FILE_NODE_NOT_FOUND": "Ese elemento ya no existe.",
 		"FILE_NAME_INVALID": "Los nombres no pueden estar vacíos ni contener barras.",
-		"FILE_NODE_LOCKED": "Paca gestiona este elemento y no se puede modificar.",
+		"FILE_NODE_LOCKED": "Sanchalan gestiona este elemento y no se puede modificar.",
 		"FILE_NOT_FOLDER": "Eso no es una carpeta.",
 		"FILE_NOT_FILE": "Eso no es un archivo.",
 		"FILE_MOVE_INTO_SELF": "Una carpeta no se puede mover dentro de sí misma.",

@@ -29,23 +29,23 @@
 	/* ── High-Contrast Minimalism: light ─────────────────────────── */
 	--sea-ink: #111111;
 	--sea-ink-soft: #666666;
-	--lagoon: #5e8f18;
-	--lagoon-deep: #426410;
-	--palm: #9ed957;
+	--lagoon: #005865;
+	--lagoon-deep: #004450;
+	--palm: #007b87;
 	--sand: #ffffff;
 	--foam: #ffffff;
 	--surface: rgba(255, 255, 255, 0.97);
 	--surface-strong: rgba(255, 255, 255, 1);
 	--line: rgba(0, 0, 0, 0.08);
 	--inset-glint: rgba(255, 255, 255, 1);
-	--kicker: #5a9e1c;
+	--kicker: #005865;
 	--bg-base: #ffffff;
 	--header-bg: rgba(255, 255, 255, 0.94);
 	--chip-bg: rgba(255, 255, 255, 0.98);
 	--chip-line: rgba(0, 0, 0, 0.12);
-	--link-bg-hover: rgba(248, 255, 236, 0.9);
-	--hero-a: rgba(158, 217, 87, 0.09);
-	--hero-b: rgba(158, 217, 87, 0.05);
+	--link-bg-hover: rgba(237, 249, 248, 0.9);
+	--hero-a: rgba(0, 88, 101, 0.09);
+	--hero-b: rgba(0, 88, 101, 0.05);
 
 	--background: #ffffff;
 	--foreground: #111111;
@@ -53,7 +53,7 @@
 	--card-foreground: #111111;
 	--popover: #ffffff;
 	--popover-foreground: #111111;
-	--primary: #5a9e1c;
+	--primary: #005865;
 	--primary-foreground: #ffffff;
 	--secondary: #f0f0f0;
 	--secondary-foreground: #111111;
@@ -68,7 +68,7 @@
 	--info: oklch(0.488 0.243 264.376);
 	--border: #c8c8c8;
 	--input: #c8c8c8;
-	--ring: #5a9e1c;
+	--ring: #005865;
 	--chart-1: oklch(0.646 0.222 41.116);
 	--chart-2: oklch(0.6 0.118 184.704);
 	--chart-3: oklch(0.398 0.07 227.392);
@@ -77,35 +77,35 @@
 	--radius: 0.5rem;
 	--sidebar: #ffffff;
 	--sidebar-foreground: #111111;
-	--sidebar-primary: #5a9e1c;
+	--sidebar-primary: #005865;
 	--sidebar-primary-foreground: #ffffff;
 	--sidebar-accent: #f0f0f0;
 	--sidebar-accent-foreground: #111111;
 	--sidebar-border: #dedede;
-	--sidebar-ring: #5a9e1c;
+	--sidebar-ring: #005865;
 }
 
 .dark {
 	/* ── High-Contrast Minimalism: dark ──────────────────────────── */
 	--sea-ink: #f0f0f0;
 	--sea-ink-soft: #888888;
-	--lagoon: #9ed957;
-	--lagoon-deep: #b5e575;
-	--palm: #9ed957;
+	--lagoon: #75ffff;
+	--lagoon-deep: #b0ffff;
+	--palm: #75ffff;
 	--sand: #0a0a0a;
 	--foam: #0a0a0a;
 	--surface: rgba(10, 10, 10, 0.85);
 	--surface-strong: rgba(10, 10, 10, 0.95);
 	--line: rgba(255, 255, 255, 0.07);
 	--inset-glint: rgba(255, 255, 255, 0.04);
-	--kicker: #9ed957;
+	--kicker: #75ffff;
 	--bg-base: #0a0a0a;
 	--header-bg: rgba(10, 10, 10, 0.9);
 	--chip-bg: rgba(17, 17, 17, 0.92);
 	--chip-line: rgba(255, 255, 255, 0.1);
-	--link-bg-hover: rgba(20, 35, 5, 0.9);
-	--hero-a: rgba(158, 217, 87, 0.08);
-	--hero-b: rgba(158, 217, 87, 0.04);
+	--link-bg-hover: rgba(7, 40, 44, 0.9);
+	--hero-a: rgba(117, 255, 255, 0.08);
+	--hero-b: rgba(117, 255, 255, 0.04);
 
 	--background: #0a0a0a;
 	--foreground: #f0f0f0;
@@ -113,7 +113,7 @@
 	--card-foreground: #f0f0f0;
 	--popover: #111111;
 	--popover-foreground: #f0f0f0;
-	--primary: #9ed957;
+	--primary: #75ffff;
 	--primary-foreground: #0a0a0a;
 	--secondary: #1e1e1e;
 	--secondary-foreground: #f0f0f0;
@@ -128,7 +128,7 @@
 	--info: oklch(0.707 0.165 254.624);
 	--border: #3a3a3a;
 	--input: #3a3a3a;
-	--ring: #9ed957;
+	--ring: #75ffff;
 	--chart-1: oklch(0.488 0.243 264.376);
 	--chart-2: oklch(0.696 0.17 162.48);
 	--chart-3: oklch(0.769 0.188 70.08);
@@ -136,12 +136,12 @@
 	--chart-5: oklch(0.645 0.246 16.439);
 	--sidebar: #0a0a0a;
 	--sidebar-foreground: #f0f0f0;
-	--sidebar-primary: #9ed957;
+	--sidebar-primary: #75ffff;
 	--sidebar-primary-foreground: #0a0a0a;
 	--sidebar-accent: #1a1a1a;
 	--sidebar-accent-foreground: #f0f0f0;
 	--sidebar-border: #2a2a2a;
-	--sidebar-ring: #9ed957;
+	--sidebar-ring: #75ffff;
 }
 
 /*
@@ -347,7 +347,7 @@ html[lang="vi"] {
 
 .feature-card:hover {
 	transform: translateY(-1px);
-	border-color: rgba(158, 217, 87, 0.4);
+	border-color: rgba(117, 255, 255, 0.4);
 	box-shadow:
 		0 4px 12px rgba(0, 0, 0, 0.08),
 		0 1px 3px rgba(0, 0, 0, 0.04);
@@ -368,7 +368,7 @@ a {
 	text-transform: uppercase;
 	font-weight: 800;
 	font-size: 0.69rem;
-	color: var(--kicker); /* lime accent */
+	color: var(--kicker); /* Torus accent */
 }
 
 .nav-link {
@@ -471,9 +471,9 @@ a {
 	--bn-colors-hovered-text: #f0f0f0;
 	--bn-colors-hovered-background: #1e1e1e;
 
-	/* Selected state — lime accent */
+	/* Selected state — Torus accent */
 	--bn-colors-selected-text: #0a0a0a;
-	--bn-colors-selected-background: #9ed957;
+	--bn-colors-selected-background: #75ffff;
 
 	/* Disabled state */
 	--bn-colors-disabled-text: #555555;

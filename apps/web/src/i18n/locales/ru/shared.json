@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Доступно обновление",
-			"upstream": "Paca выпустил версию {{version}}.",
+			"upstream": "Sanchalan выпустил версию {{version}}.",
 			"fork": "Доступна ваша версия {{version}}.",
 			"current": "У вас установлена {{version}}.",
 			"viewRelease": "Посмотреть выпуск",
@@ -153,7 +153,7 @@
 		"gettingStarted": {
 			"title": "Начало работы",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Выполните эти шаги, чтобы раскрыть возможности Paca.",
+			"subtitle": "Выполните эти шаги, чтобы раскрыть возможности Sanchalan.",
 			"steps": {
 				"createProject": {
 					"title": "Создайте первый проект",
@@ -189,11 +189,10 @@
 			}
 		},
 		"about": {
-			"title": "Как работает Paca",
+			"title": "Как работает Sanchalan",
 			"descriptionLead": "Объединяйте человеческую креативность и скорость AI на общей scrumban-доске. Задачи проходят через",
 			"workflow": "Plan → Act → Check → Adapt",
-			"descriptionTrail": "с полной прозрачностью, кто — человек или AI — что сделал.",
-			"openSource": "Open source · Apache-2.0"
+			"descriptionTrail": "с полной прозрачностью, кто — человек или AI — что сделал."
 		},
 		"createDialog": {
 			"title": "Новый проект",
@@ -201,7 +200,7 @@
 			"nameLabel": "Название проекта *",
 			"namePlaceholder": "например, Platform v3",
 			"prefixLabel": "Префикс ID задач",
-			"prefixHint": "(например, PACA)",
+			"prefixHint": "(например, SANCH)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "Задачи будут помечаться как",
 			"descriptionLabel": "Описание",
@@ -214,7 +213,7 @@
 				"nameTaken": "Проект с таким названием уже существует.",
 				"nameInvalid": "Название проекта пустое или некорректное.",
 				"prefixTaken": "Этот префикс уже используется другим проектом.",
-				"prefixInvalid": "Префикс должен содержать 1–10 заглавных букв/цифр (например, PACA).",
+				"prefixInvalid": "Префикс должен содержать 1–10 заглавных букв/цифр (например, SANCH).",
 				"generic": "Что-то пошло не так. Попробуйте ещё раз."
 			}
 		},

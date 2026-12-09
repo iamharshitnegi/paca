@@ -36,7 +36,7 @@
 	"home": {
 		"updateBanner": {
 			"title": "Mise à jour disponible",
-			"upstream": "Paca a publié la version {{version}}.",
+			"upstream": "Sanchalan a publié la version {{version}}.",
 			"fork": "Votre version {{version}} est disponible.",
 			"current": "Vous utilisez la {{version}}.",
 			"viewRelease": "Voir la version",
@@ -137,7 +137,7 @@
 		"gettingStarted": {
 			"title": "Premiers pas",
 			"progress": "{{completed}} / {{total}}",
-			"subtitle": "Effectuez ces étapes pour exploiter pleinement la puissance de Paca.",
+			"subtitle": "Effectuez ces étapes pour exploiter pleinement la puissance de Sanchalan.",
 			"steps": {
 				"createProject": {
 					"title": "Créez votre premier projet",
@@ -173,11 +173,10 @@
 			}
 		},
 		"about": {
-			"title": "Comment fonctionne Paca",
+			"title": "Comment fonctionne Sanchalan",
 			"descriptionLead": "Combinez la créativité humaine et la rapidité de l'IA sur un tableau scrumban partagé. Les tâches suivent le cycle",
 			"workflow": "Planifier → Agir → Vérifier → Adapter",
-			"descriptionTrail": "avec une transparence totale sur qui — humain ou IA — a fait quoi.",
-			"openSource": "Open source · Apache-2.0"
+			"descriptionTrail": "avec une transparence totale sur qui — humain ou IA — a fait quoi."
 		},
 		"createDialog": {
 			"title": "Nouveau projet",
@@ -185,7 +184,7 @@
 			"nameLabel": "Nom du projet *",
 			"namePlaceholder": "ex. Platform v3",
 			"prefixLabel": "Préfixe d'ID de tâche",
-			"prefixHint": "(ex. PACA)",
+			"prefixHint": "(ex. SANCH)",
 			"prefixPlaceholder": "PROJ",
 			"prefixExampleLead": "Les tâches seront étiquetées",
 			"descriptionLabel": "Description",
@@ -198,7 +197,7 @@
 				"nameTaken": "Un projet portant ce nom existe déjà.",
 				"nameInvalid": "Le nom du projet est vide ou invalide.",
 				"prefixTaken": "Ce préfixe est déjà utilisé par un autre projet.",
-				"prefixInvalid": "Le préfixe doit comporter entre 1 et 10 lettres majuscules/chiffres (ex. PACA).",
+				"prefixInvalid": "Le préfixe doit comporter entre 1 et 10 lettres majuscules/chiffres (ex. SANCH).",
 				"generic": "Une erreur s'est produite. Veuillez réessayer."
 			}
 		},

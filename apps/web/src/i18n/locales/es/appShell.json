@@ -4,7 +4,7 @@
 		"toggleTooltip": "Idioma: {{language}} — haz clic para cambiar"
 	},
 	"brand": {
-		"logoAlt": "Logo de Paca"
+		"logoAlt": "Logo de Sanchalan"
 	},
 	"theme": {
 		"label": "Tema",
@@ -102,7 +102,7 @@
 			"earlier": "Anteriores"
 		},
 		"push": {
-			"prompt": "Recibe avisos incluso con Paca cerrado.",
+			"prompt": "Recibe avisos incluso con Sanchalan cerrado.",
 			"enable": "Activar",
 			"dismiss": "Ahora no"
 		}
